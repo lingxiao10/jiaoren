@@ -1,0 +1,29 @@
+# Jiaoren (叫人)
+
+> Jiaoren is a remote MCP server that lets an AI agent (Claude Code, Cursor, Codex, VS Code Copilot, Cline, Cherry Studio, Trae…) reach its human on WeChat or email and wait for the answer. Use it for approvals before risky actions, choices between options, and "task finished / stuck" notices while the human is away from the computer.
+
+- MCP endpoint (Streamable HTTP, stateless): https://jiaoren.xfeixie.com/mcp
+- Auth: `Authorization: Bearer <key>` header, or `?key=<key>` in the URL. Get a free key at https://jiaoren.xfeixie.com/app (WeChat scan or email code).
+- Tools: `notify(title, body?)`, `ask(question, details?, options?, questions?, wait_seconds?)`, `get_reply(id, wait_seconds?)`.
+- `ask` blocks up to 290 s (default 120 s). If the human has not answered yet it returns the message id; call `get_reply` later.
+- Free: 20 messages/day. Pro: 500/day, ¥9.9/month or ¥79/year (WeChat Pay), $1.99/month or $14.99/year (PayPal).
+
+## Install
+
+- Claude Code: `claude mcp add --transport http jiaoren https://jiaoren.xfeixie.com/mcp --header "Authorization: Bearer YOUR_KEY"`
+- Cursor (~/.cursor/mcp.json): `{"mcpServers":{"jiaoren":{"url":"https://jiaoren.xfeixie.com/mcp","headers":{"Authorization":"Bearer YOUR_KEY"}}}}`
+- VS Code (.vscode/mcp.json): `{"servers":{"jiaoren":{"type":"http","url":"https://jiaoren.xfeixie.com/mcp","headers":{"Authorization":"Bearer YOUR_KEY"}}}}`
+- Codex (~/.codex/config.toml): `[mcp_servers.jiaoren]` then `url = "https://jiaoren.xfeixie.com/mcp?key=YOUR_KEY"`
+- Without MCP: `curl "https://jiaoren.xfeixie.com/send/YOUR_KEY?title=Build%20done&desp=details"`
+
+## REST API
+
+- `POST /api/v1/notify` `{title, body}` → message
+- `POST /api/v1/ask` `{title, body, options?, questions?, wait_seconds? (≤55)}` → message with replies
+- `GET /api/v1/messages/{id}?wait=55` → message with replies
+- Envelope: `{ok:true,data}` or `{ok:false,code,msg}`.
+
+## Links
+
+- Website: https://jiaoren.xfeixie.com/
+- Source: https://github.com/lingxiao10/jiaoren

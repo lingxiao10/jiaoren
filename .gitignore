@@ -1,0 +1,9 @@
+node_modules/
+dist/
+dist.tmp/
+dist.old/
+data/
+.runtime-port
+*.log
+CLAUDE.md
+AGENTS.md

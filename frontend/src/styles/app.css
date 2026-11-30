@@ -1,0 +1,14 @@
+.app { padding-top: 8px; }
+.login { max-width: 520px; margin: 32px auto; }
+.keyrow { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.key { background: var(--bg-3); padding: 8px 10px; border-radius: 8px; word-break: break-all; flex: 1 1 260px; }
+.buy { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 8px 0; }
+.buy b { min-width: 9em; }
+.msgs { display: grid; gap: 10px; }
+.msg { border-top: 1px solid var(--bg-3); padding-top: 10px; }
+.msg:first-child { border-top: 0; padding-top: 0; }
+.msg-top { display: flex; gap: 8px; align-items: baseline; }
+.tag { font-size: 0.75rem; padding: 1px 8px; border-radius: 999px; background: var(--bg-3); color: var(--text-2); white-space: nowrap; }
+.answer { color: var(--text-5); margin-top: 2px; }
+.pay { text-align: center; }
+.pay .qr { margin: 10px auto; }

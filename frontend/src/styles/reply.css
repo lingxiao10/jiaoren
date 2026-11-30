@@ -1,0 +1,13 @@
+.reply { max-width: 620px; padding-top: 18px; padding-bottom: 30px; }
+.reply h1 { font-size: 1.35rem; margin: 4px 0; }
+.eyebrow { color: var(--text-4); font-weight: 600; margin: 0; }
+.md { background: var(--bg-2); border: 1px solid var(--bg-3); border-radius: 12px; padding: 4px 14px; margin: 12px 0; overflow-wrap: anywhere; }
+.md pre { background: var(--bg-3); padding: 10px; border-radius: 8px; overflow-x: auto; }
+.md code { background: var(--bg-3); padding: 0 4px; border-radius: 4px; }
+fieldset { border: 1px solid var(--bg-3); border-radius: 12px; margin: 12px 0; padding: 8px 12px; background: var(--bg-2); }
+legend { font-weight: 600; padding: 0 4px; }
+.opt { display: flex; gap: 10px; align-items: center; padding: 10px 4px; border-top: 1px solid var(--bg-3); cursor: pointer; }
+.opt:first-of-type { border-top: 0; }
+.opt input { width: auto; transform: scale(1.25); }
+.done-reply { background: var(--bg-6); border-radius: 12px; padding: 6px 12px; margin: 10px 0; }
+.powered { display: block; margin-top: 28px; font-size: 0.85rem; color: var(--text-3); text-align: center; }

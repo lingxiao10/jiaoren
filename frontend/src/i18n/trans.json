@@ -1,0 +1,554 @@
+{
+  "app.title": {
+    "zh": "控制台 · 叫人 Jiaoren",
+    "en": "Dashboard · Jiaoren"
+  },
+  "brand.name": {
+    "zh": "叫人",
+    "en": "Jiaoren"
+  },
+  "brand.tagline": {
+    "zh": "在微信里遥控你的 AI",
+    "en": "Remote-control your AI from WeChat"
+  },
+  "btn.cancel": {
+    "zh": "取消",
+    "en": "Cancel"
+  },
+  "btn.close": {
+    "zh": "关闭",
+    "en": "Close"
+  },
+  "btn.copied": {
+    "zh": "已复制",
+    "en": "Copied"
+  },
+  "btn.copy": {
+    "zh": "复制",
+    "en": "Copy"
+  },
+  "btn.get_key": {
+    "zh": "免费获取 Key",
+    "en": "Get a free key"
+  },
+  "btn.install": {
+    "zh": "看接入方法",
+    "en": "How to install"
+  },
+  "btn.logout": {
+    "zh": "退出登录",
+    "en": "Sign out"
+  },
+  "btn.refresh": {
+    "zh": "刷新",
+    "en": "Refresh"
+  },
+  "btn.rotate": {
+    "zh": "换一个新 Key",
+    "en": "Rotate key"
+  },
+  "btn.send_code": {
+    "zh": "发送验证码",
+    "en": "Send code"
+  },
+  "btn.submit": {
+    "zh": "提交回复",
+    "en": "Send reply"
+  },
+  "btn.test": {
+    "zh": "发一条测试消息",
+    "en": "Send a test message"
+  },
+  "btn.verify": {
+    "zh": "登录",
+    "en": "Sign in"
+  },
+  "dash.bind.done": {
+    "zh": "微信已绑定",
+    "en": "WeChat linked"
+  },
+  "dash.bind.follow": {
+    "zh": "还没关注公众号，扫码关注后才能收到微信消息：",
+    "en": "You haven't followed the official account yet. Scan to follow, otherwise WeChat messages can't reach you:"
+  },
+  "dash.bind.scan": {
+    "zh": "用微信扫一扫，绑定接收消息的微信：",
+    "en": "Scan with WeChat to link the account that receives messages:"
+  },
+  "dash.bind.start": {
+    "zh": "绑定微信",
+    "en": "Link WeChat"
+  },
+  "dash.channel.email": {
+    "zh": "邮箱：{email}",
+    "en": "Email: {email}"
+  },
+  "dash.channel.none": {
+    "zh": "还没有可用的接收方式：请绑定微信，或用邮箱登录。",
+    "en": "No delivery channel yet: link WeChat, or sign in with email."
+  },
+  "dash.channel.order": {
+    "zh": "优先发微信，微信发不出去时发邮箱。",
+    "en": "WeChat first; email if WeChat fails."
+  },
+  "dash.channels": {
+    "zh": "消息发到哪里",
+    "en": "Where messages go"
+  },
+  "dash.install": {
+    "zh": "把 Key 填进你的 AI 工具（已自动填好）",
+    "en": "Add it to your AI tool (key already filled in)"
+  },
+  "dash.key": {
+    "zh": "你的 API Key",
+    "en": "Your API key"
+  },
+  "dash.key.hint": {
+    "zh": "Key 等于你的微信收件地址，别贴到公开仓库里。泄露了就换一个。",
+    "en": "Your key is your inbox address. Keep it out of public repos; rotate it if it leaks."
+  },
+  "dash.key.rotate_confirm": {
+    "zh": "换新 Key 后，旧 Key 立刻失效，已经配好的工具要改成新的。确定吗？",
+    "en": "The old key stops working immediately and configured tools must be updated. Continue?"
+  },
+  "dash.messages": {
+    "zh": "最近的消息",
+    "en": "Recent messages"
+  },
+  "dash.messages.empty": {
+    "zh": "还没有消息。点「发一条测试消息」试试。",
+    "en": "No messages yet. Try 'Send a test message'."
+  },
+  "dash.plan": {
+    "zh": "套餐与用量",
+    "en": "Plan and usage"
+  },
+  "dash.plan.free": {
+    "zh": "免费版",
+    "en": "Free"
+  },
+  "dash.plan.pro": {
+    "zh": "Pro，{date} 到期",
+    "en": "Pro, until {date}"
+  },
+  "dash.plan.used": {
+    "zh": "今天已用 {used} / {limit} 条（北京时间零点重置）",
+    "en": "Used today: {used} / {limit} (resets at midnight Beijing time)"
+  },
+  "dash.test.sent": {
+    "zh": "已发送，看看手机",
+    "en": "Sent. Check your phone"
+  },
+  "dash.upgrade": {
+    "zh": "升级 Pro：每天 {n} 条",
+    "en": "Upgrade to Pro: {n} messages a day"
+  },
+  "err.AUTH_REQUIRED": {
+    "zh": "请先登录",
+    "en": "Please sign in"
+  },
+  "err.BAD_BODY": {
+    "zh": "正文太长",
+    "en": "Body too long"
+  },
+  "err.BAD_CODE": {
+    "zh": "验证码不对或已过期",
+    "en": "Wrong or expired code"
+  },
+  "err.BAD_EMAIL": {
+    "zh": "邮箱格式不对",
+    "en": "Invalid email address"
+  },
+  "err.BAD_KEY": {
+    "zh": "Key 无效",
+    "en": "Invalid key"
+  },
+  "err.BAD_PARAM": {
+    "zh": "参数不对",
+    "en": "Invalid request"
+  },
+  "err.BAD_QUESTIONS": {
+    "zh": "问题格式不对",
+    "en": "Invalid questions"
+  },
+  "err.BAD_REPLY": {
+    "zh": "回复太长",
+    "en": "Reply too long"
+  },
+  "err.BAD_TITLE": {
+    "zh": "标题为空或太长",
+    "en": "Title is empty or too long"
+  },
+  "err.EMPTY_REPLY": {
+    "zh": "写点什么或选一个选项再提交",
+    "en": "Write something or pick an option first"
+  },
+  "err.IDEMPOTENCY_KEY_CONFLICT": {
+    "zh": "订单冲突，请关掉重新下单",
+    "en": "Order conflict. Close and try again"
+  },
+  "err.INTERNAL": {
+    "zh": "服务器出错了，请稍后再试",
+    "en": "Server error. Please try again later"
+  },
+  "err.NETWORK": {
+    "zh": "网络不通，请稍后再试",
+    "en": "Network error. Please try again"
+  },
+  "err.NOT_FOUND": {
+    "zh": "找不到这条内容",
+    "en": "Not found"
+  },
+  "err.ORDER_NOT_PENDING": {
+    "zh": "订单已结束",
+    "en": "This order is closed"
+  },
+  "err.PAYMENT_NOT_CONFIGURED": {
+    "zh": "这个付款方式暂时不可用，请换另一种",
+    "en": "This payment method is unavailable right now. Try the other one"
+  },
+  "err.QUOTA_EXCEEDED": {
+    "zh": "今天的额度用完了",
+    "en": "Daily quota used up"
+  },
+  "err.TICKET_EXPIRED": {
+    "zh": "二维码已过期，请刷新",
+    "en": "QR code expired. Refresh it"
+  },
+  "err.TOO_MANY": {
+    "zh": "太频繁了，请一小时后再试",
+    "en": "Too many attempts. Try again in an hour"
+  },
+  "err.WECHAT_TAKEN": {
+    "zh": "这个微信已经绑定了另一个账号",
+    "en": "This WeChat is already linked to another account"
+  },
+  "faq.a1": {
+    "zh": "消息只发给 Key 的主人本人。回复链接是不可猜的随机地址。我们不读你的代码，AI 只会把它决定发给你的那几句话发过来。不要让 AI 通过这里传密码。",
+    "en": "Messages go only to the key's owner. Reply links are unguessable. We never see your code, only the text your AI decides to send you. Don't let your AI send secrets through it."
+  },
+  "faq.a2": {
+    "zh": "国内大多数人一天打开微信上百次，公众号的服务通知会像聊天消息一样弹出来，是能最快叫到你的地方。",
+    "en": "Most people in China open WeChat 100+ times a day, and official-account notices pop up like chat messages. It's the fastest way to reach you."
+  },
+  "faq.a3": {
+    "zh": "可以。用邮箱登录，消息就发邮箱，回复链接一样能用。海外用户用 PayPal 付款。",
+    "en": "Yes. Sign in with email and messages go to your inbox with the same reply link. Pay with PayPal outside China."
+  },
+  "faq.a4": {
+    "zh": "默认等 120 秒，最长 290 秒。没等到就先返回一个 id，AI 可以干别的，之后用 get_reply 再查。你什么时候回复都算数。",
+    "en": "120 seconds by default, up to 290. If no answer arrives it returns an id; the AI can keep working and call get_reply later. Your reply counts whenever it arrives."
+  },
+  "faq.a5": {
+    "zh": "所有支持远程 MCP（Streamable HTTP）的工具：Claude Code、Cursor、VS Code Copilot、Codex、Windsurf、Cline、Cherry Studio、Trae 等。不支持 MCP 的脚本用一行 curl。",
+    "en": "Anything that supports remote MCP (Streamable HTTP): Claude Code, Cursor, VS Code Copilot, Codex, Windsurf, Cline, Cherry Studio, Trae and more. Scripts without MCP can use one line of curl."
+  },
+  "faq.q1": {
+    "zh": "消息安全吗？",
+    "en": "Is it safe?"
+  },
+  "faq.q2": {
+    "zh": "为什么是公众号？",
+    "en": "Why a WeChat official account?"
+  },
+  "faq.q3": {
+    "zh": "不用微信可以吗？",
+    "en": "Can I use it without WeChat?"
+  },
+  "faq.q4": {
+    "zh": "ask 会等多久？",
+    "en": "How long does ask wait?"
+  },
+  "faq.q5": {
+    "zh": "支持哪些 AI 工具？",
+    "en": "Which AI tools work?"
+  },
+  "faq.title": {
+    "zh": "常见问题",
+    "en": "FAQ"
+  },
+  "footer.github": {
+    "zh": "GitHub",
+    "en": "GitHub"
+  },
+  "footer.made": {
+    "zh": "叫人 Jiaoren · 让 AI 找得到你",
+    "en": "Jiaoren · so your AI can reach you"
+  },
+  "hero.lead": {
+    "zh": "Claude Code、Cursor、Codex 跑长任务时，干完了、卡住了、要你拍板，直接推到你的微信。你在手机上点一下选项或回一句话，AI 拿到答复接着干。人不用守在电脑前。",
+    "en": "When Claude Code, Cursor or Codex finishes, gets stuck, or needs your call, it pings your WeChat (or email). Tap an option or reply on your phone and the agent carries on. No need to babysit the terminal."
+  },
+  "hero.title": {
+    "zh": "让 AI 在微信里叫你，等你回话",
+    "en": "Your AI pings you on WeChat and waits for your answer"
+  },
+  "how.1": {
+    "zh": "AI 调用 ask：「要不要把 3 个旧分支删掉？」附上选项",
+    "en": "Your agent calls ask: 'Delete the 3 stale branches?' with options"
+  },
+  "how.2": {
+    "zh": "你的微信收到服务通知，点开就是回复页",
+    "en": "You get a WeChat notice; tap it to open the reply page"
+  },
+  "how.3": {
+    "zh": "你点「确认」，AI 在同一轮对话里拿到答复，继续干活",
+    "en": "You tap 'Approve' and the agent gets the answer in the same turn and keeps going"
+  },
+  "how.title": {
+    "zh": "怎么用",
+    "en": "How it works"
+  },
+  "install.claude": {
+    "zh": "在终端执行：",
+    "en": "Run in your terminal:"
+  },
+  "install.codex": {
+    "zh": "写进 ~/.codex/config.toml：",
+    "en": "Add to ~/.codex/config.toml:"
+  },
+  "install.curl": {
+    "zh": "不用 MCP 也行：任何脚本一行 curl 发通知（Server酱风格）：",
+    "en": "No MCP needed: notify from any script with one curl (ServerChan style):"
+  },
+  "install.cursor": {
+    "zh": "点按钮一键添加，或写进 ~/.cursor/mcp.json：",
+    "en": "One click, or add to ~/.cursor/mcp.json:"
+  },
+  "install.cursor_btn": {
+    "zh": "添加到 Cursor",
+    "en": "Add to Cursor"
+  },
+  "install.hooks": {
+    "zh": "Claude Code 每次停下来都提醒你：写进 ~/.claude/settings.json：",
+    "en": "Get pinged every time Claude Code stops: add to ~/.claude/settings.json:"
+  },
+  "install.other": {
+    "zh": "其他支持远程 MCP 的工具（Cherry Studio、Cline、Windsurf、Trae…）填这个地址：",
+    "en": "Other remote-MCP clients (Cherry Studio, Cline, Windsurf, Trae…) use this URL:"
+  },
+  "install.rules": {
+    "zh": "想让 AI 干完一步就来微信问你下一步？把这段写进 CLAUDE.md / AGENTS.md / Cursor Rules：",
+    "en": "Want the agent to check in on WeChat after each step? Put this in CLAUDE.md / AGENTS.md / Cursor rules:"
+  },
+  "install.rules_text": {
+    "zh": "每完成一个任务、遇到需要我拍板的事、或准备做删除/发布/付费等不可逆操作前，用 jiaoren 的 ask 工具在微信上问我，给出选项，等我回复后再继续；不要直接结束对话。",
+    "en": "After finishing each task, whenever you need my decision, and before any irreversible action (delete, deploy, pay), use the jiaoren ask tool to ask me with options and wait for my reply before continuing. Don't just end the turn."
+  },
+  "install.title": {
+    "zh": "三分钟接好",
+    "en": "Set up in three minutes"
+  },
+  "install.vscode": {
+    "zh": "写进 .vscode/mcp.json：",
+    "en": "Add to .vscode/mcp.json:"
+  },
+  "lang.switch": {
+    "zh": "English",
+    "en": "中文"
+  },
+  "login.code_ph": {
+    "zh": "6 位验证码",
+    "en": "6-digit code"
+  },
+  "login.code_sent": {
+    "zh": "验证码已发到 {email}，10 分钟内有效",
+    "en": "Code sent to {email}, valid for 10 minutes"
+  },
+  "login.email": {
+    "zh": "邮箱登录",
+    "en": "Email"
+  },
+  "login.email_hint": {
+    "zh": "海外或不用微信的用户选这个，消息会发到这个邮箱。",
+    "en": "For users outside China or without WeChat. Messages go to this email."
+  },
+  "login.email_ph": {
+    "zh": "你的邮箱",
+    "en": "you@example.com"
+  },
+  "login.title": {
+    "zh": "登录后拿到你的 Key",
+    "en": "Sign in to get your key"
+  },
+  "login.wechat": {
+    "zh": "微信扫码",
+    "en": "WeChat"
+  },
+  "login.wechat_hint": {
+    "zh": "用微信扫一扫，登录并同时绑定接收消息的微信。",
+    "en": "Scan with WeChat to sign in and link it for messages."
+  },
+  "login.wechat_off": {
+    "zh": "微信登录正在开通，先用邮箱登录，之后可以再绑定微信。",
+    "en": "WeChat sign-in is being set up. Use email for now; you can link WeChat later."
+  },
+  "msg.answered": {
+    "zh": "已回复",
+    "en": "Answered"
+  },
+  "msg.failed": {
+    "zh": "没发出去：{reason}",
+    "en": "Not delivered: {reason}"
+  },
+  "msg.notice": {
+    "zh": "通知",
+    "en": "Notice"
+  },
+  "msg.question": {
+    "zh": "提问",
+    "en": "Question"
+  },
+  "msg.sent": {
+    "zh": "已送达（{channel}）",
+    "en": "Delivered ({channel})"
+  },
+  "pay.channel.paypal": {
+    "zh": "PayPal（美元）",
+    "en": "PayPal (USD)"
+  },
+  "pay.channel.wechat": {
+    "zh": "微信支付",
+    "en": "WeChat Pay"
+  },
+  "pay.closed_hint": {
+    "zh": "如果你已经付过款，直接关掉也会自动到账。",
+    "en": "If you've already paid, closing this is fine; it will be credited automatically."
+  },
+  "pay.item.pro_month": {
+    "zh": "Pro 月卡（31 天）",
+    "en": "Pro, 1 month (31 days)"
+  },
+  "pay.item.pro_year": {
+    "zh": "Pro 年卡（366 天）",
+    "en": "Pro, 1 year (366 days)"
+  },
+  "pay.open_in_wechat": {
+    "zh": "在微信里直接付款",
+    "en": "Pay inside WeChat"
+  },
+  "pay.paid": {
+    "zh": "付款成功，Pro 已开通",
+    "en": "Paid. Pro is active"
+  },
+  "pay.paypal_open": {
+    "zh": "没弹出来？点这里打开 PayPal",
+    "en": "Didn't open? Click to open PayPal"
+  },
+  "pay.paypal_wait": {
+    "zh": "已在新窗口打开 PayPal。付完回到这里，会自动确认。",
+    "en": "PayPal opened in a new tab. Come back after paying; it confirms automatically."
+  },
+  "pay.pending_long": {
+    "zh": "还没收到到账通知。已付款的话稍后会自动到账，也可以点「再查一次」。",
+    "en": "No payment confirmation yet. If you paid it will be credited shortly; you can also check again."
+  },
+  "pay.recheck": {
+    "zh": "再查一次",
+    "en": "Check again"
+  },
+  "pay.save_qr": {
+    "zh": "手机上：长按二维码保存，用微信「扫一扫」从相册识别。",
+    "en": "On a phone: long-press to save the QR code, then scan it from your album in WeChat."
+  },
+  "pay.scan": {
+    "zh": "请用手机微信扫一扫付款",
+    "en": "Scan with WeChat on your phone to pay"
+  },
+  "pay.title": {
+    "zh": "{item}  {price}",
+    "en": "{item}  {price}"
+  },
+  "price.free": {
+    "zh": "免费",
+    "en": "Free"
+  },
+  "price.free_desc": {
+    "zh": "每天 {n} 条通知或提问，微信和邮箱都能用",
+    "en": "{n} notices or questions a day, WeChat and email"
+  },
+  "price.month": {
+    "zh": "{cny} 元 / 月 · ${usd}",
+    "en": "¥{cny} / month · ${usd}"
+  },
+  "price.pro": {
+    "zh": "Pro",
+    "en": "Pro"
+  },
+  "price.pro_desc": {
+    "zh": "每天 {n} 条，适合整天挂着 AI 干活的人",
+    "en": "{n} a day, for agents that work all day"
+  },
+  "price.title": {
+    "zh": "价格",
+    "en": "Pricing"
+  },
+  "price.year": {
+    "zh": "{cny} 元 / 年 · ${usd}",
+    "en": "¥{cny} / year · ${usd}"
+  },
+  "reply.answered_at": {
+    "zh": "你在 {time} 回复过：",
+    "en": "You replied at {time}:"
+  },
+  "reply.custom": {
+    "zh": "补充说明（可不填）",
+    "en": "Note (optional)"
+  },
+  "reply.done": {
+    "zh": "已送达，AI 会接着干活。可以关掉这个页面了。",
+    "en": "Delivered. Your AI will carry on. You can close this page."
+  },
+  "reply.from": {
+    "zh": "来自 {source} · {time}",
+    "en": "From {source} · {time}"
+  },
+  "reply.more": {
+    "zh": "还想补充？可以再回一条。",
+    "en": "Anything else? You can send another reply."
+  },
+  "reply.placeholder": {
+    "zh": "回复 AI…",
+    "en": "Reply to your AI…"
+  },
+  "reply.powered": {
+    "zh": "由 叫人 Jiaoren 送达 · 让你的 AI 也能在微信里叫你 →",
+    "en": "Delivered by Jiaoren · let your AI reach you on WeChat too →"
+  },
+  "reply.title": {
+    "zh": "AI 在等你回话",
+    "en": "Your AI is waiting for you"
+  },
+  "status.loading": {
+    "zh": "加载中…",
+    "en": "Loading…"
+  },
+  "status.sending": {
+    "zh": "发送中…",
+    "en": "Sending…"
+  },
+  "theme.dark": {
+    "zh": "暗色",
+    "en": "Dark"
+  },
+  "theme.light": {
+    "zh": "亮色",
+    "en": "Light"
+  },
+  "tools.ask": {
+    "zh": "ask：提问并等你回复，可以带选项或小表单。删库、上线、花钱前先问你。",
+    "en": "ask: ask and wait for your reply, with options or a small form. Before deleting, deploying or spending."
+  },
+  "tools.get_reply": {
+    "zh": "get_reply：之后再查回复。你晚点回也不会丢。",
+    "en": "get_reply: check later. A late reply is never lost."
+  },
+  "tools.notify": {
+    "zh": "notify：发一条通知，不等回复。任务跑完、出错、需要你看一眼时用。",
+    "en": "notify: send a notice without waiting. For done, failed, or 'take a look'."
+  },
+  "tools.title": {
+    "zh": "给 AI 的三个工具",
+    "en": "Three tools for your agent"
+  }
+}

@@ -1,0 +1,15 @@
+/* 全站配色唯一出处（暗）：与 theme-light.css 同名变量、另一套取值 */
+html[data-theme="dark"] {
+  --text-1: #efe6d6;
+  --text-2: #c9bca8;
+  --text-3: #8f8372;
+  --text-4: #f0915f;
+  --text-5: #6fcf97;
+  --text-6: #1d1a16;
+  --bg-1: #1d1a16;
+  --bg-2: #26221d;
+  --bg-3: #3a332b;
+  --bg-4: #e0703f;
+  --bg-5: #0f0d0b;
+  --bg-6: #3d261c;
+}

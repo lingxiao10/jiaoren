@@ -1,0 +1,15 @@
+/* 全站配色唯一出处（明）：字色 6 种、底色 6 种，其他文件只许 var() 引用 */
+:root, html[data-theme="light"] {
+  --text-1: #2b2620;
+  --text-2: #5a5148;
+  --text-3: #8a7f73;
+  --text-4: #b4451f;
+  --text-5: #2f7d4f;
+  --text-6: #fffaf0;
+  --bg-1: #f4ecd8;
+  --bg-2: #fbf6ea;
+  --bg-3: #e6dbc2;
+  --bg-4: #b4451f;
+  --bg-5: #2b2620;
+  --bg-6: #fbe4d8;
+}

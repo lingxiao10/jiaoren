@@ -1,0 +1,10 @@
+/* 服务端直出小页面（支付入口、PayPal 返回、微信授权结果） */
+body.srv { margin: 0; min-height: 100vh; background: var(--bg-1); color: var(--text-1);
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+  display: flex; align-items: flex-start; justify-content: center; }
+.srv-card { margin: 12vh 16px 0; max-width: 440px; width: 100%; background: var(--bg-2);
+  border: 1px solid var(--bg-3); border-radius: 14px; padding: 28px 24px; text-align: center; }
+.srv-card h1 { font-size: 1.15rem; margin: 0 0 14px; }
+.srv-text { color: var(--text-2); line-height: 1.75; margin: 10px 0; }
+.srv-qr { width: 200px; max-width: 70vw; margin: 10px auto; display: block; border-radius: 8px; }
+.srv-link { color: var(--text-4); }

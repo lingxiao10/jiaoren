@@ -1,0 +1,18 @@
+.hero { padding: 40px 0 10px; }
+.hero h1 { font-size: clamp(1.7rem, 5vw, 2.6rem); margin: 0 0 14px; }
+.lead { font-size: 1.05rem; color: var(--text-2); max-width: 680px; }
+.cta { display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 24px; }
+.demo { display: grid; gap: 10px; max-width: 520px; }
+.bubble { padding: 12px 14px; border-radius: 14px; display: grid; gap: 4px; border: 1px solid var(--bg-3); }
+.bubble.ai { background: var(--bg-2); }
+.bubble.me { background: var(--bg-6); justify-self: end; display: flex; gap: 8px; align-items: center; }
+.chip { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--bg-4); color: var(--text-6); font-size: 0.8rem; }
+.steps li, .tools li { margin: 8px 0; }
+.prices { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.price { border: 1px solid var(--bg-3); border-radius: 12px; padding: 14px 16px; }
+.price.pro { border-color: var(--bg-4); }
+.price h3 { margin: 0 0 6px; }
+.price .num { font-weight: 700; margin: 4px 0; }
+.faq details { border-top: 1px solid var(--bg-3); padding: 10px 0; }
+.faq details:first-of-type { border-top: 0; }
+.faq summary { cursor: pointer; font-weight: 600; }

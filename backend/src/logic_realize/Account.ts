@@ -1,0 +1,40 @@
+import { db } from '../helper/Sqlite';
+import { Ids } from '../helper/Ids';
+import { AccountStruct, AccountRow } from '../logic_struct/AccountStruct';
+
+export class Account extends AccountStruct {
+  protected static _load(id: string): AccountRow | undefined {
+    return db().prepare('SELECT * FROM account WHERE id = ?').get(id) as AccountRow | undefined;
+  }
+  protected static _loadByKey(key: string): AccountRow | undefined {
+    return db().prepare('SELECT * FROM account WHERE api_key = ?').get(key) as AccountRow | undefined;
+  }
+  protected static _loadByEmail(email: string): AccountRow | undefined {
+    return db().prepare('SELECT * FROM account WHERE email = ?').get(email) as AccountRow | undefined;
+  }
+  protected static _loadByOpenid(openid: string): AccountRow | undefined {
+    return db().prepare('SELECT * FROM account WHERE wechat_openid = ?').get(openid) as AccountRow | undefined;
+  }
+  protected static _insert(p: { email: string | null; openid: string | null; following: number | null }): AccountRow {
+    const id = Ids.id('a');
+    const now = Date.now();
+    db().prepare(
+      `INSERT INTO account(id, email, wechat_openid, wechat_following, api_key, created_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?)`,
+    ).run(id, p.email, p.openid, p.following, Ids.apiKey(), now, now);
+    return this._load(id)!;
+  }
+  protected static _setOpenid(id: string, openid: string, following: boolean): void {
+    db().prepare('UPDATE account SET wechat_openid = ?, wechat_following = ?, updated_at = ? WHERE id = ?')
+      .run(openid, following ? 1 : 0, Date.now(), id);
+  }
+  protected static _setFollowing(id: string, following: boolean): void {
+    db().prepare('UPDATE account SET wechat_following = ?, updated_at = ? WHERE id = ?').run(following ? 1 : 0, Date.now(), id);
+  }
+  protected static _rotateKey(id: string): void {
+    db().prepare('UPDATE account SET api_key = ?, updated_at = ? WHERE id = ?').run(Ids.apiKey(), Date.now(), id);
+  }
+  protected static _setProUntil(id: string, until: number): void {
+    db().prepare('UPDATE account SET pro_until = ?, updated_at = ? WHERE id = ?').run(until, Date.now(), id);
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "mail.code.body": {
+    "zh": "你的登录验证码是 {code}，{minutes} 分钟内有效。不是你本人操作请忽略。",
+    "en": "Your sign-in code is {code}. It expires in {minutes} minutes. Ignore this email if it wasn't you."
+  },
+  "mail.code.subject": {
+    "zh": "叫人 Jiaoren 登录验证码：{code}",
+    "en": "Jiaoren sign-in code: {code}"
+  },
+  "mail.msg.footer": {
+    "zh": "这封邮件由你的 AI 通过叫人 Jiaoren 发出。",
+    "en": "Sent by your AI agent via Jiaoren."
+  },
+  "mail.msg.open": {
+    "zh": "打开并回复",
+    "en": "Open and reply"
+  },
+  "mail.msg.subject.notice": {
+    "zh": "[AI 通知] {title}",
+    "en": "[AI notice] {title}"
+  },
+  "mail.msg.subject.question": {
+    "zh": "[AI 等你回复] {title}",
+    "en": "[AI needs you] {title}"
+  },
+  "page.back": {
+    "zh": "可以关闭这个页面，回到原来的页面了。",
+    "en": "You can close this page and go back."
+  },
+  "page.pay.fail": {
+    "zh": "支付没有完成：{reason}",
+    "en": "Payment not completed: {reason}"
+  },
+  "page.pay.invoking": {
+    "zh": "正在调起微信支付…",
+    "en": "Opening WeChat Pay…"
+  },
+  "page.pay.ok": {
+    "zh": "支付成功，可以回到原来的页面了",
+    "en": "Paid. You can go back to the original page."
+  },
+  "page.pay.order_error": {
+    "zh": "下单失败：{reason}",
+    "en": "Could not create the order: {reason}"
+  },
+  "page.pay.title": {
+    "zh": "叫人 Jiaoren · 支付",
+    "en": "Jiaoren · Payment"
+  },
+  "page.paypal.cancelled": {
+    "zh": "你已取消 PayPal 付款，没有扣款。",
+    "en": "You cancelled the PayPal payment. Nothing was charged."
+  },
+  "page.paypal.failed": {
+    "zh": "还没确认到账。如果已经付款，稍后刷新控制台即可，会自动到账。",
+    "en": "Payment not confirmed yet. If you paid, refresh the dashboard later; it will be credited automatically."
+  },
+  "page.paypal.paid": {
+    "zh": "付款成功，Pro 已开通。可以关闭这个页面了。",
+    "en": "Payment received. Pro is active. You can close this page."
+  },
+  "page.paypal.pending": {
+    "zh": "正在确认付款…",
+    "en": "Confirming your payment…"
+  },
+  "page.paypal.title": {
+    "zh": "叫人 Jiaoren · PayPal 付款",
+    "en": "Jiaoren · PayPal payment"
+  },
+  "page.wx.bind_ok": {
+    "zh": "这个微信已绑定。AI 发来的通知和提问会出现在公众号消息里。",
+    "en": "This WeChat is now linked. Your AI's messages will arrive in the official account."
+  },
+  "page.wx.error": {
+    "zh": "出错了：{reason}",
+    "en": "Something went wrong: {reason}"
+  },
+  "page.wx.expired": {
+    "zh": "二维码已过期，请回到电脑上刷新后重新扫码。",
+    "en": "This QR code has expired. Refresh it on your computer and scan again."
+  },
+  "page.wx.follow": {
+    "zh": "还差一步：长按识别下面的二维码关注公众号，否则收不到消息。",
+    "en": "One more step: long-press the QR code below to follow the official account, otherwise messages can't reach you."
+  },
+  "page.wx.login_ok": {
+    "zh": "登录成功，电脑上的页面会自动进入控制台。",
+    "en": "Signed in. The page on your computer will continue automatically."
+  },
+  "page.wx.open_in_wechat": {
+    "zh": "请用微信扫一扫打开这个链接。",
+    "en": "Please open this link with WeChat (scan the QR code)."
+  },
+  "page.wx.title": {
+    "zh": "叫人 Jiaoren",
+    "en": "Jiaoren"
+  },
+  "pay.item.pro_month": {
+    "zh": "叫人 Pro 月卡",
+    "en": "Jiaoren Pro, 1 month"
+  },
+  "pay.item.pro_year": {
+    "zh": "叫人 Pro 年卡",
+    "en": "Jiaoren Pro, 1 year"
+  },
+  "test.body": {
+    "zh": "看到这条，说明你的 AI 以后可以通过这里找到你。点开可以回复一句试试。",
+    "en": "If you see this, your AI can now reach you here. Open it and try replying."
+  },
+  "test.title": {
+    "zh": "测试消息：叫人 Jiaoren 已接通",
+    "en": "Test: Jiaoren is connected"
+  },
+  "wx.status.notice": {
+    "zh": "待查看",
+    "en": "Notice"
+  },
+  "wx.status.question": {
+    "zh": "待回复",
+    "en": "Reply"
+  }
+}
