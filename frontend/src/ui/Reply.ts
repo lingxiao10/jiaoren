@@ -42,7 +42,7 @@ function draw(root: HTMLElement, token: string, page: ReplyPageView, justSent: b
     ...history,
     page.replies.length ? h('p', { class: 'muted' }, t('reply.more')) : null,
     ...forms.map((f) => f.el), text, submit, status,
-    h('a', { class: 'powered', href: '/?from=reply' }, t('reply.powered')),
+    h('a', { class: 'powered', href: `/?from=reply${page.refCode ? '&ref=' + encodeURIComponent(page.refCode) : ''}` }, t('reply.powered')),
   ));
 }
 

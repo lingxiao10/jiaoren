@@ -7,6 +7,7 @@ import { openPay } from './PayModal';
 import { t, getLang, errText } from '../i18n/trans';
 import { Api, ApiError } from '../api/Api';
 import { poll } from '../logic/Poller';
+import { pendingRef, clearRef, inviteUrl } from '../logic/Referral';
 import type { MeView, MessageView, PublicConfigView } from '../../../shared/types';
 
 // 控制台：未登录显示登录卡；登录后 Key、接收方式、用量与升级、接入片段、最近消息
@@ -17,9 +18,15 @@ export async function renderDashboard(root: HTMLElement, cfg: PublicConfigView |
     mount(root, header(), h('main', { class: 'app' }, loginCard(cfg, rerender)), footer());
     return;
   }
+  const ref = pendingRef();
+  if (ref) {
+    clearRef();
+    const r = await Api.applyReferral(ref).catch(() => null);
+    if (r?.applied) { rerender(); return; }
+  }
   const logout = h('button', { class: 'btn ghost sm', onclick: async () => { await Api.logout().catch(() => null); rerender(); } }, t('btn.logout'));
   mount(root, header([logout]), h('main', { class: 'app' },
-    keyCard(me, rerender), channelCard(me, cfg, rerender), planCard(me, cfg, rerender),
+    keyCard(me, rerender), channelCard(me, cfg, rerender), planCard(me, cfg, rerender), inviteCard(me),
     h('section', { class: 'card' }, h('h2', {}, t('dash.install')), installBlock(me.apiKey)),
     messagesCard(),
   ), footer());
@@ -100,4 +107,14 @@ function row(m: MessageView): HTMLElement {
     h('div', { class: 'msg-top' }, h('span', { class: 'tag' }, t(m.kind === 'question' ? 'msg.question' : 'msg.notice')), h('b', {}, m.title)),
     h('div', { class: 'muted small' }, `${fmtTime(m.createdAt)} · ${state}`),
     answer ? h('div', { class: 'answer' }, '↳ ' + answer) : null);
+}
+
+function inviteCard(me: MeView): HTMLElement {
+  const url = inviteUrl(me.refCode);
+  const copy = h('button', { class: 'btn sm' }, t('btn.copy'));
+  copy.addEventListener('click', () => void copyText(url, copy, t('btn.copied'), t('btn.copy')));
+  return h('section', { class: 'card' }, h('h2', {}, t('dash.invite')),
+    h('p', {}, t('dash.invite.desc', { n: 10 })),
+    h('div', { class: 'keyrow' }, h('code', { class: 'key' }, url), copy),
+    h('p', { class: 'muted' }, t('dash.invite.stats', { count: me.referrals, bonus: me.bonusDaily })));
 }

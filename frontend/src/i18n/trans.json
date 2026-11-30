@@ -99,6 +99,18 @@
     "zh": "把 Key 填进你的 AI 工具（已自动填好）",
     "en": "Add it to your AI tool (key already filled in)"
   },
+  "dash.invite": {
+    "zh": "邀请朋友，双方每天都多发几条",
+    "en": "Invite friends, both of you get more"
+  },
+  "dash.invite.desc": {
+    "zh": "朋友通过下面的链接注册，你们俩每天各多 {n} 条额度，永久有效。AI 发给你的每个回复页底部也带着这个链接。",
+    "en": "When a friend signs up through this link, you both get {n} extra messages a day, for good. Every reply page your AI sends also carries this link."
+  },
+  "dash.invite.stats": {
+    "zh": "已邀请 {count} 人，每天额外 +{bonus} 条",
+    "en": "{count} invited, +{bonus} extra per day"
+  },
   "dash.key": {
     "zh": "你的 API Key",
     "en": "Your API key"

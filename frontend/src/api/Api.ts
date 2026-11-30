@@ -36,6 +36,7 @@ export const Api = {
   wechatTicket: () => call<TicketView>('POST', '/api/auth/wechat/ticket', {}),
   pollTicket: (id: string) => call<TicketStatusView>('GET', `/api/auth/wechat/ticket/${encodeURIComponent(id)}`),
   logout: () => call<{ done: boolean }>('POST', '/api/auth/logout', {}),
+  applyReferral: (code: string) => call<{ applied: boolean; me: MeView }>('POST', '/api/me/referral', { code }),
   rotateKey: () => call<MeView>('POST', '/api/me/rotate-key', {}),
   bindWechat: () => call<TicketView>('POST', '/api/me/bind-wechat', {}),
   pollBind: (id: string) => call<TicketStatusView>('GET', `/api/me/bind-wechat/${encodeURIComponent(id)}`),

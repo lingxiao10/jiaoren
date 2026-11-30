@@ -79,6 +79,15 @@ const STEPS: Array<(d: DB) => void> = [
       UNIQUE(account_id, idempotency_key));
     CREATE INDEX IF NOT EXISTS idx_order_account ON payment_order(account_id, created_at);
   `),
+  // v2：双向邀请（邀请人和被邀请人每天各多 N 条）
+  (d) => d.exec(`
+    ALTER TABLE account ADD COLUMN ref_code TEXT;
+    ALTER TABLE account ADD COLUMN referred_by TEXT;
+    ALTER TABLE account ADD COLUMN bonus_daily INTEGER NOT NULL DEFAULT 0;
+    UPDATE account SET ref_code = lower(hex(randomblob(4))) WHERE ref_code IS NULL;
+    CREATE UNIQUE INDEX IF NOT EXISTS idx_account_ref ON account(ref_code);
+    CREATE INDEX IF NOT EXISTS idx_account_referred ON account(referred_by);
+  `),
 ];
 
 export class Migrations {

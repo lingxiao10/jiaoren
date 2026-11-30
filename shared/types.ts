@@ -44,6 +44,7 @@ export interface MessageView {
 }
 
 export interface ReplyPageView {
+  refCode: string | null;
   kind: MessageKind;
   title: string;
   body: string;
@@ -64,6 +65,9 @@ export interface MeView {
   usedToday: number;
   dailyLimit: number;
   createdAt: number;
+  refCode: string;
+  bonusDaily: number;
+  referrals: number;
 }
 
 export interface PayItemView {

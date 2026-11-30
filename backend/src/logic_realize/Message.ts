@@ -130,6 +130,7 @@ export class Message extends MessageStruct {
   }
   protected static _pageView(row: MessageRow): ReplyPageView {
     return {
+      refCode: Account.refCodeOf(row.account_id),
       kind: row.kind, title: row.title, body: row.body,
       questions: JSON.parse(row.questions_json) as QuestionItem[],
       source: row.source, createdAt: row.created_at, replies: this._replies(row.id),

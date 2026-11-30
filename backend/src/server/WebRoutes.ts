@@ -64,6 +64,10 @@ export function webRoutes(app: express.Express): void {
     const a = Account.rotateKey(me(req).id);
     return view(a.id);
   }));
+  app.post('/api/me/referral', HttpJson.wrap('me.referral', (req) => {
+    const id = me(req).id;
+    return { applied: Account.applyReferral(id, String(req.body?.code ?? '')), me: view(id) };
+  }));
   app.post('/api/me/bind-wechat', HttpJson.wrap('me.bindWechat', (req) => ticketView(Auth.createTicket('bind', me(req).id).id)));
   app.get('/api/me/bind-wechat/:id', HttpJson.wrap('me.bindPoll', (req) => {
     me(req);

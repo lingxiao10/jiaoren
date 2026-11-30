@@ -12,6 +12,9 @@ export class Ids {
   static apiKey(): string {
     return 'jr_' + crypto.randomBytes(20).toString('base64url');
   }
+  static refCode(): string {
+    return crypto.randomBytes(4).toString('hex');
+  }
   static digits(n: number): string {
     let s = '';
     for (let i = 0; i < n; i++) s += crypto.randomInt(0, 10).toString();

@@ -11,6 +11,9 @@ export interface AccountRow {
   api_key: string;
   pro_until: number | null;
   lang: string;
+  ref_code: string;
+  referred_by: string | null;
+  bonus_daily: number;
   created_at: number;
   updated_at: number;
 }
@@ -73,10 +76,27 @@ export class AccountStruct {
 
   static planOf(row: AccountRow): { plan: PlanId; dailyLimit: number } {
     const pro = (row.pro_until ?? 0) > Date.now();
-    return { plan: pro ? 'pro' : 'free', dailyLimit: pro ? LimitConfig.PRO_DAILY : LimitConfig.FREE_DAILY };
+    return { plan: pro ? 'pro' : 'free', dailyLimit: (pro ? LimitConfig.PRO_DAILY : LimitConfig.FREE_DAILY) + (row.bonus_daily ?? 0) };
+  }
+
+  // 双向邀请：只给刚注册（窗口期内）、还没被邀请过、不是自己邀请自己的新账号生效；双方各加额度（有上限）
+  static applyReferral(accountId: string, code: string): boolean {
+    const me = this.byId(accountId);
+    const c = String(code ?? '').trim().toLowerCase();
+    if (!c || me.referred_by || me.ref_code === c) return false;
+    if (Date.now() - me.created_at > LimitConfig.REFERRAL_WINDOW_MIN * 60000) return false;
+    const inviter = this._loadByRef(c);
+    if (!inviter) return false;
+    this._linkReferral(me.id, inviter.id, LimitConfig.REFERRAL_BONUS, LimitConfig.REFERRAL_BONUS_CAP);
+    return true;
+  }
+
+  static refCodeOf(accountId: string): string {
+    return this.byId(accountId).ref_code;
   }
 
   static view(row: AccountRow, usedToday: number): MeView {
+    const referrals = this._countReferrals(row.id);
     const p = this.planOf(row);
     return {
       id: row.id,
@@ -89,6 +109,9 @@ export class AccountStruct {
       usedToday,
       dailyLimit: p.dailyLimit,
       createdAt: row.created_at,
+      refCode: row.ref_code,
+      bonusDaily: row.bonus_daily ?? 0,
+      referrals,
     };
   }
 
@@ -100,5 +123,8 @@ export class AccountStruct {
   protected static _setOpenid(_id: string, _openid: string, _following: boolean): void { throw new Error('Not implemented'); }
   protected static _setFollowing(_id: string, _following: boolean): void { throw new Error('Not implemented'); }
   protected static _rotateKey(_id: string): void { throw new Error('Not implemented'); }
+  protected static _loadByRef(_code: string): AccountRow | undefined { throw new Error('Not implemented'); }
+  protected static _linkReferral(_id: string, _inviterId: string, _bonus: number, _cap: number): void { throw new Error('Not implemented'); }
+  protected static _countReferrals(_id: string): number { throw new Error('Not implemented'); }
   protected static _setProUntil(_id: string, _until: number): void { throw new Error('Not implemented'); }
 }
