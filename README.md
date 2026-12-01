@@ -10,7 +10,7 @@
 
 <img src="docs/demo.gif" width="300" alt="Demo: the agent asks on WeChat, you tap an option, it continues"> <img src="docs/reply-page.png" width="300" alt="Reply page on the phone">
 
-[20-second demo video (MP4)](https://wl100.fwh.bcebos.com/publish/videos/cb295183-601f-43c1-a25a-aeaf5720266a.mp4)
+[20-second demo video (MP4)](https://wl100.fwh.bcebos.com/publish/videos/cb295183-601f-43c1-a25a-aeaf5720266a.mp4) · [50-second intro with narration (中文, 横版)](https://wl100.fwh.bcebos.com/publish/videos/ce1495ea-400c-4450-9b4c-92fe5fd6ed74.mp4)
 
 ## Tools / 三个工具
 
