@@ -25,6 +25,8 @@
 1. Sign in at **https://jiaoren.xfeixie.com/app** (WeChat scan or email code) and copy your key. 用微信扫码或邮箱登录，复制 Key。
 2. Add the remote MCP server (Streamable HTTP): `https://jiaoren.xfeixie.com/mcp`
 
+**Claude.ai / Claude Desktop / ChatGPT** — no key needed: add a custom connector with the URL `https://jiaoren.xfeixie.com/mcp`, sign in, click Allow (OAuth).
+
 **Claude Code plugin** (MCP + skill + "ping me when Claude stops" hook) — then `export JIAOREN_KEY=jr_...`
 ```text
 /plugin install jiaoren --marketplace lingxiao10/jiaoren

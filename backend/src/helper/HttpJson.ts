@@ -24,6 +24,21 @@ export class HttpJson {
     if (!res.headersSent) res.status(http).json({ ok: false, code, msg: code });
   }
 
+  // OAuth 端点要求标准错误格式 {error, error_description}，不用统一信封
+  static oauth(where: string, fn: (req: express.Request, res: express.Response) => unknown) {
+    return async (req: express.Request, res: express.Response) => {
+      try {
+        const data = await fn(req, res);
+        if (!res.headersSent) res.set('Cache-Control', 'no-store').json(data);
+      } catch (e) {
+        const err = e instanceof AppError ? e : null;
+        if (!err || err.http >= 500) Logger.error(where, (e as Error)?.stack ?? String(e));
+        else Logger.info(where, (e as Error).message);
+        if (!res.headersSent) res.status(err?.http ?? 500).json({ error: err?.code ?? 'server_error', error_description: err?.code ?? 'server_error' });
+      }
+    };
+  }
+
   static cookie(req: express.Request, name: string): string | undefined {
     const raw = req.headers.cookie ?? '';
     for (const part of raw.split(';')) {

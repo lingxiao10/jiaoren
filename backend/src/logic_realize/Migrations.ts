@@ -90,6 +90,33 @@ const STEPS: Array<(d: DB) => void> = [
   `),
   // v3：首次来源（哪个教程、哪篇帖子、哪个回复页带来的），用于看各渠道转化
   (d) => d.exec(`ALTER TABLE account ADD COLUMN signup_source TEXT`),
+  // v4：MCP OAuth 2.1（动态注册客户端、授权请求、令牌），让 Claude.ai / ChatGPT 这类只认 OAuth 的客户端能连
+  (d) => d.exec(`
+    CREATE TABLE IF NOT EXISTS oauth_client(
+      id TEXT PRIMARY KEY,
+      name TEXT NOT NULL,
+      redirect_uris_json TEXT NOT NULL,
+      created_at INTEGER NOT NULL);
+    CREATE TABLE IF NOT EXISTS oauth_request(
+      id TEXT PRIMARY KEY,
+      client_id TEXT NOT NULL REFERENCES oauth_client(id),
+      redirect_uri TEXT NOT NULL,
+      code_challenge TEXT NOT NULL,
+      state TEXT,
+      account_id TEXT,
+      code_hash TEXT UNIQUE,
+      status TEXT NOT NULL DEFAULT 'pending',
+      created_at INTEGER NOT NULL,
+      expires_at INTEGER NOT NULL);
+    CREATE TABLE IF NOT EXISTS oauth_token(
+      id TEXT PRIMARY KEY,
+      account_id TEXT NOT NULL REFERENCES account(id),
+      client_id TEXT NOT NULL,
+      kind TEXT NOT NULL,
+      created_at INTEGER NOT NULL,
+      expires_at INTEGER NOT NULL);
+    CREATE INDEX IF NOT EXISTS idx_oauth_token_account ON oauth_token(account_id);
+  `),
 ];
 
 export class Migrations {

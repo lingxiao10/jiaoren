@@ -54,6 +54,6 @@ export function loginCard(cfg: PublicConfigView | null, onDone: () => void): HTM
     if (i === 0) void loadQr(); else stop?.();
   };
   tabs.append(h('button', { class: 'tab', onclick: () => show(0) }, t('login.wechat')), h('button', { class: 'tab', onclick: () => show(1) }, t('login.email')));
-  show(cfg?.wechatReady ? 0 : 1);
+  show(cfg?.wechatReady && getLang() === 'zh' ? 0 : 1);
   return h('section', { class: 'card login' }, h('h2', {}, t('login.title')), tabs, panel, status);
 }

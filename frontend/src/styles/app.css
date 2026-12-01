@@ -12,3 +12,4 @@
 .answer { color: var(--text-5); margin-top: 2px; }
 .pay { text-align: center; }
 .pay .qr { margin: 10px auto; }
+.center { text-align: center; }

@@ -3,6 +3,7 @@ import { header } from './Header';
 import { footer } from './Landing';
 import { installBlock } from './Install';
 import { loginCard } from './Login';
+import { consentCard, pendingOAuth } from './Consent';
 import { openPay } from './PayModal';
 import { t, getLang, errText } from '../i18n/trans';
 import { Api, ApiError } from '../api/Api';
@@ -14,8 +15,13 @@ import type { MeView, MessageView, PublicConfigView } from '../../../shared/type
 export async function renderDashboard(root: HTMLElement, cfg: PublicConfigView | null): Promise<void> {
   const me = await Api.me().catch(() => null);
   const rerender = () => void renderDashboard(root, cfg);
+  const oauth = pendingOAuth();
   if (!me) {
-    mount(root, header(), h('main', { class: 'app' }, loginCard(cfg, rerender)), footer());
+    mount(root, header(), h('main', { class: 'app' }, oauth ? h('p', { class: 'muted center' }, t('oauth.login_first')) : null, loginCard(cfg, rerender)), footer());
+    return;
+  }
+  if (oauth) {
+    mount(root, header(), h('main', { class: 'app' }, await consentCard(oauth)), footer());
     return;
   }
   const ref = pendingRef();

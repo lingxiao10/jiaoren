@@ -3,7 +3,7 @@
 > Jiaoren is a remote MCP server that lets an AI agent (Claude Code, Cursor, Codex, VS Code Copilot, Cline, Cherry Studio, Trae…) reach its human on WeChat or email and wait for the answer. Use it for approvals before risky actions, choices between options, and "task finished / stuck" notices while the human is away from the computer.
 
 - MCP endpoint (Streamable HTTP, stateless): https://jiaoren.xfeixie.com/mcp
-- Auth: `Authorization: Bearer <key>` header, or `?key=<key>` in the URL. Get a free key at https://jiaoren.xfeixie.com/app (WeChat scan or email code).
+- Auth: OAuth 2.1 (discovery at /.well-known/oauth-protected-resource, dynamic client registration, PKCE) — Claude.ai / Claude Desktop custom connectors and ChatGPT connectors just need the URL. Or an API key: `Authorization: Bearer <key>` header or `?key=<key>`; free key at https://jiaoren.xfeixie.com/app (WeChat scan or email code).
 - Tools: `notify(title, body?)`, `ask(question, details?, options?, questions?, wait_seconds?)`, `get_reply(id, wait_seconds?)`.
 - `ask` blocks up to 290 s (default 120 s). If the human has not answered yet it returns the message id; call `get_reply` later.
 - Free: 20 messages/day. Pro: 500/day, ¥9.9/month or ¥79/year (WeChat Pay), $1.99/month or $14.99/year (PayPal).

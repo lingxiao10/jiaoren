@@ -9,6 +9,7 @@ import { webRoutes } from './server/WebRoutes';
 import { payRoutes } from './server/PayRoutes';
 import { wechatRoutes } from './server/WechatRoutes';
 import { mcpRoute } from './server/McpRoute';
+import { oauthRoutes } from './server/OAuthRoutes';
 import { staticRoutes } from './server/StaticRoutes';
 
 async function main(): Promise<void> {
@@ -21,6 +22,7 @@ async function main(): Promise<void> {
   payRoutes(app);
   app.use(express.json({ limit: '1mb' }));
   app.use(express.urlencoded({ extended: false, limit: '256kb' }));
+  oauthRoutes(app);
   mcpRoute(app);
   agentRoutes(app);
   webRoutes(app);

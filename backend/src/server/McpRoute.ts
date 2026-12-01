@@ -7,6 +7,7 @@ import { Logger } from '../helper/Logger';
 import { AppConfig, LimitConfig } from '../config/AppConfig';
 import { Account } from '../logic_realize/Account';
 import { Message } from '../logic_realize/Message';
+import { OAuth } from '../logic_realize/OAuth';
 import type { AccountRow } from '../logic_struct/AccountStruct';
 import type { MessageView } from '../../../shared/types';
 
@@ -19,7 +20,14 @@ export function mcpRoute(app: express.Express): void {
   app.post('/mcp', async (req, res) => {
     const key = HttpJson.apiKey(req);
     const account = key ? safeAccount(key) : null;
-    const server = buildServer(account, Boolean(key), String(req.headers['user-agent'] ?? '').slice(0, 60));
+    // 没带或带错凭据：按 MCP 授权规范回 401 + WWW-Authenticate，支持 OAuth 的客户端（Claude.ai、ChatGPT 等）据此走授权
+    if (!account) {
+      res.status(401)
+        .set('WWW-Authenticate', `Bearer resource_metadata="${AppConfig.PUBLIC_BASE}/.well-known/oauth-protected-resource"${key ? ', error="invalid_token"' : ''}`)
+        .json({ jsonrpc: '2.0', error: { code: -32001, message: `Authentication required. Sign in via OAuth, or get a free API key at ${SIGNUP} and send it as Authorization: Bearer <key> (or ?key=).` }, id: null });
+      return;
+    }
+    const server = buildServer(account, true, String(req.headers['user-agent'] ?? '').slice(0, 60));
     const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined });
     res.on('close', () => { void transport.close(); void server.close(); });
     try {
@@ -39,6 +47,7 @@ export function mcpRoute(app: express.Express): void {
 
 function safeAccount(key: string): AccountRow | null {
   try {
+    if (key.startsWith('jra_')) return OAuth.accountOfAccessToken(key);
     return Account.byApiKey(key);
   } catch {
     return null;

@@ -3,15 +3,23 @@
   "name": "io.github.lingxiao10/jiaoren",
   "title": "Jiaoren — ask your human on WeChat",
   "description": "Let your agent notify you and ask you questions on WeChat or email, then wait for your reply.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "websiteUrl": "https://jiaoren.xfeixie.com",
-  "repository": { "url": "https://github.com/lingxiao10/jiaoren", "source": "github" },
+  "repository": {
+    "url": "https://github.com/lingxiao10/jiaoren",
+    "source": "github"
+  },
   "remotes": [
     {
       "type": "streamable-http",
       "url": "https://jiaoren.xfeixie.com/mcp",
       "headers": [
-        { "name": "Authorization", "description": "Bearer <your Jiaoren API key> (free at https://jiaoren.xfeixie.com/app)", "isRequired": true, "isSecret": true }
+        {
+          "name": "Authorization",
+          "description": "Optional: Bearer <API key> (free at https://jiaoren.xfeixie.com/app). OAuth 2.1 is also supported.",
+          "isRequired": false,
+          "isSecret": true
+        }
       ]
     }
   ]

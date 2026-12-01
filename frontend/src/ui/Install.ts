@@ -11,6 +11,7 @@ export function installBlock(key: string): HTMLElement {
     return h('div', { class: 'code' }, h('pre', {}, text), btn);
   };
   const tabs: Array<[string, HTMLElement]> = [
+    ['Claude.ai / ChatGPT', h('div', {}, h('p', {}, t('install.connector')), code(s.connector))],
     ['Claude Code', h('div', {}, h('p', {}, t('install.claude')), code(s.claude), h('p', {}, t('install.hooks')), code(s.hooks))],
     ['Cursor', h('div', {}, h('p', {}, t('install.cursor')), h('p', {}, h('a', { class: 'btn primary sm', href: s.cursorLink }, t('install.cursor_btn'))), code(s.cursor))],
     ['VS Code', h('div', {}, h('p', {}, t('install.vscode')), code(s.vscode))],

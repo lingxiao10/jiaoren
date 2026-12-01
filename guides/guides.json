@@ -1,5 +1,47 @@
 [
   {
+    "slug": "claude-ai-connector-wechat",
+    "lang": "zh",
+    "title": "Claude 网页版/桌面版接入微信提问：添加自定义连接器，不用 Key",
+    "desc": "在 Claude.ai 或 Claude 桌面版添加叫人连接器，Claude 需要你决定时把问题发到你微信，你回复后它继续。",
+    "intro": "不写代码也能用：Claude 网页版和桌面版支持“自定义连接器”。加上叫人以后，Claude 在需要你拍板时会把问题发到你的微信或邮箱，你在手机上回复，它在同一轮对话里接着干。授权走标准 OAuth，不用复制 Key。",
+    "steps": [
+      [
+        "先在控制台登录一次（微信扫码或邮箱）",
+        null
+      ],
+      [
+        "Claude 设置 → 连接器 → 添加自定义连接器，地址填：",
+        "https://jiaoren.xfeixie.com/mcp"
+      ],
+      [
+        "在弹出的页面点「允许」，回到 Claude 即可使用 notify、ask、get_reply",
+        null
+      ]
+    ]
+  },
+  {
+    "slug": "claude-ai-custom-connector",
+    "lang": "en",
+    "title": "Claude.ai custom connector that asks you on WeChat or email",
+    "desc": "Add Jiaoren as a custom connector in Claude.ai or Claude Desktop (OAuth, no API key). Claude can notify you and ask you questions, then wait for your reply.",
+    "intro": "Claude.ai and Claude Desktop support custom remote connectors with OAuth. Add Jiaoren and Claude can reach you on your phone (WeChat or email) when it needs a decision, then continue with your answer.",
+    "steps": [
+      [
+        "Sign in once (email works worldwide)",
+        null
+      ],
+      [
+        "Claude Settings → Connectors → Add custom connector, URL:",
+        "https://jiaoren.xfeixie.com/mcp"
+      ],
+      [
+        "Click Allow on the consent page; the notify, ask and get_reply tools appear in Claude",
+        null
+      ]
+    ]
+  },
+  {
     "slug": "claude-code-wechat",
     "lang": "zh",
     "title": "Claude Code 微信通知与手机遥控：跑完、卡住、要拍板都推到微信",
