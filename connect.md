@@ -18,7 +18,7 @@
 | 方法 路径 | 入参 | 返回 |
 |---|---|---|
 | GET `/api/health` | — | `{status:'ok'}` |
-| GET `/api/config` | — | PublicConfigView |
+| GET `/api/config` | — | PublicConfigView；当前全部免费，items 为空，paypalReady 为 false，每天基础额度 20 条 |
 | POST `/api/auth/email/start` | `{email, lang}` | `{sent}`；BAD_EMAIL 400, TOO_MANY 429 |
 | POST `/api/auth/email/verify` | `{email, code}` | MeView + Set-Cookie；BAD_CODE 400 |
 | POST `/api/auth/wechat/ticket` | — | TicketView（二维码指向 ai.xfeixie.com/jiaoren-w/t/:ticket） |
@@ -30,8 +30,8 @@
 | GET `/api/me/bind-wechat/:id` | — | `{status}`；WECHAT_TAKEN 409 在扫码页显示 |
 | POST `/api/me/test` | `{lang}` | MessageView |
 | GET `/api/me/messages?limit` | — | MessageView[] |
-| POST `/api/pay/order` | `{item: pro_month|pro_year, channel: wechat_jsapi|paypal, idempotencyKey}` | OrderView；PAYMENT_NOT_CONFIGURED 503, IDEMPOTENCY_KEY_CONFLICT 409 |
-| GET `/api/cashier/order-status?rid` | — | `{rid, status}`（免登录，rid 不可猜） |
+| POST `/api/pay/order` | — | 410 BILLING_DISABLED |
+| GET `/api/cashier/order-status?rid` | — | 410 BILLING_DISABLED |
 | GET `/api/reply/:token` | — | ReplyPageView（免登录） |
 | POST `/api/reply/:token` | `{text, answers: Answer[]}` | ReplyPageView；EMPTY_REPLY/BAD_REPLY 400 |
 
@@ -39,8 +39,8 @@
 
 | 路径 | 说明 |
 |---|---|
-| `https://ai.xfeixie.com/api/wallet/jiaoren-entry?order=` | 微信内支付入口（nginx 转发到本服务 `/api/wallet/recharge-entry`），snsapi_base → JSAPI |
+| `https://ai.xfeixie.com/api/wallet/jiaoren-entry?order=` | 410 BILLING_DISABLED |
 | `https://ai.xfeixie.com/jiaoren-w/t/:ticket` | 微信扫码登录/绑定页（转发到 `/w/t/:ticket`） |
-| POST `/api/payment/wechat-notify` | 微信支付 V2 XML 回调 |
-| GET `/api/wallet/paypal-return?rid=&cancelled=` | PayPal 返回页，查询时 capture |
+| POST `/api/payment/wechat-notify` | 410 BILLING_DISABLED |
+| GET `/api/wallet/paypal-return?rid=&cancelled=` | 410 BILLING_DISABLED |
 | `/app`、`/r/:token`、`/` | 控制台、回复页、官网 |

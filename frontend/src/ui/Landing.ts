@@ -6,8 +6,6 @@ import type { PublicConfigView } from '../../../shared/types';
 
 // 官网：一屏说清楚是什么 → 三步怎么用 → 三个工具 → 接入 → 价格 → 常见问题
 export function renderLanding(root: HTMLElement, cfg: PublicConfigView | null): void {
-  const month = cfg?.items.find((i) => i.id === 'pro_month');
-  const year = cfg?.items.find((i) => i.id === 'pro_year');
   const faq = ([1, 2, 3, 4, 5] as const).map((n) =>
     h('details', {}, h('summary', {}, t(`faq.q${n}` as TransKey)), h('p', {}, t(`faq.a${n}` as TransKey))));
   mount(root,
@@ -25,12 +23,7 @@ export function renderLanding(root: HTMLElement, cfg: PublicConfigView | null): 
         h('ul', { class: 'tools' }, h('li', {}, t('tools.notify')), h('li', {}, t('tools.ask')), h('li', {}, t('tools.get_reply')))),
       h('section', { class: 'card', id: 'install' }, h('h2', {}, t('install.title')), installBlock('')),
       h('section', { class: 'card' }, h('h2', {}, t('price.title')),
-        h('div', { class: 'prices' },
-          h('div', { class: 'price' }, h('h3', {}, t('price.free')), h('p', {}, t('price.free_desc', { n: cfg?.freeDailyLimit ?? 20 }))),
-          h('div', { class: 'price pro' }, h('h3', {}, t('price.pro')), h('p', {}, t('price.pro_desc', { n: cfg?.proDailyLimit ?? 500 })),
-            month ? h('p', { class: 'num' }, t('price.month', { cny: month.cny, usd: month.usd })) : null,
-            year ? h('p', { class: 'num' }, t('price.year', { cny: year.cny, usd: year.usd })) : null),
-        )),
+        h('p', {}, t('price.free_desc', { n: cfg?.freeDailyLimit ?? 20 }))),
       h('section', { class: 'card faq' }, h('h2', {}, t('faq.title')), ...faq),
     ),
     footer(),

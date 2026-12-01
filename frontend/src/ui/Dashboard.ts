@@ -5,7 +5,6 @@ import { installBlock } from './Install';
 import { loginCard } from './Login';
 import { consentCard, pendingOAuth } from './Consent';
 import { channelsPanel } from './Channels';
-import { openPay } from './PayModal';
 import { t, getLang, errText } from '../i18n/trans';
 import { Api, ApiError } from '../api/Api';
 import { poll } from '../logic/Poller';
@@ -35,7 +34,7 @@ export async function renderDashboard(root: HTMLElement, cfg: PublicConfigView |
   }
   const logout = h('button', { class: 'btn ghost sm', onclick: async () => { await Api.logout().catch(() => null); rerender(); } }, t('btn.logout'));
   mount(root, header([logout]), h('main', { class: 'app' },
-    keyCard(me, rerender), channelCard(me, cfg, rerender), planCard(me, cfg, rerender), inviteCard(me),
+    keyCard(me, rerender), channelCard(me, cfg, rerender), planCard(me), inviteCard(me),
     h('section', { class: 'card' }, h('h2', {}, t('dash.install')), installBlock(me.apiKey)),
     messagesCard(),
   ), footer());
@@ -86,16 +85,9 @@ function channelCard(me: MeView, cfg: PublicConfigView | null, rerender: () => v
     channelsPanel(cfg), h('p', { class: 'muted' }, t('dash.channel.order')), h('div', { class: 'row' }, test), status);
 }
 
-function planCard(me: MeView, cfg: PublicConfigView | null, rerender: () => void): HTMLElement {
-  const plan = me.plan === 'pro' && me.proUntil ? t('dash.plan.pro', { date: new Date(me.proUntil).toLocaleDateString() }) : t('dash.plan.free');
-  const buy = (cfg?.items ?? []).map((item) => h('div', { class: 'buy' },
-    h('b', {}, t(item.id === 'pro_month' ? 'pay.item.pro_month' : 'pay.item.pro_year')),
-    cfg?.wechatReady ? h('button', { class: 'btn primary sm', onclick: () => void openPay(item, 'wechat_jsapi', rerender) }, `${t('pay.channel.wechat')} ¥${item.cny}`) : null,
-    cfg?.paypalReady ? h('button', { class: 'btn sm', onclick: () => void openPay(item, 'paypal', rerender) }, `${t('pay.channel.paypal')} $${item.usd}`) : null,
-  ));
+function planCard(me: MeView): HTMLElement {
   return h('section', { class: 'card' }, h('h2', {}, t('dash.plan')),
-    h('p', {}, h('b', {}, plan), ' · ', t('dash.plan.used', { used: me.usedToday, limit: me.dailyLimit })),
-    h('p', { class: 'muted' }, t('dash.upgrade', { n: cfg?.proDailyLimit ?? 500 })), ...buy);
+    h('p', {}, t('dash.plan.used', { used: me.usedToday, limit: me.dailyLimit })));
 }
 
 function messagesCard(): HTMLElement {

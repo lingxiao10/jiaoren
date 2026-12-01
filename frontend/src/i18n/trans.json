@@ -284,8 +284,8 @@
     "en": "No messages yet. Try 'Send a test message'."
   },
   "dash.plan": {
-    "zh": "套餐与用量",
-    "en": "Plan and usage"
+    "zh": "免费用量",
+    "en": "Free allowance"
   },
   "dash.plan.free": {
     "zh": "免费版",
@@ -355,6 +355,10 @@
     "zh": "标题为空或太长",
     "en": "Title is empty or too long"
   },
+  "err.BILLING_DISABLED": {
+    "zh": "目前全部免费。",
+    "en": "All features are currently free."
+  },
   "err.CHANNEL_UNAVAILABLE": {
     "zh": "这个渠道暂未开通",
     "en": "This channel is not available yet"
@@ -420,8 +424,8 @@
     "en": "Most people in China open WeChat 100+ times a day, and official-account notices pop up like chat messages. It's the fastest way to reach you."
   },
   "faq.a3": {
-    "zh": "可以。消息能同时发到：手机/浏览器推送（扫码开启，海外也能用）、Telegram、Slack、Discord、飞书、钉钉、企业微信、Bark、ntfy、自定义 Webhook，以及邮箱。海外用户用 PayPal 付款。",
-    "en": "Yes. Messages can go to phone/browser push (scan to enable, works worldwide), Telegram, Slack, Discord, Feishu/Lark, DingTalk, WeCom, Bark, ntfy, custom webhooks, and email. Pay with PayPal outside China."
+    "zh": "可以。消息能同时发到：手机/浏览器推送（扫码开启，海外也能用）、Telegram、Slack、Discord、飞书、钉钉、企业微信、Bark、ntfy、自定义 Webhook，以及邮箱。",
+    "en": "Yes. Messages can go to phone/browser push (scan to enable, works worldwide), Telegram, Slack, Discord, Feishu/Lark, DingTalk, WeCom, Bark, ntfy, custom webhooks, and email."
   },
   "faq.a4": {
     "zh": "默认等 120 秒，最长 290 秒。没等到就先返回一个 id，AI 可以干别的，之后用 get_reply 再查。你什么时候回复都算数。",
@@ -688,8 +692,8 @@
     "en": "Free"
   },
   "price.free_desc": {
-    "zh": "每天 {n} 条通知或提问，微信和邮箱都能用",
-    "en": "{n} notices or questions a day, WeChat and email"
+    "zh": "目前所有功能免费。每个账号每天可免费发 {n} 条通知或提问，用完后第二天继续。",
+    "en": "All features are currently free. Each account gets {n} notices or questions per day. The allowance resets daily."
   },
   "price.month": {
     "zh": "{cny} 元 / 月 · ${usd}",
@@ -704,8 +708,8 @@
     "en": "{n} a day, for agents that work all day"
   },
   "price.title": {
-    "zh": "价格",
-    "en": "Pricing"
+    "zh": "免费用量",
+    "en": "Free allowance"
   },
   "price.year": {
     "zh": "{cny} 元 / 年 · ${usd}",

@@ -3,14 +3,12 @@ import QRCode from 'qrcode';
 import { HttpJson } from '../helper/HttpJson';
 import { followQrUrlOrNull, WechatOfficial } from '../helper/WechatOfficial';
 import { WechatPayV2Helper } from '../helper/WechatPayV2Helper';
-import { PaypalHelper } from '../helper/PaypalHelper';
 import { TelegramBot } from '../helper/TelegramBot';
-import { AppConfig, LimitConfig, PriceConfig } from '../config/AppConfig';
+import { AppConfig, LimitConfig } from '../config/AppConfig';
 import { t } from '../i18n/trans';
 import { Auth } from '../logic_realize/Auth';
 import { Account } from '../logic_realize/Account';
 import { Message } from '../logic_realize/Message';
-import { Payment } from '../logic_realize/Payment';
 import type { Lang, PublicConfigView, TicketView } from '../../../shared/types';
 
 const COOKIE = 'jr_sid';
@@ -34,11 +32,11 @@ export function webRoutes(app: express.Express): void {
     telegramBot: TelegramBot.enabled() ? await TelegramBot.username().catch(() => null) : null,
     slackReady: Boolean(AppConfig.SLACK_CLIENT_ID && AppConfig.SLACK_CLIENT_SECRET),
     wechatReady: WechatOfficial.isConfigured() && WechatPayV2Helper.isGzhConfigured(),
-    paypalReady: PaypalHelper.isConfigured(),
+    paypalReady: false,
     officialQrUrl: await followQrUrlOrNull(),
-    items: PriceConfig.ITEMS.map((i) => ({ ...i })),
+    items: [],
     freeDailyLimit: LimitConfig.FREE_DAILY,
-    proDailyLimit: LimitConfig.PRO_DAILY,
+    proDailyLimit: LimitConfig.FREE_DAILY,
   })));
 
   app.post('/api/auth/email/start', HttpJson.wrap('auth.emailStart', async (req) => {
@@ -82,10 +80,6 @@ export function webRoutes(app: express.Express): void {
     return Message.create(me(req), { kind: 'notice', title: t(l, 'test.title'), body: t(l, 'test.body'), source: 'dashboard' });
   }));
   app.get('/api/me/messages', HttpJson.wrap('me.messages', (req) => Message.recent(me(req).id, Number(req.query.limit ?? 20))));
-
-  app.post('/api/pay/order', HttpJson.wrap('pay.order', (req) =>
-    Payment.createItemOrder(me(req).id, String(req.body?.item ?? ''), String(req.body?.channel ?? ''), String(req.body?.idempotencyKey ?? ''))));
-  app.get('/api/cashier/order-status', HttpJson.wrap('pay.status', (req) => Payment.queryOrder(String(req.query.rid ?? ''))));
 
   app.get('/api/reply/:token', HttpJson.wrap('reply.get', (req) => Message.replyPage(String(req.params.token))));
   app.post('/api/reply/:token', HttpJson.wrap('reply.post', (req) =>

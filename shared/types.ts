@@ -119,6 +119,7 @@ export interface PublicConfigView {
   wechatReady: boolean;
   paypalReady: boolean;
   officialQrUrl: string | null;
+  /** Empty while all features are free. */
   items: PayItemView[];
   freeDailyLimit: number;
   proDailyLimit: number;

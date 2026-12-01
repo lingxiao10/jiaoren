@@ -85,8 +85,7 @@ REST: `POST /api/v1/notify`, `POST /api/v1/ask`, `GET /api/v1/messages/{id}?wait
 
 ## Pricing / 价格
 
-- **Free**: 20 notices/questions per day. 每天 20 条。
-- **Pro**: 500/day — ¥9.9/month or ¥79/year (WeChat Pay), $1.99/month or $14.99/year (PayPal).
+All features are currently free. Each account starts with 20 notices or questions per day. 所有功能暂时免费，每个账号每天可免费发 20 条通知或提问。
 
 ## Why / 为什么做这个
 
@@ -106,6 +105,6 @@ All secrets come from environment variables — see [`.env.example`](.env.exampl
 
 - A message is only ever delivered to the owner of the API key / OAuth token that sent it: their own verified email, the WeChat account they bound by scanning with that WeChat, and channels they added themselves. There is no way to address another user or an arbitrary WeChat ID.
 - WeChat binding requires the person to scan and authorize inside their own WeChat (official-account OAuth), so an OpenID can't be claimed by someone else.
-- Daily quotas per account (20 free / 500 Pro); login codes are rate-limited per email and per IP; reply links are unguessable random tokens; OAuth uses PKCE with single-use codes and rotating refresh tokens.
+- Daily quotas per account (20 free messages plus invitation bonuses); login codes are rate-limited per email and per IP; reply links are unguessable random tokens; OAuth uses PKCE with single-use codes and rotating refresh tokens.
 
 MIT License.
