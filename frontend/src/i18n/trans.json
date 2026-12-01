@@ -412,8 +412,8 @@
     "en": "Most people in China open WeChat 100+ times a day, and official-account notices pop up like chat messages. It's the fastest way to reach you."
   },
   "faq.a3": {
-    "zh": "可以。用邮箱登录，消息就发邮箱，回复链接一样能用。海外用户用 PayPal 付款。",
-    "en": "Yes. Sign in with email and messages go to your inbox with the same reply link. Pay with PayPal outside China."
+    "zh": "可以。消息能同时发到：手机/浏览器推送（扫码开启，海外也能用）、Telegram、Slack、Discord、飞书、钉钉、企业微信、Bark、ntfy、自定义 Webhook，以及邮箱。海外用户用 PayPal 付款。",
+    "en": "Yes. Messages can go to phone/browser push (scan to enable, works worldwide), Telegram, Slack, Discord, Feishu/Lark, DingTalk, WeCom, Bark, ntfy, custom webhooks, and email. Pay with PayPal outside China."
   },
   "faq.a4": {
     "zh": "默认等 120 秒，最长 290 秒。没等到就先返回一个 id，AI 可以干别的，之后用 get_reply 再查。你什么时候回复都算数。",
