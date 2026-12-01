@@ -3,6 +3,7 @@
 .lead { font-size: 1.05rem; color: var(--text-2); max-width: 680px; }
 .cta { display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 24px; }
 .demo { display: grid; gap: 10px; max-width: 520px; }
+.demo video { width: min(320px, 100%); border-radius: 18px; border: 1px solid var(--bg-3); background: var(--bg-2); }
 .bubble { padding: 12px 14px; border-radius: 14px; display: grid; gap: 4px; border: 1px solid var(--bg-3); }
 .bubble.ai { background: var(--bg-2); }
 .bubble.me { background: var(--bg-6); justify-self: end; display: flex; gap: 8px; align-items: center; }

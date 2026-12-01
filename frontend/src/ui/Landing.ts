@@ -37,11 +37,12 @@ export function renderLanding(root: HTMLElement, cfg: PublicConfigView | null): 
   );
 }
 
+const DEMO_VIDEO = 'https://wl100.fwh.bcebos.com/publish/videos/cb295183-601f-43c1-a25a-aeaf5720266a.mp4';
+
+// 20 秒演示：AI 提问 → 手机收到 → 点选项 → AI 继续（视频放在 BOS）
 function demo(): HTMLElement {
-  return h('div', { class: 'demo', 'aria-hidden': 'true' },
-    h('div', { class: 'bubble ai' }, h('b', {}, 'Claude Code · ask'), h('span', {}, t('how.1'))),
-    h('div', { class: 'bubble me' }, h('span', { class: 'chip on' }, '✓'), h('span', {}, t('how.3'))),
-  );
+  return h('div', { class: 'demo' },
+    h('video', { src: DEMO_VIDEO, autoplay: true, muted: true, loop: true, playsinline: true, preload: 'metadata', 'aria-label': t('hero.title') }));
 }
 
 export function footer(): HTMLElement {
