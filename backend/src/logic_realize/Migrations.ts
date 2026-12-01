@@ -117,6 +117,27 @@ const STEPS: Array<(d: DB) => void> = [
       expires_at INTEGER NOT NULL);
     CREATE INDEX IF NOT EXISTS idx_oauth_token_account ON oauth_token(account_id);
   `),
+  // v5：多渠道订阅（手机/浏览器推送、Telegram、Slack、Discord、飞书、钉钉、企业微信、Bark、ntfy、Webhook）
+  (d) => d.exec(`
+    CREATE TABLE IF NOT EXISTS channel(
+      id TEXT PRIMARY KEY,
+      account_id TEXT NOT NULL REFERENCES account(id),
+      kind TEXT NOT NULL,
+      label TEXT NOT NULL DEFAULT '',
+      config_json TEXT NOT NULL,
+      enabled INTEGER NOT NULL DEFAULT 1,
+      last_ok_at INTEGER,
+      last_error TEXT,
+      created_at INTEGER NOT NULL);
+    CREATE INDEX IF NOT EXISTS idx_channel_account ON channel(account_id);
+    CREATE TABLE IF NOT EXISTS channel_ticket(
+      id TEXT PRIMARY KEY,
+      account_id TEXT NOT NULL REFERENCES account(id),
+      kind TEXT NOT NULL,
+      status TEXT NOT NULL DEFAULT 'pending',
+      created_at INTEGER NOT NULL,
+      expires_at INTEGER NOT NULL);
+  `),
 ];
 
 export class Migrations {

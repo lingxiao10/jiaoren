@@ -13,3 +13,5 @@
 .pay { text-align: center; }
 .pay .qr { margin: 10px auto; }
 .center { text-align: center; }
+.channels h3 { font-size: 1rem; margin: 14px 0 6px; }
+.ch-add input { margin: 6px 0; }

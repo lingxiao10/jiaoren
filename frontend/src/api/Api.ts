@@ -1,6 +1,6 @@
 import type {
   Envelope, MeView, MessageView, OrderStatus, OrderView, PayChannel, PayItemId, PublicConfigView,
-  ReplyPageView, TicketStatusView, TicketView, Answer,
+  ReplyPageView, TicketStatusView, TicketView, Answer, ChannelView, SubTicketInfo,
 } from '../../../shared/types';
 
 // 唯一的后端调用出口：只做 HTTP 与信封解析，不写业务判断
@@ -39,6 +39,15 @@ export const Api = {
   applyReferral: (code: string, source: string) => call<{ applied: boolean; me: MeView }>('POST', '/api/me/referral', { code, source }),
   oauthRequest: (id: string) => call<{ clientName: string; redirectHost: string }>('GET', `/api/oauth/request/${encodeURIComponent(id)}`),
   oauthDecide: (id: string, allow: boolean) => call<{ redirect: string }>('POST', '/api/oauth/decide', { id, allow }),
+  channels: () => call<ChannelView[]>('GET', '/api/me/channels'),
+  addChannel: (kind: string, url: string, label: string) => call<ChannelView>('POST', '/api/me/channels', { kind, url, label }),
+  toggleChannel: (id: string, enabled: boolean) => call<ChannelView>('POST', `/api/me/channels/${encodeURIComponent(id)}/enabled`, { enabled }),
+  deleteChannel: (id: string) => call<{ done: boolean }>('POST', `/api/me/channels/${encodeURIComponent(id)}/delete`, {}),
+  testChannel: (id: string, lang: string) => call<{ ok: boolean; error: string | null }>('POST', `/api/me/channels/${encodeURIComponent(id)}/test`, { lang }),
+  channelTicket: (kind: string) => call<TicketView>('POST', '/api/me/channel-tickets', { kind }),
+  channelTicketStatus: (id: string) => call<TicketStatusView>('GET', `/api/me/channel-tickets/${encodeURIComponent(id)}`),
+  subInfo: (ticket: string) => call<SubTicketInfo>('GET', `/api/sub/${encodeURIComponent(ticket)}`),
+  subComplete: (ticket: string, subscription: unknown, label: string) => call<{ done: boolean }>('POST', `/api/sub/${encodeURIComponent(ticket)}`, { subscription, label }),
   rotateKey: () => call<MeView>('POST', '/api/me/rotate-key', {}),
   bindWechat: () => call<TicketView>('POST', '/api/me/bind-wechat', {}),
   pollBind: (id: string) => call<TicketStatusView>('GET', `/api/me/bind-wechat/${encodeURIComponent(id)}`),

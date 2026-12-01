@@ -4,6 +4,7 @@ import { footer } from './Landing';
 import { installBlock } from './Install';
 import { loginCard } from './Login';
 import { consentCard, pendingOAuth } from './Consent';
+import { channelsPanel } from './Channels';
 import { openPay } from './PayModal';
 import { t, getLang, errText } from '../i18n/trans';
 import { Api, ApiError } from '../api/Api';
@@ -62,7 +63,7 @@ function channelCard(me: MeView, cfg: PublicConfigView | null, rerender: () => v
     lines.push(h('p', { class: 'warn' }, t('dash.bind.follow')), h('img', { class: 'qr', src: cfg.officialQrUrl, alt: 'QR' }));
   }
   if (me.email) lines.push(h('p', {}, t('dash.channel.email', { email: me.email })));
-  if (!me.wechatBound && !me.email) lines.push(h('p', { class: 'warn' }, t('dash.channel.none')));
+
   if (!me.wechatBound && cfg?.wechatReady) {
     lines.push(h('button', { class: 'btn', onclick: async () => {
       const tk = await Api.bindWechat().catch((e) => { status.textContent = errText(e instanceof ApiError ? e.code : 'INTERNAL'); return null; });
@@ -82,7 +83,7 @@ function channelCard(me: MeView, cfg: PublicConfigView | null, rerender: () => v
       .catch((e) => { status.textContent = errText(e instanceof ApiError ? e.code : 'INTERNAL'); status.className = 'status err'; });
   } }, t('btn.test'));
   return h('section', { class: 'card' }, h('h2', {}, t('dash.channels')), ...lines, box,
-    h('p', { class: 'muted' }, t('dash.channel.order')), h('div', { class: 'row' }, test), status);
+    channelsPanel(cfg), h('p', { class: 'muted' }, t('dash.channel.order')), h('div', { class: 'row' }, test), status);
 }
 
 function planCard(me: MeView, cfg: PublicConfigView | null, rerender: () => void): HTMLElement {

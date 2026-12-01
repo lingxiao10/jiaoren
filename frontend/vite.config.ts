@@ -11,6 +11,7 @@ export default defineConfig({
         index: resolve(__dirname, 'index.html'),
         app: resolve(__dirname, 'app.html'),
         reply: resolve(__dirname, 'reply.html'),
+        sub: resolve(__dirname, 'sub.html'),
       },
     },
   },

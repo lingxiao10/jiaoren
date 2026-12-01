@@ -36,7 +36,7 @@ export interface MessageView {
   body: string;
   questions: QuestionItem[];
   status: MessageStatus;
-  channel: Channel | null;
+  channel: string | null;
   deliveryError: string | null;
   source: string | null;
   createdAt: number;
@@ -96,7 +96,25 @@ export interface TicketStatusView {
   status: 'pending' | 'done' | 'expired';
 }
 
+export type ChannelKind = 'webpush' | 'telegram' | 'slack' | 'discord' | 'feishu' | 'dingtalk' | 'wecom' | 'bark' | 'ntfy' | 'webhook';
+
+export interface ChannelView {
+  id: string;
+  kind: ChannelKind;
+  label: string;
+  enabled: boolean;
+  lastOkAt: number | null;
+  lastError: string | null;
+  createdAt: number;
+}
+
+export interface SubTicketInfo {
+  kind: 'webpush';
+  vapidPublicKey: string;
+}
+
 export interface PublicConfigView {
+  telegramBot: string | null;
   wechatReady: boolean;
   paypalReady: boolean;
   officialQrUrl: string | null;

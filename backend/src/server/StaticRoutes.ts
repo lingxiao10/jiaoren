@@ -11,6 +11,7 @@ export function staticRoutes(app: express.Express): void {
   };
   app.get('/app', page('app.html'));
   app.get('/r/:token', page('reply.html'));
+  app.get('/s/:ticket', page('sub.html'));
   app.get(/^\/MP_verify_[A-Za-z0-9]+\.txt$/, (req, res) => {
     const file = path.join(AppConfig.VERIFY_DIR, path.basename(req.path));
     if (!fs.existsSync(file)) { res.status(404).end(); return; }

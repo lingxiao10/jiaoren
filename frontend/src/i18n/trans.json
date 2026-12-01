@@ -63,6 +63,150 @@
     "zh": "登录",
     "en": "Sign in"
   },
+  "ch.add": {
+    "zh": "添加",
+    "en": "Add"
+  },
+  "ch.add_hint": {
+    "zh": "点一个添加：扫码类用手机扫一下就好；群机器人类把机器人地址粘贴进来。",
+    "en": "Pick one to add: scan-type ones take one scan on your phone; bot-type ones need the bot URL pasted."
+  },
+  "ch.added": {
+    "zh": "已添加，以后消息会同时发到这里",
+    "en": "Added. Messages will also go here."
+  },
+  "ch.delete": {
+    "zh": "删除",
+    "en": "Delete"
+  },
+  "ch.delete_confirm": {
+    "zh": "删除这个接收方式？",
+    "en": "Delete this channel?"
+  },
+  "ch.err": {
+    "zh": "上次失败：{err}",
+    "en": "Last error: {err}"
+  },
+  "ch.howto.bark": {
+    "zh": "Bark：打开 Bark App，复制 https://api.day.app/你的key 地址。",
+    "en": "Bark: open the Bark app and copy your https://api.day.app/<key> URL."
+  },
+  "ch.howto.dingtalk": {
+    "zh": "钉钉：群设置 → 机器人 → 自定义，安全设置选「自定义关键词」填「叫人」，复制地址。",
+    "en": "DingTalk: group settings → Robot → Custom; set keyword security to 叫人, copy the URL."
+  },
+  "ch.howto.discord": {
+    "zh": "Discord：频道设置 → 整合 → Webhook → 新建，复制地址。",
+    "en": "Discord: Channel settings → Integrations → Webhooks → New, copy the URL."
+  },
+  "ch.howto.feishu": {
+    "zh": "飞书：群设置 → 群机器人 → 添加自定义机器人，复制 Webhook 地址。",
+    "en": "Feishu/Lark: group settings → Bots → add custom bot, copy the webhook URL."
+  },
+  "ch.howto.ntfy": {
+    "zh": "ntfy：在 ntfy App 订阅一个只有你知道的主题，填 https://ntfy.sh/主题名。",
+    "en": "ntfy: subscribe to a secret topic in the ntfy app, then paste https://ntfy.sh/<topic>."
+  },
+  "ch.howto.slack": {
+    "zh": "Slack：在频道里添加 Incoming Webhooks 应用，复制 https://hooks.slack.com/... 地址。",
+    "en": "Slack: add the Incoming Webhooks app to a channel and copy the https://hooks.slack.com/... URL."
+  },
+  "ch.howto.webhook": {
+    "zh": "任意 https 地址，我们会 POST 一个 JSON（标题、正文、选项、回复链接）。",
+    "en": "Any https URL; we POST JSON with title, body, options and the reply link."
+  },
+  "ch.howto.wecom": {
+    "zh": "企业微信：群聊 → 添加群机器人，复制 Webhook 地址。",
+    "en": "WeCom: group chat → Add group bot, copy the webhook URL."
+  },
+  "ch.kind.bark": {
+    "zh": "Bark（iPhone）",
+    "en": "Bark (iPhone)"
+  },
+  "ch.kind.dingtalk": {
+    "zh": "钉钉群机器人",
+    "en": "DingTalk bot"
+  },
+  "ch.kind.discord": {
+    "zh": "Discord",
+    "en": "Discord"
+  },
+  "ch.kind.feishu": {
+    "zh": "飞书群机器人",
+    "en": "Feishu / Lark bot"
+  },
+  "ch.kind.ntfy": {
+    "zh": "ntfy",
+    "en": "ntfy"
+  },
+  "ch.kind.slack": {
+    "zh": "Slack",
+    "en": "Slack"
+  },
+  "ch.kind.telegram": {
+    "zh": "Telegram",
+    "en": "Telegram"
+  },
+  "ch.kind.webhook": {
+    "zh": "自定义 Webhook",
+    "en": "Custom webhook"
+  },
+  "ch.kind.webpush": {
+    "zh": "手机/浏览器推送",
+    "en": "Phone / browser push"
+  },
+  "ch.kind.wecom": {
+    "zh": "企业微信群机器人",
+    "en": "WeCom bot"
+  },
+  "ch.label_ph": {
+    "zh": "备注（可不填）",
+    "en": "Label (optional)"
+  },
+  "ch.none": {
+    "zh": "还没有添加。",
+    "en": "None yet."
+  },
+  "ch.ok_at": {
+    "zh": "上次成功：{time}",
+    "en": "Last delivered: {time}"
+  },
+  "ch.open_here": {
+    "zh": "在这台设备上打开",
+    "en": "Open on this device"
+  },
+  "ch.pause": {
+    "zh": "暂停",
+    "en": "Pause"
+  },
+  "ch.paused": {
+    "zh": "已暂停",
+    "en": "paused"
+  },
+  "ch.resume": {
+    "zh": "恢复",
+    "en": "Resume"
+  },
+  "ch.scan_push": {
+    "zh": "用手机扫码（或在要接收的电脑浏览器里打开下面的链接），点「开启通知」。iPhone 需要先添加到主屏幕。",
+    "en": "Scan with your phone (or open the link below in the browser that should receive), then tap Enable. On iPhone, add it to the Home Screen first."
+  },
+  "ch.scan_tg": {
+    "zh": "用手机扫码，在 Telegram 里点 Start 即可。",
+    "en": "Scan with your phone and tap Start in Telegram."
+  },
+  "ch.test": {
+    "zh": "测试",
+    "en": "Test"
+  },
+  "ch.title": {
+    "zh": "其他接收方式（可同时开多个）",
+    "en": "More ways to receive (use several at once)"
+  },
+  "ch.url_ph": {
+    "zh": "粘贴地址",
+    "en": "Paste the URL"
+  },
   "dash.bind.done": {
     "zh": "微信已绑定",
     "en": "WeChat linked"
@@ -88,8 +232,8 @@
     "en": "No delivery channel yet: link WeChat, or sign in with email."
   },
   "dash.channel.order": {
-    "zh": "优先发微信，微信发不出去时发邮箱。",
-    "en": "WeChat first; email if WeChat fails."
+    "zh": "每条消息会同时发到所有开启的方式（已绑定的微信也算）；都没发成功时再发邮箱。",
+    "en": "Each message goes to every enabled channel (and linked WeChat); email is the fallback if none succeed."
   },
   "dash.channels": {
     "zh": "消息发到哪里",
@@ -163,6 +307,14 @@
     "zh": "正文太长",
     "en": "Body too long"
   },
+  "err.BAD_CHANNEL": {
+    "zh": "不支持的接收方式",
+    "en": "Unsupported channel"
+  },
+  "err.BAD_CHANNEL_URL": {
+    "zh": "地址不对：请粘贴该平台提供的完整 https 地址",
+    "en": "Invalid URL: paste the full https URL from that service"
+  },
   "err.BAD_CODE": {
     "zh": "验证码不对或已过期",
     "en": "Wrong or expired code"
@@ -187,9 +339,17 @@
     "zh": "回复太长",
     "en": "Reply too long"
   },
+  "err.BAD_SUBSCRIPTION": {
+    "zh": "订阅信息不完整，请刷新后重试",
+    "en": "Invalid subscription, refresh and try again"
+  },
   "err.BAD_TITLE": {
     "zh": "标题为空或太长",
     "en": "Title is empty or too long"
+  },
+  "err.CHANNEL_UNAVAILABLE": {
+    "zh": "这个渠道暂未开通",
+    "en": "This channel is not available yet"
   },
   "err.EMPTY_REPLY": {
     "zh": "写点什么或选一个选项再提交",
@@ -219,6 +379,10 @@
     "zh": "这个付款方式暂时不可用，请换另一种",
     "en": "This payment method is unavailable right now. Try the other one"
   },
+  "err.PUSH_FAILED": {
+    "zh": "这个浏览器没能开启推送（无痕模式或系统禁止了通知）。换一个浏览器，或在系统设置里允许通知后再试。",
+    "en": "This browser could not enable push (private mode or notifications blocked). Try another browser or allow notifications in system settings."
+  },
   "err.QUOTA_EXCEEDED": {
     "zh": "今天的额度用完了",
     "en": "Daily quota used up"
@@ -230,6 +394,10 @@
   "err.TOO_MANY": {
     "zh": "太频繁了，请一小时后再试",
     "en": "Too many attempts. Try again in an hour"
+  },
+  "err.TOO_MANY_CHANNELS": {
+    "zh": "最多添加 10 个接收方式",
+    "en": "Up to 10 channels"
   },
   "err.WECHAT_TAKEN": {
     "zh": "这个微信已经绑定了另一个账号",
@@ -586,6 +754,38 @@
   "status.sending": {
     "zh": "发送中…",
     "en": "Sending…"
+  },
+  "sub.denied": {
+    "zh": "通知权限被拒绝了，请在浏览器设置里允许本站通知后再试。",
+    "en": "Notification permission was denied. Allow notifications for this site in browser settings and try again."
+  },
+  "sub.desc": {
+    "zh": "开启后，你的 AI 发来的通知和提问会直接弹在这台设备上，点开就能回复。",
+    "en": "Once enabled, your agent's notices and questions pop up on this device; tap to reply."
+  },
+  "sub.done": {
+    "zh": "已开启。可以关掉这个页面了。",
+    "en": "Enabled. You can close this page."
+  },
+  "sub.enable": {
+    "zh": "开启通知",
+    "en": "Enable notifications"
+  },
+  "sub.eyebrow": {
+    "zh": "叫人 Jiaoren",
+    "en": "Jiaoren"
+  },
+  "sub.ios": {
+    "zh": "iPhone 需要两步：点 Safari 底部的「分享」→「添加到主屏幕」，然后从主屏幕的「叫人」图标打开，再点「开启通知」。（需要 iOS 16.4 以上）",
+    "en": "On iPhone: tap Share → Add to Home Screen in Safari, open Jiaoren from the Home Screen icon, then tap Enable notifications. (iOS 16.4+)"
+  },
+  "sub.title": {
+    "zh": "在这台设备上接收 AI 的消息",
+    "en": "Get your agent's messages on this device"
+  },
+  "sub.unsupported": {
+    "zh": "这个浏览器不支持网页推送，请换 Chrome、Edge、Safari 或 Firefox。",
+    "en": "This browser does not support web push. Try Chrome, Edge, Safari or Firefox."
   },
   "theme.dark": {
     "zh": "暗色",

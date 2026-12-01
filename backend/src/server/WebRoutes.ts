@@ -4,6 +4,7 @@ import { HttpJson } from '../helper/HttpJson';
 import { followQrUrlOrNull, WechatOfficial } from '../helper/WechatOfficial';
 import { WechatPayV2Helper } from '../helper/WechatPayV2Helper';
 import { PaypalHelper } from '../helper/PaypalHelper';
+import { TelegramBot } from '../helper/TelegramBot';
 import { AppConfig, LimitConfig, PriceConfig } from '../config/AppConfig';
 import { t } from '../i18n/trans';
 import { Auth } from '../logic_realize/Auth';
@@ -30,6 +31,7 @@ export function webRoutes(app: express.Express): void {
   app.get('/api/health', (_req, res) => { res.json({ ok: true, data: { status: 'ok' } }); });
 
   app.get('/api/config', HttpJson.wrap('web.config', async (): Promise<PublicConfigView> => ({
+    telegramBot: TelegramBot.enabled() ? await TelegramBot.username().catch(() => null) : null,
     wechatReady: WechatOfficial.isConfigured() && WechatPayV2Helper.isGzhConfigured(),
     paypalReady: PaypalHelper.isConfigured(),
     officialQrUrl: await followQrUrlOrNull(),

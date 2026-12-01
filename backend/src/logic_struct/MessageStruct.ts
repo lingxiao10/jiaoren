@@ -14,7 +14,7 @@ export interface MessageRow {
   questions_json: string;
   reply_token: string;
   status: 'sent' | 'failed' | 'answered';
-  channel: 'wechat' | 'email' | null;
+  channel: string | null;
   delivery_error: string | null;
   source: string | null;
   created_at: number;

@@ -8,6 +8,7 @@ import { WechatOfficial } from '../helper/WechatOfficial';
 import { AppConfig, LimitConfig } from '../config/AppConfig';
 import { t } from '../i18n/trans';
 import { Account } from './Account';
+import { Channel } from './Channel';
 import { MessageStruct, MessageRow } from '../logic_struct/MessageStruct';
 import type { AccountRow } from '../logic_struct/AccountStruct';
 import type { Answer, Lang, MessageKind, MessageView, QuestionItem, ReplyPageView, ReplyView } from '../../../shared/types';
@@ -67,33 +68,38 @@ export class Message extends MessageStruct {
     return this._loadOwned(accountId, id)!;
   }
 
-  // 投递顺序：已绑定的微信 → 邮箱；都失败就把原因记在消息上（消息照样能在控制台看到）
+  // 投递：已绑定的微信 + 用户添加的全部渠道（并行）；一个都没成功时再发邮件兜底
   protected static async _deliver(row: MessageRow, account: AccountRow): Promise<void> {
     const url = `${AppConfig.PUBLIC_BASE}/r/${row.reply_token}`;
     const lang = (account.lang === 'en' ? 'en' : 'zh') as Lang;
+    const questions = JSON.parse(row.questions_json) as QuestionItem[];
+    const options = questions.length === 1 && questions[0].type === 'single' ? questions[0].options ?? [] : [];
     const errors: string[] = [];
-    if (account.wechat_openid && WechatOfficial.isConfigured()) {
+    const ok: string[] = [];
+    const wechat = async () => {
+      if (!account.wechat_openid || !WechatOfficial.isConfigured()) return;
       try {
         await WechatOfficial.sendTemplate(account.wechat_openid, row.title, t(lang, row.kind === 'question' ? 'wx.status.question' : 'wx.status.notice'), url);
-        return this._markDelivery(row.id, 'wechat', null);
+        ok.push('wechat');
+        if (account.wechat_following !== 1) Account.setFollowing(account.id, true);
       } catch (e) {
         const msg = (e as Error).message;
-        errors.push(msg);
+        errors.push('wechat: ' + msg);
         if (msg.includes(':43004:')) Account.setFollowing(account.id, false);
-        Logger.warn('Message.deliver', `wechat failed id=${row.id}: ${msg}`);
       }
-    }
-    if (account.email && Mailer.isConfigured()) {
+    };
+    const [, results] = await Promise.all([wechat(), Channel.deliverAll(account.id, { kind: row.kind, title: row.title, body: row.body, url, replyToken: row.reply_token, options })]);
+    for (const r of results) (r.ok ? ok : errors).push(r.ok ? r.kind : `${r.kind}: ${r.error}`);
+    if (ok.length === 0 && account.email && Mailer.isConfigured()) {
       try {
         await Mailer.send(account.email, t(lang, row.kind === 'question' ? 'mail.msg.subject.question' : 'mail.msg.subject.notice', { title: row.title }),
           this._mailHtml(row, url, lang), `${row.title}\n\n${row.body}\n\n${url}`);
-        return this._markDelivery(row.id, 'email', errors.length ? errors.join('; ') : null);
+        ok.push('email');
       } catch (e) {
-        errors.push((e as Error).message);
-        Logger.warn('Message.deliver', `email failed id=${row.id}: ${(e as Error).message}`);
+        errors.push('email: ' + (e as Error).message);
       }
     }
-    this._markDelivery(row.id, null, errors.join('; ') || 'NO_CHANNEL');
+    this._markDelivery(row.id, ok.length ? ok.join(',') : null, errors.length ? errors.join('; ') : ok.length ? null : 'NO_CHANNEL');
   }
 
   private static _mailHtml(row: MessageRow, url: string, lang: Lang): string {
@@ -102,7 +108,7 @@ export class Message extends MessageStruct {
       `<p><a href="${url}">${Text.escape(t(lang, 'mail.msg.open'))}</a></p><p><small>${Text.escape(t(lang, 'mail.msg.footer'))} ${AppConfig.PUBLIC_BASE}</small></p>`;
   }
 
-  private static _markDelivery(id: string, channel: 'wechat' | 'email' | null, error: string | null): void {
+  private static _markDelivery(id: string, channel: string | null, error: string | null): void {
     db().prepare("UPDATE message SET channel = ?, delivery_error = ?, status = CASE WHEN ? IS NULL THEN 'failed' ELSE status END WHERE id = ?")
       .run(channel, error ? error.slice(0, 500) : null, channel, id);
   }

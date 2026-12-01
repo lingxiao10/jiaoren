@@ -104,8 +104,8 @@
     "en": "Jiaoren Pro, 1 year"
   },
   "test.body": {
-    "zh": "看到这条，说明你的 AI 以后可以通过这里找到你。点开可以回复一句试试。",
-    "en": "If you see this, your AI can now reach you here. Open it and try replying."
+    "zh": "看到这条，说明你的 AI 以后可以通过这个渠道找到你。",
+    "en": "If you see this, your agent can now reach you on this channel."
   },
   "test.title": {
     "zh": "测试消息：叫人 Jiaoren 已接通",

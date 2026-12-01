@@ -19,6 +19,10 @@ export const AppConfig = {
   RUNTIME_PORT_FILE: path.join(ROOT, '.runtime-port'),
   FRONTEND_DIST: path.join(ROOT, 'frontend', 'dist'),
   CREDENTIALS_FILE: '/home/claudeuser/tools/credentials.local/catalog.json',
+  // 访问 Telegram、Discord、Google 推送等境外服务走本机代理（国内服务器直连不通）
+  PROXY: process.env.JIAOREN_PROXY ?? '',
+  TELEGRAM_TOKEN: process.env.JIAOREN_TELEGRAM_TOKEN ?? '',
+  VAPID_FILE: path.join(ROOT, 'data', 'vapid.json'),
   LOG_LEVEL: (process.env.JIAOREN_LOG_LEVEL ?? 'info') as 'debug' | 'info' | 'warn' | 'error',
 };
 
@@ -61,6 +65,24 @@ export const WechatTemplateConfig = {
   TIME_FIELD: 'time15',
   STATUS_FIELD: 'short_thing5',
   TITLE_CHARS: 20,
+};
+
+// 可粘贴地址订阅的渠道：地址必须以这些前缀开头（bark/ntfy/webhook 允许任意 https，私网地址一律拒绝）
+export const ChannelConfig = {
+  KINDS: ['webpush', 'telegram', 'slack', 'discord', 'feishu', 'dingtalk', 'wecom', 'bark', 'ntfy', 'webhook'] as const,
+  URL_PREFIX: {
+    slack: ['https://hooks.slack.com/'],
+    discord: ['https://discord.com/api/webhooks/', 'https://discordapp.com/api/webhooks/'],
+    feishu: ['https://open.feishu.cn/open-apis/bot/', 'https://open.larksuite.com/open-apis/bot/'],
+    dingtalk: ['https://oapi.dingtalk.com/robot/send'],
+    wecom: ['https://qyapi.weixin.qq.com/cgi-bin/webhook/send'],
+    bark: ['https://'],
+    ntfy: ['https://'],
+    webhook: ['https://'],
+  } as Record<string, string[]>,
+  MAX_PER_ACCOUNT: 10,
+  TICKET_MINUTES: 15,
+  BODY_CHARS: 600,
 };
 
 export const MailConfig = {

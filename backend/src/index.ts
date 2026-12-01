@@ -10,6 +10,8 @@ import { payRoutes } from './server/PayRoutes';
 import { wechatRoutes } from './server/WechatRoutes';
 import { mcpRoute } from './server/McpRoute';
 import { oauthRoutes } from './server/OAuthRoutes';
+import { channelRoutes } from './server/ChannelRoutes';
+import { TelegramInbox } from './logic_realize/TelegramInbox';
 import { staticRoutes } from './server/StaticRoutes';
 
 async function main(): Promise<void> {
@@ -26,11 +28,13 @@ async function main(): Promise<void> {
   mcpRoute(app);
   agentRoutes(app);
   webRoutes(app);
+  channelRoutes(app);
   wechatRoutes(app);
   staticRoutes(app);
   app.listen(AppConfig.PORT, AppConfig.HOST, () => {
     fs.writeFileSync(AppConfig.RUNTIME_PORT_FILE, String(AppConfig.PORT));
     Logger.info('index', `jiaoren listening on http://${AppConfig.HOST}:${AppConfig.PORT}`);
+    TelegramInbox.start();
   });
 }
 
