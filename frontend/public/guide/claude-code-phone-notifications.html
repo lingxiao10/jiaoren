@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Claude Code notifications on your phone — and reply to continue</title><meta name="description" content="Get pinged when Claude Code stops or needs a decision, answer from your phone, and the agent continues in the same turn.">
+<link rel="canonical" href="https://jiaoren.xfeixie.com/guide/claude-code-phone-notifications"><link rel="stylesheet" href="/theme-light.css"><link rel="stylesheet" href="/theme-dark.css"><link rel="stylesheet" href="/guide.css">
+<script src="/theme-boot.js"></script><script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"Claude Code notifications on your phone — and reply to continue","description":"Get pinged when Claude Code stops or needs a decision, answer from your phone, and the agent continues in the same turn.","step":[{"@type":"HowToStep","text":"Get a free key"},{"@type":"HowToStep","text":"Ping on every stop (~/.claude/settings.json)"},{"@type":"HowToStep","text":"Ask and wait (MCP)"}]}</script></head><body class="guide"><main>
+<p><a href="/">Jiaoren home</a></p><h1>Claude Code notifications on your phone — and reply to continue</h1><p class="lead">Hooks can tell you Claude Code stopped; they cannot carry your answer back. Jiaoren does both: a Stop hook for pings, and an MCP ask tool that waits for your reply.</p>
+<p><a class="cta" href="https://jiaoren.xfeixie.com/app?utm_source=guide&utm_campaign=claude-code-phone-notifications">Get a free key</a></p>
+<ol class="steps"><li><p>Get a free key → <a href="https://jiaoren.xfeixie.com/app?utm_source=guide&utm_campaign=claude-code-phone-notifications">https://jiaoren.xfeixie.com/app</a></p></li><li><p>Ping on every stop (~/.claude/settings.json)</p><pre><code>{
+  &quot;hooks&quot;: {
+    &quot;Stop&quot;: [
+      {
+        &quot;hooks&quot;: [
+          {
+            &quot;type&quot;: &quot;command&quot;,
+            &quot;command&quot;: &quot;curl -s \&quot;https://jiaoren.xfeixie.com/send/YOUR_KEY?title=Claude%20Code%20stopped\&quot; &gt;/dev/null&quot;
+          }
+        ]
+      }
+    ]
+  }
+}</code></pre></li><li><p>Ask and wait (MCP)</p><pre><code>claude mcp add --transport http jiaoren https://jiaoren.xfeixie.com/mcp --header &quot;Authorization: Bearer YOUR_KEY&quot;</code></pre></li></ol><p>Free: 20 messages/day. Pro: $1.99/month for 500/day.</p><p class="muted">Messages go only to the key owner; we never see your code, only the text your agent chooses to send.</p>
+<h2>More setup guides</h2><ul><li><a href="/guide/human-in-the-loop-mcp">Human-in-the-loop MCP server: ask the user and wait for the answer</a></li></ul></main></body></html>

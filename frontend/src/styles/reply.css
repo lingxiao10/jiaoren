@@ -11,3 +11,4 @@ legend { font-weight: 600; padding: 0 4px; }
 .opt input { width: auto; transform: scale(1.25); }
 .done-reply { background: var(--bg-6); border-radius: 12px; padding: 6px 12px; margin: 10px 0; }
 .powered { display: block; margin-top: 28px; font-size: 0.85rem; color: var(--text-3); text-align: center; }
+.reply .btn.block + .btn.block { margin-top: 10px; }

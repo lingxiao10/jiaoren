@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "jiaoren": {
+      "type": "http",
+      "url": "https://jiaoren.xfeixie.com/mcp",
+      "headers": { "Authorization": "Bearer ${JIAOREN_KEY}" }
+    }
+  }
+}

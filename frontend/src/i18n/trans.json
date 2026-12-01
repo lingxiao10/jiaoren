@@ -283,6 +283,10 @@
     "zh": "GitHub",
     "en": "GitHub"
   },
+  "footer.guides": {
+    "zh": "接入教程",
+    "en": "Guides"
+  },
   "footer.made": {
     "zh": "叫人 Jiaoren · 让 AI 找得到你",
     "en": "Jiaoren · so your AI can reach you"
@@ -510,6 +514,18 @@
   "reply.done": {
     "zh": "已送达，AI 会接着干活。可以关掉这个页面了。",
     "en": "Delivered. Your AI will carry on. You can close this page."
+  },
+  "reply.forward": {
+    "zh": "转给别人来回答",
+    "en": "Forward to someone else"
+  },
+  "reply.forward_copied": {
+    "zh": "链接已复制，发给对方即可",
+    "en": "Link copied, send it to them"
+  },
+  "reply.forward_text": {
+    "zh": "AI 想请你帮忙回答一下：",
+    "en": "An AI agent needs your answer:"
   },
   "reply.from": {
     "zh": "来自 {source} · {time}",

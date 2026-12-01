@@ -1,4 +1,4 @@
-import { h, mount, fmtTime } from './Dom';
+import { h, mount, fmtTime, copyText } from './Dom';
 import { header } from './Header';
 import { renderMarkdown } from './Markdown';
 import { t, errText } from '../i18n/trans';
@@ -30,6 +30,12 @@ function draw(root: HTMLElement, token: string, page: ReplyPageView, justSent: b
     if (next instanceof ApiError) { status.textContent = errText(next.code); status.className = 'status err'; return; }
     draw(root, token, next, true);
   });
+  const forward = h('button', { class: 'btn block' }, t('reply.forward'));
+  forward.addEventListener('click', async () => {
+    const url = location.href;
+    if (navigator.share) { await navigator.share({ title: page.title, text: t('reply.forward_text'), url }).catch(() => undefined); return; }
+    await copyText(url, forward, t('reply.forward_copied'), t('reply.forward'));
+  });
   const history = page.replies.map((r) => h('div', { class: 'done-reply' },
     h('p', { class: 'muted small' }, t('reply.answered_at', { time: fmtTime(r.createdAt) })),
     h('p', {}, [...r.answers.flatMap((a) => [...a.selected, a.text]), r.text].filter(Boolean).join(' · '))));
@@ -41,7 +47,7 @@ function draw(root: HTMLElement, token: string, page: ReplyPageView, justSent: b
     justSent ? h('p', { class: 'status ok' }, t('reply.done')) : null,
     ...history,
     page.replies.length ? h('p', { class: 'muted' }, t('reply.more')) : null,
-    ...forms.map((f) => f.el), text, submit, status,
+    ...forms.map((f) => f.el), text, submit, status, forward,
     h('a', { class: 'powered', href: `/?from=reply${page.refCode ? '&ref=' + encodeURIComponent(page.refCode) : ''}` }, t('reply.powered')),
   ));
 }

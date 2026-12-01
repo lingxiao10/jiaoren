@@ -18,5 +18,5 @@ export function staticRoutes(app: express.Express): void {
   });
   app.get('/.well-known/glama.json', (_req, res) => { res.type('application/json').sendFile(path.join(dist, '.well-known', 'glama.json')); });
   app.use('/assets', express.static(path.join(dist, 'assets'), { immutable: true, maxAge: '365d' }));
-  app.use(express.static(dist, { index: 'index.html', maxAge: '10m' }));
+  app.use(express.static(dist, { index: 'index.html', maxAge: '10m', extensions: ['html'] }));
 }

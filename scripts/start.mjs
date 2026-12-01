@@ -38,6 +38,7 @@ const be = path.join(ROOT, 'backend');
 rmSync(path.join(be, 'dist.tmp'), { recursive: true, force: true });
 guarded(be, ['pnpm', 'exec', 'tsc', '-p', 'tsconfig.json', '--outDir', 'dist.tmp']);
 swap(be);
+run('node', [path.join(ROOT, 'scripts/gen-guides.mjs')], ROOT);
 const fe = path.join(ROOT, 'frontend');
 guarded(fe, ['pnpm', 'run', 'build'], { JR_OUT_DIR: 'dist.tmp' });
 swap(fe);

@@ -1,0 +1,24 @@
+{
+  "name": "jiaoren",
+  "description": "Jiaoren (叫人): let your coding agent ping you on WeChat/email and wait for your answer.",
+  "owner": {
+    "name": "lingxiao10",
+    "url": "https://github.com/lingxiao10"
+  },
+  "plugins": [
+    {
+      "name": "jiaoren",
+      "source": "./plugins/jiaoren",
+      "description": "Let your agent ping you on WeChat/email and wait for your answer (MCP tools + skill + Stop-hook notification).",
+      "version": "0.1.0",
+      "homepage": "https://jiaoren.xfeixie.com",
+      "keywords": [
+        "human-in-the-loop",
+        "wechat",
+        "notifications",
+        "approval",
+        "remote-control"
+      ]
+    }
+  ]
+}

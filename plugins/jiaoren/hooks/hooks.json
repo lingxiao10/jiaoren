@@ -1,0 +1,14 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -n \"$JIAOREN_KEY\" ] && [ \"$JIAOREN_STOP_PING\" != \"0\" ] && curl -s -m 8 -X POST https://jiaoren.xfeixie.com/api/v1/notify -H \"Authorization: Bearer $JIAOREN_KEY\" -H 'Content-Type: application/json' -d \"{\\\"title\\\":\\\"Claude Code 停下来了\\\",\\\"body\\\":\\\"$(basename \"$PWD\")\\\",\\\"source\\\":\\\"claude-code-hook\\\"}\" >/dev/null; exit 0"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Claude Code 微信通知与手机遥控：跑完、卡住、要拍板都推到微信</title><meta name="description" content="让 Claude Code 跑长任务时在微信里通知你、问你要不要继续，你在手机上点选项它接着干。三分钟配置，免费。">
+<link rel="canonical" href="https://jiaoren.xfeixie.com/guide/claude-code-wechat"><link rel="stylesheet" href="/theme-light.css"><link rel="stylesheet" href="/theme-dark.css"><link rel="stylesheet" href="/guide.css">
+<script src="/theme-boot.js"></script><script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"Claude Code 微信通知与手机遥控：跑完、卡住、要拍板都推到微信","description":"让 Claude Code 跑长任务时在微信里通知你、问你要不要继续，你在手机上点选项它接着干。三分钟配置，免费。","step":[{"@type":"HowToStep","text":"在控制台登录，复制 Key"},{"@type":"HowToStep","text":"添加 MCP（终端执行）"},{"@type":"HowToStep","text":"或者装插件（含 MCP、技能和停下来就提醒的钩子），然后设置环境变量 JIAOREN_KEY"},{"@type":"HowToStep","text":"只要“停下来就提醒”、不需要回复：写进 ~/.claude/settings.json"},{"@type":"HowToStep","text":"想让它每步都来问你：写进 CLAUDE.md"}]}</script></head><body class="guide"><main>
+<p><a href="/">叫人 Jiaoren 首页</a></p><h1>Claude Code 微信通知与手机遥控：跑完、卡住、要拍板都推到微信</h1><p class="lead">Claude Code 一跑就是半小时，最常停下来的地方是“要不要删这个分支”“能不能上线”。人不在电脑前，它就一直干等。叫人（Jiaoren）是一个远程 MCP：Claude Code 调用 ask，问题推到你微信；你点一下选项，它在同一轮对话里拿到答案继续。</p>
+<p><a class="cta" href="https://jiaoren.xfeixie.com/app?utm_source=guide&utm_campaign=claude-code-wechat">免费获取 Key</a></p>
+<ol class="steps"><li><p>在控制台登录，复制 Key → <a href="https://jiaoren.xfeixie.com/app?utm_source=guide&utm_campaign=claude-code-wechat">https://jiaoren.xfeixie.com/app</a></p></li><li><p>添加 MCP（终端执行）</p><pre><code>claude mcp add --transport http jiaoren https://jiaoren.xfeixie.com/mcp --header &quot;Authorization: Bearer 你的KEY&quot;</code></pre></li><li><p>或者装插件（含 MCP、技能和停下来就提醒的钩子），然后设置环境变量 JIAOREN_KEY</p><pre><code>/plugin marketplace add lingxiao10/jiaoren
+/plugin install jiaoren@jiaoren</code></pre></li><li><p>只要“停下来就提醒”、不需要回复：写进 ~/.claude/settings.json</p><pre><code>{
+  &quot;hooks&quot;: {
+    &quot;Stop&quot;: [
+      {
+        &quot;hooks&quot;: [
+          {
+            &quot;type&quot;: &quot;command&quot;,
+            &quot;command&quot;: &quot;curl -s \&quot;https://jiaoren.xfeixie.com/send/你的KEY?title=Claude%20Code%20停下来了\&quot; &gt;/dev/null&quot;
+          }
+        ]
+      }
+    ]
+  }
+}</code></pre></li><li><p>想让它每步都来问你：写进 CLAUDE.md</p><pre><code>每完成一个任务、遇到需要我拍板的事、或准备做删除/发布/付费等不可逆操作前，用 jiaoren 的 ask 工具在微信上问我，给出选项，等我回复后再继续；不要直接结束对话。</code></pre></li></ol><p>免费每天 20 条；Pro 9.9 元/月，每天 500 条。</p><p class="muted">消息只发给 Key 的主人本人；服务看不到你的代码，只看到 AI 决定发给你的话。</p>
+<h2>其他接入教程</h2><ul><li><a href="/guide/cursor-wechat">Cursor 微信提醒：任务跑完通知，要拍板时在手机上回复</a></li><li><a href="/guide/codex-wechat">Codex 微信通知：让 OpenAI Codex 在微信里问你下一步</a></li><li><a href="/guide/vscode-copilot-wechat">VS Code Copilot 微信通知：Agent 模式需要你确认时推到手机</a></li><li><a href="/guide/cherry-studio-trae-wechat">Cherry Studio、Trae、Cline 接入微信通知 MCP</a></li><li><a href="/guide/serverchan-alternative">能回复的微信推送：Server酱 替代，AI 发问你回答</a></li><li><a href="/guide/openclaw-wechat">OpenClaw 接入微信提问：让你的龙虾在微信里问你</a></li></ul></main></body></html>

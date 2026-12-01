@@ -23,7 +23,17 @@
 1. Sign in at **https://jiaoren.xfeixie.com/app** (WeChat scan or email code) and copy your key. 用微信扫码或邮箱登录，复制 Key。
 2. Add the remote MCP server (Streamable HTTP): `https://jiaoren.xfeixie.com/mcp`
 
-**Claude Code**
+**Claude Code plugin** (MCP + skill + "ping me when Claude stops" hook) — then `export JIAOREN_KEY=jr_...`
+```text
+/plugin install jiaoren --marketplace lingxiao10/jiaoren
+```
+
+**Agent Skill** (Claude Code, OpenClaw, Codex and other skill-aware agents)
+```bash
+npx skills add lingxiao10/jiaoren
+```
+
+**Claude Code (MCP only)**
 ```bash
 claude mcp add --transport http jiaoren https://jiaoren.xfeixie.com/mcp --header "Authorization: Bearer YOUR_KEY"
 ```
@@ -64,6 +74,8 @@ Claude Code hook (`~/.claude/settings.json`) — ping me every time Claude stops
 ```json
 { "hooks": { "Stop": [ { "hooks": [ { "type": "command", "command": "curl -s \"https://jiaoren.xfeixie.com/send/YOUR_KEY?title=Claude%20Code%20stopped\" >/dev/null" } ] } ] } }
 ```
+
+Step-by-step guides: [Claude Code](https://jiaoren.xfeixie.com/guide/claude-code-wechat) · [Cursor](https://jiaoren.xfeixie.com/guide/cursor-wechat) · [Codex](https://jiaoren.xfeixie.com/guide/codex-wechat) · [human-in-the-loop MCP](https://jiaoren.xfeixie.com/guide/human-in-the-loop-mcp) · [all](https://jiaoren.xfeixie.com/guide/)
 
 REST: `POST /api/v1/notify`, `POST /api/v1/ask`, `GET /api/v1/messages/{id}?wait=55` — see [llms.txt](https://jiaoren.xfeixie.com/llms.txt) and [connect.md](connect.md).
 

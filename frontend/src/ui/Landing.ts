@@ -47,5 +47,6 @@ function demo(): HTMLElement {
 export function footer(): HTMLElement {
   return h('footer', { class: 'foot' }, h('span', {}, t('footer.made')),
     h('a', { href: 'https://github.com/lingxiao10/jiaoren', target: '_blank', rel: 'noopener' }, t('footer.github')),
+    h('a', { href: '/guide/' }, t('footer.guides')),
     h('a', { href: '/llms.txt' }, 'llms.txt'));
 }

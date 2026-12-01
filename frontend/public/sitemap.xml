@@ -1,5 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://jiaoren.xfeixie.com/</loc></url>
+  <url><loc>https://jiaoren.xfeixie.com/guide/</loc></url>
   <url><loc>https://jiaoren.xfeixie.com/llms.txt</loc></url>
+  <url><loc>https://jiaoren.xfeixie.com/guide/claude-code-wechat</loc></url>
+  <url><loc>https://jiaoren.xfeixie.com/guide/cursor-wechat</loc></url>
+  <url><loc>https://jiaoren.xfeixie.com/guide/codex-wechat</loc></url>
+  <url><loc>https://jiaoren.xfeixie.com/guide/vscode-copilot-wechat</loc></url>
+  <url><loc>https://jiaoren.xfeixie.com/guide/cherry-studio-trae-wechat</loc></url>
+  <url><loc>https://jiaoren.xfeixie.com/guide/serverchan-alternative</loc></url>
+  <url><loc>https://jiaoren.xfeixie.com/guide/openclaw-wechat</loc></url>
+  <url><loc>https://jiaoren.xfeixie.com/guide/human-in-the-loop-mcp</loc></url>
+  <url><loc>https://jiaoren.xfeixie.com/guide/claude-code-phone-notifications</loc></url>
 </urlset>
