@@ -5,7 +5,7 @@
   "type": "commonjs",
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "test": "node --test dist/backend/src/tests/"
+    "test": "node --test 'dist/backend/src/tests/*.test.js'"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",

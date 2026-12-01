@@ -13,7 +13,7 @@ export const AppConfig = {
   WX_PAGE_PREFIX: '/jiaoren-w',
   PORT: Number(process.env.JIAOREN_PORT ?? 19885),
   HOST: '127.0.0.1',
-  DB_FILE: path.join(ROOT, 'data', 'app.db'),
+  DB_FILE: process.env.JIAOREN_DB_FILE ?? path.join(ROOT, 'data', 'app.db'),
   BACKUP_DIR: path.join(ROOT, 'data', 'backup'),
   VERIFY_DIR: path.join(ROOT, 'data', 'verify'),
   RUNTIME_PORT_FILE: path.join(ROOT, '.runtime-port'),
@@ -25,7 +25,7 @@ export const AppConfig = {
   TELEGRAM_TOKEN: process.env.JIAOREN_TELEGRAM_TOKEN ?? '',
   SLACK_CLIENT_ID: process.env.JIAOREN_SLACK_CLIENT_ID ?? '',
   SLACK_CLIENT_SECRET: process.env.JIAOREN_SLACK_CLIENT_SECRET ?? '',
-  VAPID_FILE: path.join(ROOT, 'data', 'vapid.json'),
+  VAPID_FILE: process.env.JIAOREN_VAPID_FILE ?? path.join(ROOT, 'data', 'vapid.json'),
   LOG_LEVEL: (process.env.JIAOREN_LOG_LEVEL ?? 'info') as 'debug' | 'info' | 'warn' | 'error',
 };
 

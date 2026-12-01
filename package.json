@@ -5,7 +5,8 @@
   "scripts": {
     "start": "node scripts/start.mjs",
     "build": "node scripts/start.mjs --build-only",
-    "db:backup": "node scripts/db-backup.mjs"
+    "db:backup": "node scripts/db-backup.mjs",
+    "test": "cd backend && pnpm exec tsc -p tsconfig.json && pnpm test"
   },
   "license": "MIT"
 }
