@@ -32,6 +32,7 @@ export function webRoutes(app: express.Express): void {
 
   app.get('/api/config', HttpJson.wrap('web.config', async (): Promise<PublicConfigView> => ({
     telegramBot: TelegramBot.enabled() ? await TelegramBot.username().catch(() => null) : null,
+    slackReady: Boolean(AppConfig.SLACK_CLIENT_ID && AppConfig.SLACK_CLIENT_SECRET),
     wechatReady: WechatOfficial.isConfigured() && WechatPayV2Helper.isGzhConfigured(),
     paypalReady: PaypalHelper.isConfigured(),
     officialQrUrl: await followQrUrlOrNull(),

@@ -115,6 +115,7 @@ export interface SubTicketInfo {
 
 export interface PublicConfigView {
   telegramBot: string | null;
+  slackReady: boolean;
   wechatReady: boolean;
   paypalReady: boolean;
   officialQrUrl: string | null;

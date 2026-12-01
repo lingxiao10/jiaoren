@@ -34,11 +34,16 @@ export function channelsPanel(cfg: PublicConfigView | null): HTMLElement {
         h('button', { class: 'btn ghost sm', onclick: async () => { if (confirm(t('ch.delete_confirm'))) { await Api.deleteChannel(c.id).catch(fail); void load(); } } }, t('ch.delete'))));
   };
 
-  const scan = async (kind: 'webpush' | 'telegram') => {
+  const scan = async (kind: 'webpush' | 'telegram' | 'slack') => {
     const tk = await Api.channelTicket(kind).catch((e) => { fail(e); return null; });
     if (!tk) return;
-    add.replaceChildren(h('p', {}, t(kind === 'webpush' ? 'ch.scan_push' : 'ch.scan_tg')), h('img', { class: 'qr', src: tk.qrDataUrl, alt: 'QR' }),
-      h('p', { class: 'small' }, h('a', { href: tk.url, target: '_blank', rel: 'noopener' }, t('ch.open_here'))));
+    if (kind === 'slack') {
+      window.open(tk.url, '_blank', 'noopener');
+      add.replaceChildren(h('p', {}, t('ch.slack_wait')), h('p', {}, h('a', { class: 'btn primary', href: tk.url, target: '_blank', rel: 'noopener' }, t('ch.slack_btn'))));
+    } else {
+      add.replaceChildren(h('p', {}, t(kind === 'webpush' ? 'ch.scan_push' : 'ch.scan_tg')), h('img', { class: 'qr', src: tk.qrDataUrl, alt: 'QR' }),
+        h('p', { class: 'small' }, h('a', { href: tk.url, target: '_blank', rel: 'noopener' }, t('ch.open_here'))));
+    }
     poll(async () => {
       const r = await Api.channelTicketStatus(tk.ticket);
       if (r.status === 'done') { add.replaceChildren(h('p', { class: 'ok' }, '✓ ' + t('ch.added'))); void load(); return true; }
@@ -61,7 +66,7 @@ export function channelsPanel(cfg: PublicConfigView | null): HTMLElement {
   const kinds = h('div', { class: 'tabs' },
     h('button', { class: 'tab', onclick: () => void scan('webpush') }, name('webpush')),
     cfg?.telegramBot ? h('button', { class: 'tab', onclick: () => void scan('telegram') }, name('telegram')) : null,
-    ...PASTE.map((k) => h('button', { class: 'tab', onclick: () => paste(k) }, name(k))));
+    ...PASTE.map((k) => h('button', { class: 'tab', onclick: () => (k === 'slack' && cfg?.slackReady ? void scan('slack') : paste(k)) }, name(k))));
   void load();
   return h('div', { class: 'channels' }, h('h3', {}, t('ch.title')), list, h('p', { class: 'muted' }, t('ch.add_hint')), kinds, add, status);
 }

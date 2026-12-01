@@ -6,7 +6,7 @@ export interface ChannelRow {
   id: string; account_id: string; kind: ChannelKind; label: string; config_json: string;
   enabled: number; last_ok_at: number | null; last_error: string | null; created_at: number;
 }
-export interface TicketRow { id: string; account_id: string; kind: 'webpush' | 'telegram'; status: 'pending' | 'done'; created_at: number; expires_at: number }
+export interface TicketRow { id: string; account_id: string; kind: 'webpush' | 'telegram' | 'slack'; status: 'pending' | 'done'; created_at: number; expires_at: number }
 export interface OutMessage { kind: 'notice' | 'question'; title: string; body: string; url: string; replyToken: string; options: string[] }
 export interface DeliveryResult { kind: ChannelKind; ok: boolean; error: string | null }
 
@@ -37,8 +37,9 @@ export class ChannelStruct {
   }
 
   static createTicket(accountId: string, kind: string): TicketRow {
-    if (kind !== 'webpush' && kind !== 'telegram') throw new AppError('BAD_CHANNEL', 400, `Channel.createTicket: kind=${kind}`);
+    if (kind !== 'webpush' && kind !== 'telegram' && kind !== 'slack') throw new AppError('BAD_CHANNEL', 400, `Channel.createTicket: kind=${kind}`);
     if (kind === 'telegram' && !this._telegramEnabled()) throw new AppError('CHANNEL_UNAVAILABLE', 503, 'Channel.createTicket: telegram');
+    if (kind === 'slack' && !this._slackEnabled()) throw new AppError('CHANNEL_UNAVAILABLE', 503, 'Channel.createTicket: slack');
     this._assertRoom(accountId);
     return this._insertTicket(accountId, kind);
   }
@@ -66,6 +67,14 @@ export class ChannelStruct {
     return true;
   }
 
+  // Slack「Add to Slack」授权回来：用授权码换 incoming webhook 地址并入库
+  static async completeSlack(ticketId: string, code: string): Promise<void> {
+    const t = this._livePending(ticketId, 'slack');
+    if (!code) throw new AppError('BAD_PARAM', 400, 'Channel.completeSlack: empty code');
+    const hook = await this._slackExchange(code);
+    this._finish(t, { url: hook.url }, hook.label);
+  }
+
   static livePendingKind(ticketId: string): 'webpush' {
     this._livePending(ticketId, 'webpush');
     return 'webpush';
@@ -81,7 +90,7 @@ export class ChannelStruct {
     return (await this._sendMany([row], msg))[0];
   }
 
-  private static _livePending(ticketId: string, kind: 'webpush' | 'telegram'): TicketRow {
+  private static _livePending(ticketId: string, kind: 'webpush' | 'telegram' | 'slack'): TicketRow {
     const t = this._loadTicket(String(ticketId ?? ''));
     if (!t || t.kind !== kind || t.status !== 'pending' || t.expires_at < Date.now()) throw new AppError('TICKET_EXPIRED', 410, `Channel: ticket=${ticketId}`);
     return t;
@@ -97,7 +106,9 @@ export class ChannelStruct {
   protected static _delete(_a: string, _id: string): boolean { throw new Error('Not implemented'); }
   protected static _setEnabled(_a: string, _id: string, _e: boolean): ChannelRow | undefined { throw new Error('Not implemented'); }
   protected static _telegramEnabled(): boolean { throw new Error('Not implemented'); }
-  protected static _insertTicket(_a: string, _k: 'webpush' | 'telegram'): TicketRow { throw new Error('Not implemented'); }
+  protected static _slackEnabled(): boolean { throw new Error('Not implemented'); }
+  protected static async _slackExchange(_code: string): Promise<{ url: string; label: string }> { throw new Error('Not implemented'); }
+  protected static _insertTicket(_a: string, _k: 'webpush' | 'telegram' | 'slack'): TicketRow { throw new Error('Not implemented'); }
   protected static _loadTicket(_id: string): TicketRow | undefined { throw new Error('Not implemented'); }
   protected static _parseSubscription(_s: unknown): object | null { throw new Error('Not implemented'); }
   protected static _finish(_t: TicketRow, _cfg: object, _label: string): void { throw new Error('Not implemented'); }

@@ -22,6 +22,8 @@ export const AppConfig = {
   // 访问 Telegram、Discord、Google 推送等境外服务走本机代理（国内服务器直连不通）
   PROXY: process.env.JIAOREN_PROXY ?? '',
   TELEGRAM_TOKEN: process.env.JIAOREN_TELEGRAM_TOKEN ?? '',
+  SLACK_CLIENT_ID: process.env.JIAOREN_SLACK_CLIENT_ID ?? '',
+  SLACK_CLIENT_SECRET: process.env.JIAOREN_SLACK_CLIENT_SECRET ?? '',
   VAPID_FILE: path.join(ROOT, 'data', 'vapid.json'),
   LOG_LEVEL: (process.env.JIAOREN_LOG_LEVEL ?? 'info') as 'debug' | 'info' | 'warn' | 'error',
 };

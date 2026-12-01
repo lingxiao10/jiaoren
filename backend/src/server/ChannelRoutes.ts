@@ -4,7 +4,9 @@ import { WebPushHelper } from '../helper/WebPushHelper';
 import { AppConfig } from '../config/AppConfig';
 import { Auth } from '../logic_realize/Auth';
 import { Channel } from '../logic_realize/Channel';
-import { t } from '../i18n/trans';
+import { t, langOf } from '../i18n/trans';
+import { Html } from '../helper/Html';
+import { Logger } from '../helper/Logger';
 import type { SubTicketInfo } from '../../../shared/types';
 
 // 多渠道订阅接口：控制台增删测；扫码页（/s/<票据>）提交手机/浏览器推送订阅
@@ -22,6 +24,18 @@ export function channelRoutes(app: express.Express): void {
   app.post('/api/me/channel-tickets', HttpJson.wrap('channel.ticket', async (req) => Channel.ticketView(Channel.createTicket(me(req).id, String(req.body?.kind ?? '')))));
   app.get('/api/me/channel-tickets/:id', HttpJson.wrap('channel.ticketStatus', (req) => ({ status: Channel.ticketStatus(me(req).id, String(req.params.id)) })));
   // iPhone 要先「添加到主屏幕」才能收推送；按票据生成清单，让主屏幕图标直接打开这张订阅页
+  // Slack 授权回跳：换到频道 webhook 后提示用户回到控制台（控制台在轮询票据状态）
+  app.get('/slack/callback', async (req, res) => {
+    const lang = langOf(req.headers['accept-language']);
+    try {
+      if (req.query.error) throw new Error(String(req.query.error));
+      await Channel.completeSlack(String(req.query.state ?? ''), String(req.query.code ?? ''));
+      res.type('html').send(Html.page(lang, 'Slack', Html.p(lang === 'en' ? 'Slack added. You can close this tab and go back to Jiaoren.' : 'Slack 已添加，可以关闭这个页面回到叫人控制台。')));
+    } catch (e) {
+      Logger.warn('slack.callback', (e as Error).message);
+      res.status(400).type('html').send(Html.page(lang, 'Slack', Html.p((lang === 'en' ? 'Could not add Slack: ' : '添加 Slack 失败：') + (e as Error).message)));
+    }
+  });
   app.get('/api/sub/:ticket/manifest', (req, res) => {
     res.type('application/manifest+json').json({
       name: '叫人 Jiaoren', short_name: '叫人', start_url: `/s/${encodeURIComponent(String(req.params.ticket))}`, display: 'standalone',

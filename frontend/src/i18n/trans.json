@@ -195,6 +195,14 @@
     "zh": "用手机扫码，在 Telegram 里点 Start 即可。",
     "en": "Scan with your phone and tap Start in Telegram."
   },
+  "ch.slack_btn": {
+    "zh": "添加到 Slack",
+    "en": "Add to Slack"
+  },
+  "ch.slack_wait": {
+    "zh": "已在新窗口打开 Slack，选好要接收消息的频道并点「允许」，回到这里会自动完成。",
+    "en": "Slack opened in a new tab. Pick the channel and click Allow; this page completes automatically."
+  },
   "ch.test": {
     "zh": "测试",
     "en": "Test"

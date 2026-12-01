@@ -4,6 +4,7 @@ import { Ids } from '../helper/Ids';
 import { Logger } from '../helper/Logger';
 import { ChannelSenders } from '../helper/ChannelSenders';
 import { TelegramBot } from '../helper/TelegramBot';
+import { proxyFetch } from '../helper/ProxyFetch';
 import { AppConfig, ChannelConfig } from '../config/AppConfig';
 import { ChannelStruct, ChannelRow, TicketRow, OutMessage, DeliveryResult } from '../logic_struct/ChannelStruct';
 import type { ChannelKind, ChannelView } from '../../../shared/types';
@@ -40,7 +41,21 @@ export class Channel extends ChannelStruct {
   protected static _telegramEnabled(): boolean {
     return TelegramBot.enabled();
   }
-  protected static _insertTicket(accountId: string, kind: 'webpush' | 'telegram'): TicketRow {
+  protected static _slackEnabled(): boolean {
+    return Boolean(AppConfig.SLACK_CLIENT_ID && AppConfig.SLACK_CLIENT_SECRET);
+  }
+  protected static async _slackExchange(code: string): Promise<{ url: string; label: string }> {
+    const body = new URLSearchParams({ client_id: AppConfig.SLACK_CLIENT_ID, client_secret: AppConfig.SLACK_CLIENT_SECRET, code, redirect_uri: `${AppConfig.PUBLIC_BASE}/slack/callback` }).toString();
+    const r = await proxyFetch('https://slack.com/api/oauth.v2.access', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body });
+    const j = JSON.parse(r.text) as { ok: boolean; error?: string; team?: { name?: string }; incoming_webhook?: { url?: string; channel?: string } };
+    if (!j.ok || !j.incoming_webhook?.url) throw new Error(`SLACK_OAUTH:${j.error ?? r.status}`);
+    return { url: j.incoming_webhook.url, label: `${j.incoming_webhook.channel ?? ''} · ${j.team?.name ?? 'Slack'}`.slice(0, 40) };
+  }
+  static slackAuthorizeUrl(ticketId: string): string {
+    const q = new URLSearchParams({ client_id: AppConfig.SLACK_CLIENT_ID, scope: 'incoming-webhook', redirect_uri: `${AppConfig.PUBLIC_BASE}/slack/callback`, state: ticketId });
+    return `https://slack.com/oauth/v2/authorize?${q}`;
+  }
+  protected static _insertTicket(accountId: string, kind: 'webpush' | 'telegram' | 'slack'): TicketRow {
     const id = Ids.token(12);
     const now = Date.now();
     db().prepare('INSERT INTO channel_ticket(id, account_id, kind, created_at, expires_at) VALUES (?, ?, ?, ?, ?)').run(id, accountId, kind, now, now + ChannelConfig.TICKET_MINUTES * 60000);
@@ -77,7 +92,7 @@ export class Channel extends ChannelStruct {
   }
 
   static async ticketView(t: TicketRow): Promise<{ ticket: string; url: string; qrDataUrl: string }> {
-    const url = t.kind === 'telegram' ? `https://t.me/${await TelegramBot.username()}?start=${t.id}` : `${AppConfig.PUBLIC_BASE}/s/${t.id}`;
+    const url = t.kind === 'telegram' ? `https://t.me/${await TelegramBot.username()}?start=${t.id}` : t.kind === 'slack' ? this.slackAuthorizeUrl(t.id) : `${AppConfig.PUBLIC_BASE}/s/${t.id}`;
     return { ticket: t.id, url, qrDataUrl: await QRCode.toDataURL(url, { margin: 1, width: 240 }) };
   }
 }
