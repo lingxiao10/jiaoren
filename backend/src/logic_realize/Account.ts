@@ -49,6 +49,9 @@ export class Account extends AccountStruct {
   protected static _countReferrals(id: string): number {
     return (db().prepare('SELECT COUNT(*) n FROM account WHERE referred_by = ?').get(id) as { n: number }).n;
   }
+  protected static _setSource(id: string, source: string): void {
+    db().prepare('UPDATE account SET signup_source = ?, updated_at = ? WHERE id = ? AND signup_source IS NULL').run(source, Date.now(), id);
+  }
   protected static _setProUntil(id: string, until: number): void {
     db().prepare('UPDATE account SET pro_until = ?, updated_at = ? WHERE id = ?').run(until, Date.now(), id);
   }

@@ -7,7 +7,7 @@ import { openPay } from './PayModal';
 import { t, getLang, errText } from '../i18n/trans';
 import { Api, ApiError } from '../api/Api';
 import { poll } from '../logic/Poller';
-import { pendingRef, clearRef, inviteUrl } from '../logic/Referral';
+import { pendingRef, clearRef, inviteUrl, pendingSource, clearSource } from '../logic/Referral';
 import type { MeView, MessageView, PublicConfigView } from '../../../shared/types';
 
 // 控制台：未登录显示登录卡；登录后 Key、接收方式、用量与升级、接入片段、最近消息
@@ -19,9 +19,11 @@ export async function renderDashboard(root: HTMLElement, cfg: PublicConfigView |
     return;
   }
   const ref = pendingRef();
-  if (ref) {
+  const source = pendingSource();
+  if (ref || source) {
     clearRef();
-    const r = await Api.applyReferral(ref).catch(() => null);
+    clearSource();
+    const r = await Api.applyReferral(ref ?? '', source ?? '').catch(() => null);
     if (r?.applied) { rerender(); return; }
   }
   const logout = h('button', { class: 'btn ghost sm', onclick: async () => { await Api.logout().catch(() => null); rerender(); } }, t('btn.logout'));

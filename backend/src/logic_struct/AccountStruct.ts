@@ -14,6 +14,7 @@ export interface AccountRow {
   ref_code: string;
   referred_by: string | null;
   bonus_daily: number;
+  signup_source: string | null;
   created_at: number;
   updated_at: number;
 }
@@ -91,6 +92,14 @@ export class AccountStruct {
     return true;
   }
 
+  // 首次来源只记一次，且只记刚注册（窗口期内）的账号
+  static setSourceOnce(accountId: string, source: string): void {
+    const me = this.byId(accountId);
+    const s = String(source ?? '').trim().slice(0, 60);
+    if (!s || me.signup_source || Date.now() - me.created_at > LimitConfig.REFERRAL_WINDOW_MIN * 60000) return;
+    this._setSource(me.id, s);
+  }
+
   static refCodeOf(accountId: string): string {
     return this.byId(accountId).ref_code;
   }
@@ -126,5 +135,6 @@ export class AccountStruct {
   protected static _loadByRef(_code: string): AccountRow | undefined { throw new Error('Not implemented'); }
   protected static _linkReferral(_id: string, _inviterId: string, _bonus: number, _cap: number): void { throw new Error('Not implemented'); }
   protected static _countReferrals(_id: string): number { throw new Error('Not implemented'); }
+  protected static _setSource(_id: string, _source: string): void { throw new Error('Not implemented'); }
   protected static _setProUntil(_id: string, _until: number): void { throw new Error('Not implemented'); }
 }

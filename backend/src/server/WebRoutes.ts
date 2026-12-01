@@ -66,6 +66,7 @@ export function webRoutes(app: express.Express): void {
   }));
   app.post('/api/me/referral', HttpJson.wrap('me.referral', (req) => {
     const id = me(req).id;
+    if (req.body?.source) Account.setSourceOnce(id, String(req.body.source));
     return { applied: Account.applyReferral(id, String(req.body?.code ?? '')), me: view(id) };
   }));
   app.post('/api/me/bind-wechat', HttpJson.wrap('me.bindWechat', (req) => ticketView(Auth.createTicket('bind', me(req).id).id)));

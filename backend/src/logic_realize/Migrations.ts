@@ -88,6 +88,8 @@ const STEPS: Array<(d: DB) => void> = [
     CREATE UNIQUE INDEX IF NOT EXISTS idx_account_ref ON account(ref_code);
     CREATE INDEX IF NOT EXISTS idx_account_referred ON account(referred_by);
   `),
+  // v3：首次来源（哪个教程、哪篇帖子、哪个回复页带来的），用于看各渠道转化
+  (d) => d.exec(`ALTER TABLE account ADD COLUMN signup_source TEXT`),
 ];
 
 export class Migrations {
