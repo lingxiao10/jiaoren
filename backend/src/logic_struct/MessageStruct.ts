@@ -1,7 +1,6 @@
 import { AppError } from '../helper/AppError';
 import { Waiter } from '../helper/Waiter';
 import { LimitConfig } from '../config/AppConfig';
-import { Account } from '../logic_realize/Account';
 import type { AccountRow } from './AccountStruct';
 import type { Answer, MessageKind, MessageView, QuestionItem, ReplyPageView } from '../../../shared/types';
 
@@ -39,8 +38,6 @@ export class MessageStruct {
     if (!title || title.length > LimitConfig.TITLE_MAX) throw new AppError('BAD_TITLE', 400, `Message.create: title length=${title.length}`);
     if (body.length > LimitConfig.BODY_MAX) throw new AppError('BAD_BODY', 400, `Message.create: body length=${body.length}`);
     const questions = this._normalizeQuestions(input.questions, input.options);
-    const used = this.countToday(account.id);
-    if (used >= Account.planOf(account).dailyLimit) throw new AppError('QUOTA_EXCEEDED', 429, `Message.create: account=${account.id} used=${used}`);
     const row = this._insert(account.id, input.kind, title, body, questions, input.source ?? null);
     await this._deliver(row, account);
     return this._view(this._loadOwned(account.id, row.id)!);

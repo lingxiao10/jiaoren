@@ -2,10 +2,9 @@ import { h, mount } from './Dom';
 import { header } from './Header';
 import { installBlock } from './Install';
 import { t, TransKey } from '../i18n/trans';
-import type { PublicConfigView } from '../../../shared/types';
 
 // 官网：一屏说清楚是什么 → 三步怎么用 → 三个工具 → 接入 → 价格 → 常见问题
-export function renderLanding(root: HTMLElement, cfg: PublicConfigView | null): void {
+export function renderLanding(root: HTMLElement): void {
   const faq = ([1, 2, 3, 4, 5] as const).map((n) =>
     h('details', {}, h('summary', {}, t(`faq.q${n}` as TransKey)), h('p', {}, t(`faq.a${n}` as TransKey))));
   mount(root,
@@ -23,7 +22,7 @@ export function renderLanding(root: HTMLElement, cfg: PublicConfigView | null): 
         h('ul', { class: 'tools' }, h('li', {}, t('tools.notify')), h('li', {}, t('tools.ask')), h('li', {}, t('tools.get_reply')))),
       h('section', { class: 'card', id: 'install' }, h('h2', {}, t('install.title')), installBlock('')),
       h('section', { class: 'card' }, h('h2', {}, t('price.title')),
-        h('p', {}, t('price.free_desc', { n: cfg?.freeDailyLimit ?? 20 }))),
+        h('p', {}, t('price.free_desc'))),
       h('section', { class: 'card faq' }, h('h2', {}, t('faq.title')), ...faq),
     ),
     footer(),

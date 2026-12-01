@@ -75,12 +75,12 @@ export class AccountStruct {
     return until;
   }
 
-  static planOf(row: AccountRow): { plan: PlanId; dailyLimit: number } {
+  static planOf(row: AccountRow): { plan: PlanId; dailyLimit: null } {
     const pro = (row.pro_until ?? 0) > Date.now();
-    return { plan: pro ? 'pro' : 'free', dailyLimit: (pro ? LimitConfig.PRO_DAILY : LimitConfig.FREE_DAILY) + (row.bonus_daily ?? 0) };
+    return { plan: pro ? 'pro' : 'free', dailyLimit: null };
   }
 
-  // 双向邀请：只给刚注册（窗口期内）、还没被邀请过、不是自己邀请自己的新账号生效；双方各加额度（有上限）
+  // 双向邀请：只给刚注册（窗口期内）、还没被邀请过、不是自己邀请自己的新账号生效
   static applyReferral(accountId: string, code: string): boolean {
     const me = this.byId(accountId);
     const c = String(code ?? '').trim().toLowerCase();
@@ -88,8 +88,7 @@ export class AccountStruct {
     if (Date.now() - me.created_at > LimitConfig.REFERRAL_WINDOW_MIN * 60000) return false;
     const inviter = this._loadByRef(c);
     if (!inviter) return false;
-    this._linkReferral(me.id, inviter.id, LimitConfig.REFERRAL_BONUS, LimitConfig.REFERRAL_BONUS_CAP);
-    return true;
+    return this._linkReferral(me.id, inviter.id);
   }
 
   // 首次来源只记一次，且只记刚注册（窗口期内）的账号
@@ -133,7 +132,7 @@ export class AccountStruct {
   protected static _setFollowing(_id: string, _following: boolean): void { throw new Error('Not implemented'); }
   protected static _rotateKey(_id: string): void { throw new Error('Not implemented'); }
   protected static _loadByRef(_code: string): AccountRow | undefined { throw new Error('Not implemented'); }
-  protected static _linkReferral(_id: string, _inviterId: string, _bonus: number, _cap: number): void { throw new Error('Not implemented'); }
+  protected static _linkReferral(_id: string, _inviterId: string): boolean { throw new Error('Not implemented'); }
   protected static _countReferrals(_id: string): number { throw new Error('Not implemented'); }
   protected static _setSource(_id: string, _source: string): void { throw new Error('Not implemented'); }
   protected static _setProUntil(_id: string, _until: number): void { throw new Error('Not implemented'); }

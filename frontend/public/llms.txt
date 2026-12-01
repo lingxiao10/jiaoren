@@ -6,7 +6,7 @@
 - Auth: OAuth 2.1 (discovery at /.well-known/oauth-protected-resource, dynamic client registration, PKCE) — Claude.ai / Claude Desktop custom connectors and ChatGPT connectors just need the URL. Or an API key: `Authorization: Bearer <key>` header or `?key=<key>`; free key at https://jiaoren.xfeixie.com/app (WeChat scan or email code).
 - Tools: `notify(title, body?)`, `ask(question, details?, options?, questions?, wait_seconds?)`, `get_reply(id, wait_seconds?)`.
 - `ask` blocks up to 290 s (default 120 s). If the human has not answered yet it returns the message id; call `get_reply` later.
-- All features are currently free. Each account starts with 20 notices or questions per day.
+- All features are currently free. Send unlimited notices and questions.
 
 ## Install
 

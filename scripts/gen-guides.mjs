@@ -9,8 +9,8 @@ const guides = JSON.parse(readFileSync(path.join(ROOT, 'guides/guides.json'), 'u
 const out = path.join(ROOT, 'frontend/public/guide');
 mkdirSync(out, { recursive: true });
 const L = {
-  zh: { cta: '免费获取 Key', home: '叫人 Jiaoren 首页', more: '其他接入教程', price: '免费每天 20 条；Pro 9.9 元/月，每天 500 条。', faq: '消息只发给 Key 的主人本人；服务看不到你的代码，只看到 AI 决定发给你的话。' },
-  en: { cta: 'Get a free key', home: 'Jiaoren home', more: 'More setup guides', price: 'Free: 20 messages/day. Pro: $1.99/month for 500/day.', faq: 'Messages go only to the key owner; we never see your code, only the text your agent chooses to send.' },
+  zh: { cta: '免费获取 Key', home: '叫人 Jiaoren 首页', more: '其他接入教程', price: '完全免费，发送不限条数。', faq: '消息只发给 Key 的主人本人；服务看不到你的代码，只看到 AI 决定发给你的话。' },
+  en: { cta: 'Get a free key', home: 'Jiaoren home', more: 'More setup guides', price: 'Free, unlimited notices and questions.', faq: 'Messages go only to the key owner; we never see your code, only the text your agent chooses to send.' },
 };
 for (const g of guides) {
   const l = L[g.lang];

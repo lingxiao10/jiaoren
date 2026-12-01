@@ -8,7 +8,7 @@
 |---|---|---|---|
 | POST `/mcp` | MCP JSON-RPC（Streamable HTTP，无状态）。initialize / tools/list 免 key；tools/call 要 key | 工具：`notify(title, body?)`、`ask(question, details?, options?, questions?, wait_seconds≤290)`、`get_reply(id, wait_seconds?)` | 工具结果 isError |
 | GET/DELETE `/mcp` | — | 405 | — |
-| POST `/api/v1/notify` | `{title≤120, body?≤8000, source?}` | MessageView | BAD_KEY 401, BAD_TITLE/BAD_BODY 400, QUOTA_EXCEEDED 429 |
+| POST `/api/v1/notify` | `{title≤120, body?≤8000, source?}` | MessageView | BAD_KEY 401, BAD_TITLE/BAD_BODY 400 |
 | POST `/api/v1/ask` | `{title 或 question, body 或 details, options?: string[], questions?: QuestionItem[], wait_seconds?≤55}` | MessageView（含 replies） | 同上, BAD_QUESTIONS 400 |
 | GET `/api/v1/messages/:id?wait=秒(≤55)` | — | MessageView | NOT_FOUND 404 |
 | GET/POST `/send/:key?title=&desp=` | Server酱风格 | MessageView | 同 notify |
@@ -18,7 +18,7 @@
 | 方法 路径 | 入参 | 返回 |
 |---|---|---|
 | GET `/api/health` | — | `{status:'ok'}` |
-| GET `/api/config` | — | PublicConfigView；当前全部免费，items 为空，paypalReady 为 false，每天基础额度 20 条 |
+| GET `/api/config` | — | PublicConfigView；当前全部免费，items 为空，paypalReady 为 false，通知和提问不限条数，freeDailyLimit、proDailyLimit 及 MeView.dailyLimit 均为 null |
 | POST `/api/auth/email/start` | `{email, lang}` | `{sent}`；BAD_EMAIL 400, TOO_MANY 429 |
 | POST `/api/auth/email/verify` | `{email, code}` | MeView + Set-Cookie；BAD_CODE 400 |
 | POST `/api/auth/wechat/ticket` | — | TicketView（二维码指向 ai.xfeixie.com/jiaoren-w/t/:ticket） |

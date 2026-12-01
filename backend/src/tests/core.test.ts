@@ -28,13 +28,13 @@ const expectCode = (fn: () => unknown, code: string) => assert.throws(fn, (e: { 
 test('账号：免费额度与双向邀请', () => {
   const a = Account.findOrCreateByEmail('Alice@Example.com');
   assert.equal(a.email, 'alice@example.com');
-  assert.equal(Account.planOf(a).dailyLimit, 20);
+  assert.equal(Account.planOf(a).dailyLimit, null);
   assert.equal(Account.applyReferral(a.id, a.ref_code), false, '不能邀请自己');
   const b = Account.findOrCreateByEmail('bob@example.com');
   assert.equal(Account.applyReferral(b.id, a.ref_code), true);
   assert.equal(Account.applyReferral(b.id, a.ref_code), false, '只能生效一次');
-  assert.equal(Account.planOf(Account.byId(a.id)).dailyLimit, 30);
-  assert.equal(Account.planOf(Account.byId(b.id)).dailyLimit, 30);
+  assert.equal(Account.planOf(Account.byId(a.id)).dailyLimit, null);
+  assert.equal(Account.planOf(Account.byId(b.id)).dailyLimit, null);
   expectCode(() => Account.findOrCreateByEmail('not-an-email'), 'BAD_EMAIL');
   expectCode(() => Account.byApiKey('nope'), 'BAD_KEY');
 });
@@ -49,6 +49,18 @@ test('消息：只投递给本人；没有渠道时记为失败且不占额度',
   assert.deepEqual(m.questions[0].options, ['部署', '先别']);
   assert.equal(Message.countToday(a.id), 0);
   await assert.rejects(Message.create(Account.byId(a.id), { kind: 'notice', title: '' }), (e: { code?: string }) => e.code === 'BAD_TITLE');
+});
+
+test('超过原有每日 20 条后仍能继续发送通知和提问', async () => {
+  const account = Account.findOrCreateByEmail('unlimited@example.com');
+  db().prepare('UPDATE account SET email = NULL WHERE id = ?').run(account.id);
+  const sender = Account.byId(account.id);
+  for (let i = 0; i < 22; i++) {
+    const message = await Message.create(sender, { kind: i % 2 ? 'question' : 'notice', title: 'Test' });
+    // Simulate successful delivery in the isolated database.
+    db().prepare("UPDATE message SET status = 'sent' WHERE id = ?").run(message.id);
+  }
+  assert.equal(Message.countToday(account.id), 22);
 });
 
 test('回复：选项必须是给定的；回复后状态变为已回复', async () => {

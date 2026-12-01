@@ -38,4 +38,4 @@ Then poll `GET https://jiaoren.xfeixie.com/api/v1/messages/<id>?wait=55` with th
 
 1. Sign in at https://jiaoren.xfeixie.com/app (WeChat scan or email code) and copy the key.
 2. `export JIAOREN_KEY=jr_...` (or put it in the MCP config header).
-Free: 20 messages/day.
+Free, unlimited notices and questions.

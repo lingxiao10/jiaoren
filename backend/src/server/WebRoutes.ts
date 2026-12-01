@@ -35,8 +35,8 @@ export function webRoutes(app: express.Express): void {
     paypalReady: false,
     officialQrUrl: await followQrUrlOrNull(),
     items: [],
-    freeDailyLimit: LimitConfig.FREE_DAILY,
-    proDailyLimit: LimitConfig.FREE_DAILY,
+    freeDailyLimit: null,
+    proDailyLimit: null,
   })));
 
   app.post('/api/auth/email/start', HttpJson.wrap('auth.emailStart', async (req) => {

@@ -63,7 +63,7 @@ export interface MeView {
   plan: PlanId;
   proUntil: number | null;
   usedToday: number;
-  dailyLimit: number;
+  dailyLimit: null;
   createdAt: number;
   refCode: string;
   bonusDaily: number;
@@ -121,6 +121,6 @@ export interface PublicConfigView {
   officialQrUrl: string | null;
   /** Empty while all features are free. */
   items: PayItemView[];
-  freeDailyLimit: number;
-  proDailyLimit: number;
+  freeDailyLimit: null;
+  proDailyLimit: null;
 }

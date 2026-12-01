@@ -30,8 +30,6 @@ export const AppConfig = {
 };
 
 export const LimitConfig = {
-  FREE_DAILY: 20,
-  PRO_DAILY: 500,
   TITLE_MAX: 120,
   BODY_MAX: 8000,
   QUESTIONS_MAX: 20,
@@ -46,8 +44,6 @@ export const LimitConfig = {
   OAUTH_REQUEST_MINUTES: 15,
   OAUTH_ACCESS_DAYS: 30,
   OAUTH_REFRESH_DAYS: 365,
-  REFERRAL_BONUS: 10,
-  REFERRAL_BONUS_CAP: 200,
   REFERRAL_WINDOW_MIN: 60,
   TICKET_MINUTES: 10,
   EMAIL_CODE_MINUTES: 10,

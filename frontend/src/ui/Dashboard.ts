@@ -87,7 +87,7 @@ function channelCard(me: MeView, cfg: PublicConfigView | null, rerender: () => v
 
 function planCard(me: MeView): HTMLElement {
   return h('section', { class: 'card' }, h('h2', {}, t('dash.plan')),
-    h('p', {}, t('dash.plan.used', { used: me.usedToday, limit: me.dailyLimit })));
+    h('p', {}, t('dash.plan.used', { used: me.usedToday })));
 }
 
 function messagesCard(): HTMLElement {
@@ -115,7 +115,7 @@ function inviteCard(me: MeView): HTMLElement {
   const copy = h('button', { class: 'btn sm' }, t('btn.copy'));
   copy.addEventListener('click', () => void copyText(url, copy, t('btn.copied'), t('btn.copy')));
   return h('section', { class: 'card' }, h('h2', {}, t('dash.invite')),
-    h('p', {}, t('dash.invite.desc', { n: 10 })),
+    h('p', {}, t('dash.invite.desc')),
     h('div', { class: 'keyrow' }, h('code', { class: 'key' }, url), copy),
-    h('p', { class: 'muted' }, t('dash.invite.stats', { count: me.referrals, bonus: me.bonusDaily })));
+    h('p', { class: 'muted' }, t('dash.invite.stats', { count: me.referrals })));
 }
