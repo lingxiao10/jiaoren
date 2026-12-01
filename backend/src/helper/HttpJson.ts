@@ -56,7 +56,8 @@ export class HttpJson {
   }
 
   static clientIp(req: express.Request): string {
-    return String(req.headers['x-forwarded-for'] ?? req.socket.remoteAddress ?? '127.0.0.1').split(',')[0].trim();
+    // 只信 nginx 写入的 X-Real-IP；X-Forwarded-For 的第一个值客户端可以伪造
+    return String(req.headers['x-real-ip'] ?? req.socket.remoteAddress ?? '127.0.0.1').trim();
   }
 
   static isWechat(req: express.Request): boolean {

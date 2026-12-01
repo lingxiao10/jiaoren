@@ -96,8 +96,16 @@ Long-running agents stall on "should I…?" while you're away from the keyboard.
 
 Messages go only to the key owner. Reply links are unguessable random URLs. We never see your code — only the text your agent chooses to send. Don't send secrets through it.
 
-## Self-hosting
+## Self-hosting / 自部署
 
-TypeScript (Express + better-sqlite3 + `@modelcontextprotocol/sdk`) backend, Vite frontend. `pnpm install` in `backend/` and `frontend/`, then `npm run start` (builds to temp dirs, swaps `dist/` atomically, restarts under pm2). WeChat delivery needs your own WeChat official account (template message) credentials.
+TypeScript (Express + better-sqlite3 + `@modelcontextprotocol/sdk`) backend, Vite frontend. `pnpm install` in `backend/` and `frontend/`, then `npm run start` (builds to temp dirs, swaps `dist/` atomically, restarts under pm2).
+
+All secrets come from environment variables — see [`.env.example`](.env.example). Nothing secret lives in this repo. Every channel is optional: with only `JIAOREN_RESEND_API_KEY` you get email + browser push; add your own WeChat official account (服务号) credentials for WeChat delivery, a BotFather token for Telegram, a Slack app for "Add to Slack".
+
+## Security model / 防滥用
+
+- A message is only ever delivered to the owner of the API key / OAuth token that sent it: their own verified email, the WeChat account they bound by scanning with that WeChat, and channels they added themselves. There is no way to address another user or an arbitrary WeChat ID.
+- WeChat binding requires the person to scan and authorize inside their own WeChat (official-account OAuth), so an OpenID can't be claimed by someone else.
+- Daily quotas per account (20 free / 500 Pro); login codes are rate-limited per email and per IP; reply links are unguessable random tokens; OAuth uses PKCE with single-use codes and rotating refresh tokens.
 
 MIT License.

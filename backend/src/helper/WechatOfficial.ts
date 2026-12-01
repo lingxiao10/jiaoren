@@ -8,9 +8,9 @@ let qrCache: { url: string; at: number } | null = null;
 export class WechatOfficial {
   static config() {
     return {
-      appid: Credentials.get('wechatOfficial', 'ReminderConfig.appId'),
-      secret: Credentials.get('wechatOfficial', 'ReminderConfig.appSecret'),
-      template: Credentials.get('wechatOfficial', 'ReminderConfig.templateId'),
+      appid: Credentials.env('JIAOREN_WECHAT_MP_APPID', 'wechatOfficial', 'ReminderConfig.appId'),
+      secret: Credentials.env('JIAOREN_WECHAT_MP_SECRET', 'wechatOfficial', 'ReminderConfig.appSecret'),
+      template: Credentials.env('JIAOREN_WECHAT_MP_TEMPLATE_ID', 'wechatOfficial', 'ReminderConfig.templateId'),
     };
   }
 

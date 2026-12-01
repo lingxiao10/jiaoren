@@ -1,5 +1,6 @@
 import { AppError } from '../helper/AppError';
 import { Text } from '../helper/Text';
+import { RateLimit } from '../helper/RateLimit';
 import { LimitConfig } from '../config/AppConfig';
 import { Account } from '../logic_realize/Account';
 import type { AccountRow } from './AccountStruct';
@@ -17,7 +18,8 @@ export interface TicketRow {
 
 // 登录与绑定骨架：唯一可写 session / login_ticket / email_code 的模块
 export class AuthStruct {
-  static async startEmail(email: string, lang: Lang): Promise<void> {
+  static async startEmail(email: string, lang: Lang, ip = ''): Promise<void> {
+    if (!RateLimit.allow('email-code:' + ip, LimitConfig.EMAIL_CODE_PER_IP_HOUR, 3600000)) throw new AppError('TOO_MANY', 429, `Auth.startEmail: ip=${ip}`);
     const e = String(email ?? '').trim().toLowerCase();
     if (!Text.isEmail(e)) throw new AppError('BAD_EMAIL', 400, `Auth.startEmail: email=${email}`);
     if (this._recentCodes(e, 3600000) >= LimitConfig.EMAIL_CODE_PER_HOUR) throw new AppError('TOO_MANY', 429, `Auth.startEmail: email=${e}`);

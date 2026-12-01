@@ -18,7 +18,8 @@ export const AppConfig = {
   VERIFY_DIR: path.join(ROOT, 'data', 'verify'),
   RUNTIME_PORT_FILE: path.join(ROOT, '.runtime-port'),
   FRONTEND_DIST: path.join(ROOT, 'frontend', 'dist'),
-  CREDENTIALS_FILE: '/home/claudeuser/tools/credentials.local/catalog.json',
+  // 可选：本机凭据资料库（部署方自己的文件）。开源部署直接用环境变量即可，文件不存在时全部按空处理
+  CREDENTIALS_FILE: process.env.JIAOREN_CREDENTIALS_FILE ?? '/home/claudeuser/tools/credentials.local/catalog.json',
   // 访问 Telegram、Discord、Google 推送等境外服务走本机代理（国内服务器直连不通）
   PROXY: process.env.JIAOREN_PROXY ?? '',
   TELEGRAM_TOKEN: process.env.JIAOREN_TELEGRAM_TOKEN ?? '',
@@ -41,6 +42,7 @@ export const LimitConfig = {
   WAIT_MAX_S: 290,
   REST_WAIT_MAX_S: 55,
   SESSION_DAYS: 90,
+  EMAIL_CODE_PER_IP_HOUR: 10,
   OAUTH_REQUEST_MINUTES: 15,
   OAUTH_ACCESS_DAYS: 30,
   OAUTH_REFRESH_DAYS: 365,
@@ -88,5 +90,5 @@ export const ChannelConfig = {
 };
 
 export const MailConfig = {
-  FROM: '叫人 Jiaoren <jiaoren@devokai.com>',
+  FROM: process.env.JIAOREN_MAIL_FROM ?? '叫人 Jiaoren <jiaoren@devokai.com>',
 };

@@ -42,7 +42,7 @@ export function webRoutes(app: express.Express): void {
   })));
 
   app.post('/api/auth/email/start', HttpJson.wrap('auth.emailStart', async (req) => {
-    await Auth.startEmail(req.body?.email, lang(req.body?.lang));
+    await Auth.startEmail(req.body?.email, lang(req.body?.lang), HttpJson.clientIp(req));
     return { sent: true };
   }));
   app.post('/api/auth/email/verify', HttpJson.wrap('auth.emailVerify', (req, res) => {

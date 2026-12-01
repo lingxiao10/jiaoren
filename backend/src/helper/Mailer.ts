@@ -4,11 +4,11 @@ import { MailConfig } from '../config/AppConfig';
 // 邮件出口（Resend），只做 HTTP 细节
 export class Mailer {
   static isConfigured(): boolean {
-    return Boolean(Credentials.get('resend', 'EmailNotifyConfig.resendApiKey'));
+    return Boolean(Credentials.env('JIAOREN_RESEND_API_KEY', 'resend', 'EmailNotifyConfig.resendApiKey'));
   }
 
   static async send(to: string, subject: string, html: string, text: string): Promise<string> {
-    const key = Credentials.get('resend', 'EmailNotifyConfig.resendApiKey');
+    const key = Credentials.env('JIAOREN_RESEND_API_KEY', 'resend', 'EmailNotifyConfig.resendApiKey');
     if (!key) throw new Error('MAIL_NOT_CONFIGURED');
     const res = await fetch('https://api.resend.com/emails', {
       method: 'POST',
