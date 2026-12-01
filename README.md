@@ -6,7 +6,7 @@
 
 [Website / 官网](https://jiaoren.xfeixie.com) · [Get a free key / 免费获取 Key](https://jiaoren.xfeixie.com/app) · [llms.txt](https://jiaoren.xfeixie.com/llms.txt)
 
-[![Add to Cursor](https://img.shields.io/badge/Add_to-Cursor-black)](https://cursor.com/en/install-mcp?name=jiaoren&config=eyJ1cmwiOiJodHRwczovL2ppYW9yZW4ueGZlaXhpZS5jb20vbWNwIiwiaGVhZGVycyI6eyJBdXRob3JpemF0aW9uIjoiQmVhcmVyIFlPVVJfS0VZIn19) [![Install in VS Code](https://img.shields.io/badge/Install_in-VS_Code-0098FF)](https://insiders.vscode.dev/redirect/mcp/install?name=jiaoren&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A//jiaoren.xfeixie.com/mcp%22%2C%22headers%22%3A%7B%22Authorization%22%3A%22Bearer%20YOUR_KEY%22%7D%7D)
+[![Jiaoren MCP connector](https://glama.ai/mcp/connectors/io.github.lingxiao10/jiaoren/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.lingxiao10/jiaoren) [![Add to Cursor](https://img.shields.io/badge/Add_to-Cursor-black)](https://cursor.com/en/install-mcp?name=jiaoren&config=eyJ1cmwiOiJodHRwczovL2ppYW9yZW4ueGZlaXhpZS5jb20vbWNwIiwiaGVhZGVycyI6eyJBdXRob3JpemF0aW9uIjoiQmVhcmVyIFlPVVJfS0VZIn19) [![Install in VS Code](https://img.shields.io/badge/Install_in-VS_Code-0098FF)](https://insiders.vscode.dev/redirect/mcp/install?name=jiaoren&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A//jiaoren.xfeixie.com/mcp%22%2C%22headers%22%3A%7B%22Authorization%22%3A%22Bearer%20YOUR_KEY%22%7D%7D)
 
 <img src="docs/demo.gif" width="300" alt="Demo: the agent asks on WeChat, you tap an option, it continues"> <img src="docs/reply-page.png" width="300" alt="Reply page on the phone">
 
