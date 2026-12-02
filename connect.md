@@ -6,7 +6,7 @@
 
 | 方法 路径 | 入参 | 返回 | 错误码 |
 |---|---|---|---|
-| POST `/mcp` | MCP JSON-RPC（Streamable HTTP，无状态）。initialize / tools/list 免 key；tools/call 要 key | 工具：`notify(title, body?)`、`ask(question, details?, options?, questions?, wait_seconds≤290)`、`get_reply(id, wait_seconds?)` | 工具结果 isError |
+| POST `/mcp` | MCP JSON-RPC（Streamable HTTP，无状态）。initialize、tools/list、tools/call 均须提供 API Key 或 OAuth 访问令牌 | 工具：`notify(title, body?)`、`ask(question, details?, options?, questions?, wait_seconds≤290)`、`get_reply(id, wait_seconds?)` | 工具结果 isError |
 | GET/DELETE `/mcp` | — | 405 | — |
 | POST `/api/v1/notify` | `{title≤120, body?≤8000, source?}` | MessageView | BAD_KEY 401, BAD_TITLE/BAD_BODY 400 |
 | POST `/api/v1/ask` | `{title 或 question, body 或 details, options?: string[], questions?: QuestionItem[], wait_seconds?≤55}` | MessageView（含 replies） | 同上, BAD_QUESTIONS 400 |
