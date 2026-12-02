@@ -12,6 +12,10 @@ TaskPing sends task results and questions to WeChat. Open a question card to rep
 
 [![ci](https://github.com/lingxiao10/jiaoren/actions/workflows/ci.yml/badge.svg)](https://github.com/lingxiao10/jiaoren/actions/workflows/ci.yml) [![TaskPing MCP connector](https://glama.ai/mcp/connectors/io.github.lingxiao10/jiaoren/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.lingxiao10/jiaoren) [![Add to Cursor](https://img.shields.io/badge/Add_to-Cursor-black)](https://cursor.com/en/install-mcp?name=jiaoren&config=eyJ1cmwiOiJodHRwczovL2ppYW9yZW4ueGZlaXhpZS5jb20vbWNwIiwiaGVhZGVycyI6eyJBdXRob3JpemF0aW9uIjoiQmVhcmVyIFlPVVJfS0VZIn19) [![Install in VS Code](https://img.shields.io/badge/Install_in-VS_Code-0098FF)](https://insiders.vscode.dev/redirect/mcp/install?name=jiaoren&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A//jiaoren.xfeixie.com/mcp%22%2C%22headers%22%3A%7B%22Authorization%22%3A%22Bearer%20YOUR_KEY%22%7D%7D)
 
+## Try it on Glama / 在 Glama 上试用
+
+Jiaoren is listed on [Glama](https://glama.ai/mcp/servers/lingxiao10/jiaoren): browse its tools and quality score, or test the hosted endpoint online with the [MCP Inspector](https://glama.ai/mcp/inspector) before installing anything.
+
 ## Tools / 三个工具
 
 | Tool | What it does |
