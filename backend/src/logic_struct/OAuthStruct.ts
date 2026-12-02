@@ -15,7 +15,7 @@ export interface TokenPair { access_token: string; token_type: 'Bearer'; expires
 export class OAuthStruct {
   static register(name: unknown, redirectUris: unknown): OAuthClientRow {
     const uris = this._validRedirects(redirectUris);
-    if (uris.length === 0) throw new AppError('invalid_redirect_uri', 400, 'OAuth.register: no valid redirect_uris');
+    if (uris.length === 0) throw new AppError('invalid_redirect_uri', 400, `OAuth.register: no valid redirect_uris, got=${JSON.stringify(redirectUris ?? null).slice(0, 200)}`);
     return this._insertClient(String(name ?? 'MCP client').slice(0, 80), uris);
   }
 
@@ -27,6 +27,12 @@ export class OAuthStruct {
     if (!client) throw new AppError('invalid_client', 400, `OAuth.begin: client=${p.clientId}`);
     if (!this._redirectAllowed(client, p.redirectUri)) throw new AppError('invalid_redirect_uri', 400, `OAuth.begin: redirect=${p.redirectUri}`);
     return this._insertRequest(client.id, p.redirectUri, p.codeChallenge, p.state);
+  }
+
+  // prompt=none（客户端要求静默授权）：我们一定要用户本人登录并点「允许」，按规范把 login_required 交回客户端
+  static silent(requestId: string): string {
+    const r = this._livePending(requestId);
+    return this._redirectWith(r, { error: 'login_required' }, 'denied', '');
   }
 
   static describe(requestId: string): { clientName: string; redirectHost: string } {

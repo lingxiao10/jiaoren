@@ -97,6 +97,11 @@ test('OAuth：PKCE、授权码一次性、刷新令牌轮换', () => {
   const t2 = OAuth.refresh(c.id, tok.refresh_token);
   assert.notEqual(t2.access_token, tok.access_token);
   expectCode(() => OAuth.refresh(c.id, tok.refresh_token), 'invalid_grant');
+  const id3 = OAuth.begin({ clientId: c.id, redirectUri: 'http://127.0.0.1:9999/cb', codeChallenge: challenge, method: 'S256', state: 's3', responseType: 'code' });
+  const silent = new URL(OAuth.silent(id3));
+  assert.equal(silent.searchParams.get('error'), 'login_required');
+  assert.equal(silent.searchParams.get('state'), 's3');
+  assert.equal(silent.searchParams.get('code'), null);
 });
 
 test('渠道：地址前缀校验、拒绝内网地址', () => {

@@ -59,6 +59,7 @@ export function oauthRoutes(app: express.Express): void {
       clientId: String(q.client_id ?? ''), redirectUri: String(q.redirect_uri ?? ''), codeChallenge: String(q.code_challenge ?? ''),
       method: String(q.code_challenge_method ?? ''), state: q.state ? String(q.state) : null, responseType: String(q.response_type ?? ''),
     });
+    if (q.prompt === 'none') { res.redirect(OAuth.silent(id)); return; }
     res.redirect(`/app?oauth=${encodeURIComponent(id)}`);
   }));
 
