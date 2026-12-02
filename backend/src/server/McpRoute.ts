@@ -87,18 +87,18 @@ async function waitWithProgress(accountId: string, id: string, seconds: number, 
 
 function buildServer(account: AccountRow | null, keyGiven: boolean, ua: string): McpServer {
   const server = new McpServer(
-    { name: 'jiaoren', title: 'Jiaoren — reach your human on WeChat/email', version: '0.1.0', websiteUrl: AppConfig.PUBLIC_BASE } as never,
-    { instructions: 'Jiaoren lets you reach the human who owns this API key on their phone (WeChat or email). Use notify for status updates the human should see while away from the computer; use ask when you need a decision, an approval before a risky or irreversible step, or information only the human has. Keep titles short (they show on the lock screen) and put details in body.' },
+    { name: 'jiaoren', title: '通知助手 · TaskPing', version: '0.2.1', websiteUrl: AppConfig.PUBLIC_BASE } as never,
+    { instructions: 'TaskPing lets you reach the human who owns this API key on their phone (WeChat or email). Use notify for status updates the human should see while away from the computer; use ask when you need a decision, an approval before a risky or irreversible step, or information only the human has. Keep titles short (they show on the lock screen) and put details in body.' },
   );
   const need = () => text(keyGiven
-    ? `Invalid Jiaoren API key. Check the key at ${SIGNUP}`
-    : `No Jiaoren API key. The human must sign up at ${SIGNUP} (free), copy the key, and add it to this MCP server config (Authorization: Bearer <key>, or ?key=<key> in the URL).`, true);
+    ? `Invalid TaskPing API key. Check the key at ${SIGNUP}`
+    : `No TaskPing API key. The human must sign up at ${SIGNUP} (free), copy the key, and add it to this MCP server config (Authorization: Bearer <key>, or ?key=<key> in the URL).`, true);
   const source = `mcp ${ua}`.trim();
   const clampWait = (w: number | undefined) => Math.min(Math.max(w ?? LimitConfig.WAIT_DEFAULT_S, 0), LimitConfig.WAIT_MAX_S);
 
   server.registerTool('notify', {
     title: 'Notify your human',
-    description: 'Send a push notification to your human (the owner of this API key) on WeChat or email, e.g. when a long task finishes, fails, or needs attention while they are away from the computer. Returns immediately; does not wait for a reply. 给你的主人发一条微信/邮件通知。',
+    description: 'Send a push notification to your human (the owner of this API key) on WeChat or email, e.g. when a long task finishes, fails, or needs attention while they are away from the computer. Returns immediately; does not wait for a reply. 任务完成时，将结果发送给绑定的用户。',
     inputSchema: {
       title: z.string().min(1).max(LimitConfig.TITLE_MAX).describe('Short headline shown in the push notification (keep under ~20 Chinese chars / 40 latin chars)'),
       body: z.string().max(LimitConfig.BODY_MAX).optional().describe('Details, plain text or Markdown'),
@@ -112,7 +112,7 @@ function buildServer(account: AccountRow | null, keyGiven: boolean, ua: string):
 
   server.registerTool('ask', {
     title: 'Ask your human and wait for the answer',
-    description: 'Ask your human a question on their phone (WeChat or email) and wait for the answer. Use it for approvals before risky or irreversible actions, choosing between options, or information only the human has. Never ask for passwords or secrets. Waits up to wait_seconds (default 120, max 290); if there is no answer yet it returns status "sent" with an id — keep working on something else and call get_reply later. 向主人提问并等待回复（可给选项）。',
+    description: 'Ask your human a question on their phone (WeChat or email) and wait for the answer. Use it for approvals before risky or irreversible actions, choosing between options, or information only the human has. Never ask for passwords or secrets. Waits up to wait_seconds (default 120, max 290); if there is no answer yet it returns status "sent" with an id — keep working on something else and call get_reply later. 向用户提问并等待回复（可给选项）。',
     inputSchema: {
       question: z.string().min(1).max(LimitConfig.TITLE_MAX).describe('The question, short (shown in the push notification)'),
       details: z.string().max(LimitConfig.BODY_MAX).optional().describe('Context the human needs to answer: what you did, what you propose, risks'),
@@ -135,7 +135,7 @@ function buildServer(account: AccountRow | null, keyGiven: boolean, ua: string):
 
   server.registerTool('get_reply', {
     title: 'Check for the human’s reply',
-    description: 'Get the status and replies of a message sent earlier with ask or notify, optionally waiting for a reply (wait_seconds, default 120, max 290). 查看/等待主人对之前消息的回复。',
+    description: 'Get the status and replies of a message sent earlier with ask or notify, optionally waiting for a reply (wait_seconds, default 120, max 290). 查看或等待用户对之前消息的回复。',
     inputSchema: {
       id: z.string().min(1).max(60).describe('The id returned by ask or notify'),
       wait_seconds: z.number().int().min(0).max(LimitConfig.WAIT_MAX_S).optional(),

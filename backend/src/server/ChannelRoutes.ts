@@ -30,7 +30,7 @@ export function channelRoutes(app: express.Express): void {
     try {
       if (req.query.error) throw new Error(String(req.query.error));
       await Channel.completeSlack(String(req.query.state ?? ''), String(req.query.code ?? ''));
-      res.type('html').send(Html.page(lang, 'Slack', Html.p(lang === 'en' ? 'Slack added. You can close this tab and go back to Jiaoren.' : 'Slack 已添加，可以关闭这个页面回到叫人控制台。')));
+      res.type('html').send(Html.page(lang, 'Slack', Html.p(lang === 'en' ? 'Slack added. You can close this tab and go back to TaskPing.' : 'Slack 已添加，可以关闭这个页面回到通知助手控制台。')));
     } catch (e) {
       Logger.warn('slack.callback', (e as Error).message);
       res.status(400).type('html').send(Html.page(lang, 'Slack', Html.p((lang === 'en' ? 'Could not add Slack: ' : '添加 Slack 失败：') + (e as Error).message)));
@@ -38,7 +38,7 @@ export function channelRoutes(app: express.Express): void {
   });
   app.get('/api/sub/:ticket/manifest', (req, res) => {
     res.type('application/manifest+json').json({
-      name: '叫人 Jiaoren', short_name: '叫人', start_url: `/s/${encodeURIComponent(String(req.params.ticket))}`, display: 'standalone',
+      name: '通知助手 TaskPing', short_name: '通知助手', start_url: `/s/${encodeURIComponent(String(req.params.ticket))}`, display: 'standalone',
       background_color: '#f4ecd8', theme_color: '#b4451f',
       icons: [{ src: '/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/icon-512.png', sizes: '512x512', type: 'image/png' }],
     });

@@ -4,12 +4,12 @@
     "en": "Your sign-in code is {code}. It expires in {minutes} minutes. Ignore this email if it wasn't you."
   },
   "mail.code.subject": {
-    "zh": "叫人 Jiaoren 登录验证码：{code}",
-    "en": "Jiaoren sign-in code: {code}"
+    "zh": "通知助手 TaskPing 登录验证码：{code}",
+    "en": "TaskPing sign-in code: {code}"
   },
   "mail.msg.footer": {
-    "zh": "这封邮件由你的 AI 通过叫人 Jiaoren 发出。",
-    "en": "Sent by your AI agent via Jiaoren."
+    "zh": "这封邮件由你的 AI 通过通知助手 TaskPing 发出。",
+    "en": "Sent by your AI agent via TaskPing."
   },
   "mail.msg.open": {
     "zh": "打开并回复",
@@ -44,8 +44,8 @@
     "en": "Could not create the order: {reason}"
   },
   "page.pay.title": {
-    "zh": "叫人 Jiaoren · 支付",
-    "en": "Jiaoren · Payment"
+    "zh": "通知助手 TaskPing · 支付",
+    "en": "TaskPing · Payment"
   },
   "page.paypal.cancelled": {
     "zh": "你已取消 PayPal 付款，没有扣款。",
@@ -64,8 +64,8 @@
     "en": "Confirming your payment…"
   },
   "page.paypal.title": {
-    "zh": "叫人 Jiaoren · PayPal 付款",
-    "en": "Jiaoren · PayPal payment"
+    "zh": "通知助手 TaskPing · PayPal 付款",
+    "en": "TaskPing · PayPal payment"
   },
   "page.wx.bind_ok": {
     "zh": "这个微信已绑定。AI 发来的通知和提问会出现在公众号消息里。",
@@ -91,25 +91,29 @@
     "zh": "请用微信扫一扫打开这个链接。",
     "en": "Please open this link with WeChat (scan the QR code)."
   },
+  "page.wx.pin": {
+    "zh": "关注后，在微信会话列表长按公众号，选择「置顶聊天」。",
+    "en": "After following, long-press the official account in your WeChat chat list and select Pin."
+  },
   "page.wx.title": {
-    "zh": "叫人 Jiaoren",
-    "en": "Jiaoren"
+    "zh": "通知助手 TaskPing",
+    "en": "TaskPing"
   },
   "pay.item.pro_month": {
-    "zh": "叫人 Pro 月卡",
-    "en": "Jiaoren Pro, 1 month"
+    "zh": "通知助手 Pro 月卡",
+    "en": "TaskPing Pro, 1 month"
   },
   "pay.item.pro_year": {
-    "zh": "叫人 Pro 年卡",
-    "en": "Jiaoren Pro, 1 year"
+    "zh": "通知助手 Pro 年卡",
+    "en": "TaskPing Pro, 1 year"
   },
   "test.body": {
     "zh": "看到这条，说明你的 AI 以后可以通过这个渠道找到你。",
     "en": "If you see this, your agent can now reach you on this channel."
   },
   "test.title": {
-    "zh": "测试消息：叫人 Jiaoren 已接通",
-    "en": "Test: Jiaoren is connected"
+    "zh": "测试消息：通知助手 TaskPing 已接通",
+    "en": "Test: TaskPing is connected"
   },
   "wx.status.notice": {
     "zh": "待查看",

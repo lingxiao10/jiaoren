@@ -3,8 +3,8 @@ import { Logger } from '../helper/Logger';
 import { TelegramInboxStruct } from '../logic_struct/TelegramInboxStruct';
 
 const TEXT = {
-  bound: '✅ 已绑定叫人 Jiaoren：你的 AI 发来的通知和提问会出现在这里。\n✅ Linked to Jiaoren: your agent\'s notices and questions will arrive here.',
-  unbound: '这个链接已失效，请回到 jiaoren.xfeixie.com 控制台重新扫码。\nThis link has expired. Scan again from the Jiaoren dashboard.',
+  bound: '✅ 已绑定通知助手 TaskPing：你的 AI 发来的通知和提问会出现在这里。\n✅ Linked to TaskPing: your agent\'s notices and questions will arrive here.',
+  unbound: '这个链接已失效，请回到 jiaoren.xfeixie.com 控制台重新扫码。\nThis link has expired. Scan again from the TaskPing dashboard.',
 };
 
 export class TelegramInbox extends TelegramInboxStruct {

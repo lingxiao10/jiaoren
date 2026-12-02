@@ -9,7 +9,7 @@ import { AppConfig, PriceConfig } from '../config/AppConfig';
 import { PaymentStruct, PaymentOrderRow, JsapiInvokeParams } from '../logic_struct/PaymentStruct';
 import type { OrderView, PayChannel, PayItemId } from '../../../shared/types';
 
-const DESC: Record<PayItemId, string> = { pro_month: 'Jiaoren Pro 1 month', pro_year: 'Jiaoren Pro 1 year' };
+const DESC: Record<PayItemId, string> = { pro_month: 'TaskPing Pro 1 month', pro_year: 'TaskPing Pro 1 year' };
 
 export class Payment extends PaymentStruct {
   protected static _validKey(key: string): boolean {
@@ -74,7 +74,7 @@ export class Payment extends PaymentStruct {
       intent: 'CAPTURE',
       purchase_units: [{ reference_id: order.out_trade_no, description: order.description, amount: { currency_code: 'USD', value: (order.amount_fen / 100).toFixed(2) } }],
       application_context: {
-        brand_name: 'Jiaoren',
+        brand_name: 'TaskPing',
         user_action: 'PAY_NOW',
         shipping_preference: 'NO_SHIPPING',
         return_url: `${base}/api/wallet/paypal-return?rid=${order.rid}`,

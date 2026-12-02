@@ -3,8 +3,8 @@
     "slug": "claude-ai-connector-wechat",
     "lang": "zh",
     "title": "Claude 网页版/桌面版接入微信提问：添加自定义连接器，不用 Key",
-    "desc": "在 Claude.ai 或 Claude 桌面版添加叫人连接器，Claude 需要你决定时把问题发到你微信，你回复后它继续。",
-    "intro": "不写代码也能用：Claude 网页版和桌面版支持“自定义连接器”。加上叫人以后，Claude 在需要你拍板时会把问题发到你的微信或邮箱，你在手机上回复，它在同一轮对话里接着干。授权走标准 OAuth，不用复制 Key。",
+    "desc": "在 Claude.ai 或 Claude 桌面版添加通知助手连接器，Claude 需要你决定时把问题发到你微信，你回复后它继续。",
+    "intro": "不写代码也能用：Claude 网页版和桌面版支持“自定义连接器”。加上通知助手以后，Claude 在需要你拍板时会把问题发到你的微信或邮箱，你在手机上回复，它在同一轮对话里接着干。授权走标准 OAuth，不用复制 Key。",
     "steps": [
       [
         "先在控制台登录一次（微信扫码或邮箱）",
@@ -24,8 +24,8 @@
     "slug": "claude-ai-custom-connector",
     "lang": "en",
     "title": "Claude.ai custom connector that asks you on WeChat or email",
-    "desc": "Add Jiaoren as a custom connector in Claude.ai or Claude Desktop (OAuth, no API key). Claude can notify you and ask you questions, then wait for your reply.",
-    "intro": "Claude.ai and Claude Desktop support custom remote connectors with OAuth. Add Jiaoren and Claude can reach you on your phone (WeChat or email) when it needs a decision, then continue with your answer.",
+    "desc": "Add TaskPing as a custom connector in Claude.ai or Claude Desktop (OAuth, no API key). Claude can notify you and ask you questions, then wait for your reply.",
+    "intro": "Claude.ai and Claude Desktop support custom remote connectors with OAuth. Add TaskPing and Claude can reach you on your phone (WeChat or email) when it needs a decision, then continue with your answer.",
     "steps": [
       [
         "Sign in once (email works worldwide)",
@@ -46,7 +46,7 @@
     "lang": "zh",
     "title": "Claude Code 微信通知与手机遥控：跑完、卡住、要拍板都推到微信",
     "desc": "让 Claude Code 跑长任务时在微信里通知你、问你要不要继续，你在手机上点选项它接着干。三分钟配置，免费。",
-    "intro": "Claude Code 一跑就是半小时，最常停下来的地方是“要不要删这个分支”“能不能上线”。人不在电脑前，它就一直干等。叫人（Jiaoren）是一个远程 MCP：Claude Code 调用 ask，问题推到你微信；你点一下选项，它在同一轮对话里拿到答案继续。",
+    "intro": "Claude Code 一跑就是半小时，最常停下来的地方是“要不要删这个分支”“能不能上线”。人不在电脑前，它就一直干等。通知助手（TaskPing）是一个远程 MCP：Claude Code 调用 ask，问题推到你微信；你点一下选项，它在同一轮对话里拿到答案继续。",
     "steps": [
       [
         "在控制台登录，复制 Key",
@@ -66,7 +66,7 @@
       ],
       [
         "想让它每步都来问你：写进 CLAUDE.md",
-        "每完成一个任务、遇到需要我拍板的事、或准备做删除/发布/付费等不可逆操作前，用 jiaoren 的 ask 工具在微信上问我，给出选项，等我回复后再继续；不要直接结束对话。"
+        "任务完成时，用 jiaoren 的 notify 把结果发到我的微信。需要我决定时，用 ask 发问题；拿到我的回复后再继续。"
       ]
     ]
   },
@@ -74,8 +74,8 @@
     "slug": "cursor-wechat",
     "lang": "zh",
     "title": "Cursor 微信提醒：任务跑完通知，要拍板时在手机上回复",
-    "desc": "Cursor 接入叫人 MCP，Agent 做完或需要你决定时推送到微信，回复后同一个请求里继续，不用重新发起。",
-    "intro": "Cursor 的 Agent 做完一步就结束对话，下一步还要你回到电脑前重新发一次请求。接上叫人后，Agent 在需要你决定时调用 ask，把问题推到你微信，等你在手机上回复后在同一个请求里继续——人可以离开电脑。",
+    "desc": "Cursor 接入通知助手 MCP，Agent 做完或需要你决定时推送到微信，回复后同一个请求里继续，不用重新发起。",
+    "intro": "Cursor 的 Agent 做完一步就结束对话，下一步还要你回到电脑前重新发一次请求。接上通知助手后，Agent 在需要你决定时调用 ask，把问题推到你微信，等你在手机上回复后在同一个请求里继续——人可以离开电脑。",
     "steps": [
       [
         "在控制台登录，复制 Key",
@@ -87,7 +87,7 @@
       ],
       [
         "写进 Cursor Rules，让 Agent 每步都来问你",
-        "每完成一个任务、遇到需要我拍板的事、或准备做删除/发布/付费等不可逆操作前，用 jiaoren 的 ask 工具在微信上问我，给出选项，等我回复后再继续；不要直接结束对话。"
+        "任务完成时，用 jiaoren 的 notify 把结果发到我的微信。需要我决定时，用 ask 发问题；拿到我的回复后再继续。"
       ]
     ]
   },
@@ -95,8 +95,8 @@
     "slug": "codex-wechat",
     "lang": "zh",
     "title": "Codex 微信通知：让 OpenAI Codex 在微信里问你下一步",
-    "desc": "Codex CLI 接入叫人 MCP，需要你拍板时推送到微信，你回复后继续执行。",
-    "intro": "Codex CLI 支持远程 MCP。配置叫人之后，Codex 在删除、发布这类操作前会先在微信里问你，等你回复再动手。",
+    "desc": "Codex CLI 接入通知助手 MCP，需要你拍板时推送到微信，你回复后继续执行。",
+    "intro": "Codex CLI 支持远程 MCP。配置通知助手之后，Codex 在删除、发布这类操作前会先在微信里问你，等你回复再动手。",
     "steps": [
       [
         "在控制台登录，复制 Key",
@@ -108,7 +108,7 @@
       ],
       [
         "写进 AGENTS.md",
-        "每完成一个任务、遇到需要我拍板的事、或准备做删除/发布/付费等不可逆操作前，用 jiaoren 的 ask 工具在微信上问我，给出选项，等我回复后再继续；不要直接结束对话。"
+        "任务完成时，用 jiaoren 的 notify 把结果发到我的微信。需要我决定时，用 ask 发问题；拿到我的回复后再继续。"
       ]
     ]
   },
@@ -116,8 +116,8 @@
     "slug": "vscode-copilot-wechat",
     "lang": "zh",
     "title": "VS Code Copilot 微信通知：Agent 模式需要你确认时推到手机",
-    "desc": "VS Code Copilot Agent 接入叫人 MCP，在微信里接收通知和提问。",
-    "intro": "VS Code 的 Copilot Agent 模式支持 MCP。接入叫人后，它可以在需要你确认时把问题推到微信。",
+    "desc": "VS Code Copilot Agent 接入通知助手 MCP，在微信里接收通知和提问。",
+    "intro": "VS Code 的 Copilot Agent 模式支持 MCP。接入通知助手后，它可以在需要你确认时把问题推到微信。",
     "steps": [
       [
         "在控制台登录，复制 Key",
@@ -129,7 +129,7 @@
       ],
       [
         "写进 .github/copilot-instructions.md",
-        "每完成一个任务、遇到需要我拍板的事、或准备做删除/发布/付费等不可逆操作前，用 jiaoren 的 ask 工具在微信上问我，给出选项，等我回复后再继续；不要直接结束对话。"
+        "任务完成时，用 jiaoren 的 notify 把结果发到我的微信。需要我决定时，用 ask 发问题；拿到我的回复后再继续。"
       ]
     ]
   },
@@ -137,7 +137,7 @@
     "slug": "cherry-studio-trae-wechat",
     "lang": "zh",
     "title": "Cherry Studio、Trae、Cline 接入微信通知 MCP",
-    "desc": "国内常用 AI 客户端（Cherry Studio、Trae、Cline、Windsurf）一行地址接入叫人，在微信里收通知、回复 AI。",
+    "desc": "国内常用 AI 客户端（Cherry Studio、Trae、Cline、Windsurf）一行地址接入通知助手，在微信里收通知、回复 AI。",
     "intro": "只要客户端支持远程 MCP（Streamable HTTP），填一个地址就能用。",
     "steps": [
       [
@@ -155,7 +155,7 @@
     "lang": "zh",
     "title": "能回复的微信推送：Server酱 替代，AI 发问你回答",
     "desc": "一行 curl 给自己发微信，用法和 Server酱 一样；多了一件事：你可以回复，脚本和 AI 能拿到你的答案。",
-    "intro": "Server酱、PushPlus 解决的是“通知我”。叫人兼容同样的一行 curl，另外多了回复：AI 或脚本发出一个带选项的问题，你在微信里点一下，它拿到答案。完全免费，发送不限条数。",
+    "intro": "Server酱、PushPlus 解决的是“通知我”。通知助手兼容同样的一行 curl，另外多了回复：AI 或脚本发出一个带选项的问题，你在微信里点一下，它拿到答案。完全免费，发送不限条数。",
     "steps": [
       [
         "在控制台登录，复制 Key",
@@ -175,8 +175,8 @@
     "slug": "openclaw-wechat",
     "lang": "zh",
     "title": "OpenClaw 接入微信提问：让你的龙虾在微信里问你",
-    "desc": "OpenClaw 用叫人技能或 MCP，在需要你决定时推送到微信，你回复后继续。",
-    "intro": "OpenClaw 支持 Agent Skills 和 MCP。给它装上叫人技能，它在花钱、发帖、删东西之前会先在微信里问你。",
+    "desc": "OpenClaw 用通知助手技能或 MCP，在需要你决定时推送到微信，你回复后继续。",
+    "intro": "OpenClaw 支持 Agent Skills 和 MCP。给它装上通知助手技能，它在花钱、发帖、删东西之前会先在微信里问你。",
     "steps": [
       [
         "在控制台登录，复制 Key，设置环境变量 JIAOREN_KEY",
@@ -197,7 +197,7 @@
     "lang": "en",
     "title": "Human-in-the-loop MCP server: ask the user and wait for the answer",
     "desc": "A remote MCP server with an ask tool that blocks until the human replies from their phone (WeChat or email). Works with Claude Code, Cursor, Codex, VS Code.",
-    "intro": "Jiaoren is a remote, stateless Streamable HTTP MCP server. Its ask tool sends your question to the human who owns the API key (WeChat service notice or email) and blocks until they answer, up to 290 seconds; get_reply picks up late answers. Use it for approvals before irreversible actions and for decisions only the human can make.",
+    "intro": "TaskPing is a remote, stateless Streamable HTTP MCP server. Its ask tool sends your question to the human who owns the API key (WeChat service notice or email) and blocks until they answer, up to 290 seconds; get_reply picks up late answers. Use it for approvals before irreversible actions and for decisions only the human can make.",
     "steps": [
       [
         "Get a free key (email sign-in works worldwide)",
@@ -213,7 +213,7 @@
       ],
       [
         "Agent instruction (CLAUDE.md / AGENTS.md / Cursor rules)",
-        "After finishing each task, whenever you need my decision, and before any irreversible action (delete, deploy, pay), use the jiaoren ask tool to ask me with options and wait for my reply before continuing. Don't just end the turn."
+        "When the task finishes, send me the result on WeChat with jiaoren notify. When you need my decision, use ask and continue after reading my reply."
       ]
     ]
   },
@@ -222,7 +222,7 @@
     "lang": "en",
     "title": "Claude Code notifications on your phone — and reply to continue",
     "desc": "Get pinged when Claude Code stops or needs a decision, answer from your phone, and the agent continues in the same turn.",
-    "intro": "Hooks can tell you Claude Code stopped; they cannot carry your answer back. Jiaoren does both: a Stop hook for pings, and an MCP ask tool that waits for your reply.",
+    "intro": "Hooks can tell you Claude Code stopped; they cannot carry your answer back. TaskPing does both: a Stop hook for pings, and an MCP ask tool that waits for your reply.",
     "steps": [
       [
         "Get a free key",

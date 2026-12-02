@@ -1,18 +1,18 @@
 ---
 name: jiaoren
-description: Reach your human on their phone (WeChat or email) and wait for the answer. Use when a long task finishes or fails while the user may be away, when you need a decision between options, or before any irreversible action (delete, deploy, publish, pay). Uses the Jiaoren MCP tools notify / ask / get_reply, or curl with JIAOREN_KEY.
+description: Reach your human on their phone (WeChat or email) and wait for the answer. Use when a long task finishes or fails while the user may be away, when you need a decision between options, or before any irreversible action (delete, deploy, publish, pay). Uses the TaskPing MCP tools notify / ask / get_reply, or curl with JIAOREN_KEY.
 ---
 
-# Jiaoren（叫人）: ask your human on WeChat
+# TaskPing（通知助手）: ask your human on WeChat
 
-Jiaoren delivers your message to the owner of the API key as a WeChat service notice (or email). They tap an option or type a reply on their phone; `ask` returns that answer to you in the same turn.
+TaskPing delivers your message to the owner of the API key as a WeChat service notice (or email). They tap an option or type a reply on their phone; `ask` returns that answer to you in the same turn.
 
 ## When to use
 
 - **Before irreversible or risky actions**: deleting data/branches, deploying to production, publishing, spending money, mass emails. Ask with explicit options.
 - **When blocked on a choice** only the human can make (product decision, which of two approaches, credentials they must create themselves).
 - **When a long task finishes or fails** and the user is probably away: send `notify`.
-- If the user's instructions say "check in with me via Jiaoren after each step", call `ask` after each step instead of ending the turn.
+- If the user's instructions say "check in with me via TaskPing after each step", call `ask` after each step instead of ending the turn.
 
 Do **not** use it for trivial confirmations you can decide yourself, and never ask for passwords or secrets.
 

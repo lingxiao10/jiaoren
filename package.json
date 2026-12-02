@@ -1,7 +1,7 @@
 {
   "name": "jiaoren",
   "private": true,
-  "description": "Jiaoren: remote MCP server that lets AI agents reach their human on WeChat or email and wait for the answer",
+  "description": "TaskPing: remote MCP server that lets AI agents reach their human on WeChat or email and wait for the answer",
   "scripts": {
     "start": "node scripts/start.mjs",
     "build": "node scripts/start.mjs --build-only",

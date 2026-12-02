@@ -10,7 +10,7 @@ export function header(extra: Node[] = []): HTMLElement {
   } }, currentTheme() === 'dark' ? t('theme.light') : t('theme.dark'));
   const langBtn = h('button', { class: 'btn ghost sm', onclick: () => setLang(getLang() === 'zh' ? 'en' : 'zh') }, t('lang.switch'));
   return h('header', { class: 'top' },
-    h('a', { class: 'brand', href: '/' }, h('span', { class: 'logo' }, '叫'), h('span', {}, t('brand.name')), h('small', {}, t('brand.tagline'))),
+    h('a', { class: 'brand', href: '/' }, h('span', { class: 'logo' }, '✓'), h('span', {}, t('brand.name')), h('small', {}, t('brand.tagline'))),
     h('nav', { class: 'top-actions' }, ...extra, langBtn, themeBtn),
   );
 }

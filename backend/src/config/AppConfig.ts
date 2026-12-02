@@ -86,5 +86,5 @@ export const ChannelConfig = {
 };
 
 export const MailConfig = {
-  FROM: process.env.JIAOREN_MAIL_FROM ?? '叫人 Jiaoren <jiaoren@devokai.com>',
+  FROM: process.env.JIAOREN_MAIL_FROM ?? '通知助手 TaskPing <jiaoren@devokai.com>',
 };

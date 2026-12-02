@@ -7,6 +7,6 @@ import { captureRef } from './logic/Referral';
 
 captureRef();
 const root = document.getElementById('root')!;
-const draw = () => { document.title = `${t('brand.name')} Jiaoren · ${t('brand.tagline')}`; document.documentElement.lang = getLang(); renderLanding(root); };
+const draw = () => { document.title = `${t('brand.name')} · ${t('brand.tagline')}`; document.documentElement.lang = getLang(); renderLanding(root); };
 window.addEventListener('langchange', draw);
 draw();

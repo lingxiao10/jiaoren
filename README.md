@@ -1,16 +1,16 @@
-# 叫人 Jiaoren — remote-control your AI agent from WeChat
+# 通知助手 · TaskPing
 
-**Your coding agent pings you on WeChat (or email) and waits for your answer.** Claude Code, Cursor, Codex, VS Code Copilot, Cline, Cherry Studio, Trae… When the agent finishes, gets stuck, or is about to do something irreversible, it asks you on your phone. You tap an option, and the agent continues **in the same turn**.
+**做完微信告诉你，有事微信问你。**
 
-**让 AI 在微信里叫你、等你回话。** AI 跑长任务时，干完了、卡住了、要你拍板（删库、上线、花钱），直接推到你的微信；你在手机上点一下选项或回一句话，AI 拿到答复接着干。人不用守在电脑前。
+在 Codex、Claude Code 或 Kilo Code 接入 MCP 后，告诉 AI「做完用微信通知我」。需要确认时，点开公众号消息卡片，选一个答案或回一句话，AI 就能取回你的决定。
+
+用微信扫描控制台二维码绑定账号，按提示关注公众号。关注后，在微信会话列表长按公众号，选择「置顶聊天」。
+
+TaskPing sends task results and questions to WeChat. Open a question card to reply from your phone.
 
 [Website / 官网](https://jiaoren.xfeixie.com) · [Get a free key / 免费获取 Key](https://jiaoren.xfeixie.com/app) · [llms.txt](https://jiaoren.xfeixie.com/llms.txt)
 
-[![ci](https://github.com/lingxiao10/jiaoren/actions/workflows/ci.yml/badge.svg)](https://github.com/lingxiao10/jiaoren/actions/workflows/ci.yml) [![Jiaoren MCP connector](https://glama.ai/mcp/connectors/io.github.lingxiao10/jiaoren/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.lingxiao10/jiaoren) [![Add to Cursor](https://img.shields.io/badge/Add_to-Cursor-black)](https://cursor.com/en/install-mcp?name=jiaoren&config=eyJ1cmwiOiJodHRwczovL2ppYW9yZW4ueGZlaXhpZS5jb20vbWNwIiwiaGVhZGVycyI6eyJBdXRob3JpemF0aW9uIjoiQmVhcmVyIFlPVVJfS0VZIn19) [![Install in VS Code](https://img.shields.io/badge/Install_in-VS_Code-0098FF)](https://insiders.vscode.dev/redirect/mcp/install?name=jiaoren&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A//jiaoren.xfeixie.com/mcp%22%2C%22headers%22%3A%7B%22Authorization%22%3A%22Bearer%20YOUR_KEY%22%7D%7D)
-
-<img src="docs/demo.gif" width="300" alt="Demo: the agent asks on WeChat, you tap an option, it continues"> <img src="docs/reply-page.png" width="300" alt="Reply page on the phone">
-
-[20-second demo video (MP4)](https://wl100.fwh.bcebos.com/publish/videos/cb295183-601f-43c1-a25a-aeaf5720266a.mp4)
+[![ci](https://github.com/lingxiao10/jiaoren/actions/workflows/ci.yml/badge.svg)](https://github.com/lingxiao10/jiaoren/actions/workflows/ci.yml) [![TaskPing MCP connector](https://glama.ai/mcp/connectors/io.github.lingxiao10/jiaoren/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.lingxiao10/jiaoren) [![Add to Cursor](https://img.shields.io/badge/Add_to-Cursor-black)](https://cursor.com/en/install-mcp?name=jiaoren&config=eyJ1cmwiOiJodHRwczovL2ppYW9yZW4ueGZlaXhpZS5jb20vbWNwIiwiaGVhZGVycyI6eyJBdXRob3JpemF0aW9uIjoiQmVhcmVyIFlPVVJfS0VZIn19) [![Install in VS Code](https://img.shields.io/badge/Install_in-VS_Code-0098FF)](https://insiders.vscode.dev/redirect/mcp/install?name=jiaoren&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A//jiaoren.xfeixie.com/mcp%22%2C%22headers%22%3A%7B%22Authorization%22%3A%22Bearer%20YOUR_KEY%22%7D%7D)
 
 ## Tools / 三个工具
 
@@ -64,9 +64,9 @@ Clients that only take a URL: `https://jiaoren.xfeixie.com/mcp?key=YOUR_KEY`
 
 Put this in `CLAUDE.md`, `AGENTS.md` or Cursor rules:
 
-> After finishing each task, whenever you need my decision, and before any irreversible action (delete, deploy, pay), use the jiaoren `ask` tool to ask me with options and wait for my reply before continuing. Don't just end the turn.
+> When the task finishes, send me the result on WeChat with jiaoren notify. When you need my decision, use ask and continue after reading my reply.
 >
-> 每完成一个任务、遇到需要我拍板的事、或准备做删除/发布/付费等不可逆操作前，用 jiaoren 的 ask 工具在微信上问我，给出选项，等我回复后再继续；不要直接结束对话。
+> 任务完成时，用 jiaoren 的 notify 把结果发到我的微信。需要我决定时，用 ask 发问题；拿到我的回复后再继续。
 
 ### No MCP? One line of curl / 不用 MCP，一行 curl
 
@@ -89,7 +89,7 @@ All features are currently free. Send unlimited notices and questions. 所有功
 
 ## Why / 为什么做这个
 
-Long-running agents stall on "should I…?" while you're away from the keyboard. Push-only tools tell you something happened; Jiaoren lets you **answer**, and the agent continues without a new prompt. In China the fastest way to reach a person is WeChat, so messages arrive as WeChat service notices; everyone else gets email.
+Long-running agents stall on "should I…?" while you're away from the keyboard. Push-only tools tell you something happened; TaskPing lets you **answer**, and the agent continues without a new prompt. In China the fastest way to reach a person is WeChat, so messages arrive as WeChat service notices; everyone else gets email.
 
 ## Privacy / 安全
 

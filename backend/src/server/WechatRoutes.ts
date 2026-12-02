@@ -27,6 +27,7 @@ export function wechatRoutes(app: express.Express): void {
       let inner = Html.p(t(l, done.purpose === 'bind' ? 'page.wx.bind_ok' : 'page.wx.login_ok'));
       const qr = following === true ? null : await followQrUrlOrNull();
       if (qr) inner += Html.p(t(l, 'page.wx.follow')) + Html.img(qr, 'QR');
+      inner += Html.p(t(l, 'page.wx.pin'));
       res.type('html').send(Html.page(l, title, inner));
     } catch (e) {
       Logger.warn('wechat.ticket', (e as Error).message);

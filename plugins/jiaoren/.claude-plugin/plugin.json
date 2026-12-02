@@ -1,7 +1,7 @@
 {
   "name": "jiaoren",
   "version": "0.1.0",
-  "description": "Jiaoren (叫人): your agent pings you on WeChat or email and waits for your reply. Set JIAOREN_KEY (free at https://jiaoren.xfeixie.com/app).",
+  "description": "TaskPing (通知助手): your agent pings you on WeChat or email and waits for your reply. Set JIAOREN_KEY (free at https://jiaoren.xfeixie.com/app).",
   "author": { "name": "lingxiao10", "url": "https://github.com/lingxiao10" },
   "homepage": "https://jiaoren.xfeixie.com",
   "repository": "https://github.com/lingxiao10/jiaoren",

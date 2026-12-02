@@ -1,15 +1,15 @@
 {
   "app.title": {
-    "zh": "控制台 · 叫人 Jiaoren",
-    "en": "Dashboard · Jiaoren"
+    "zh": "控制台 · 通知助手 TaskPing",
+    "en": "Dashboard · TaskPing"
   },
   "brand.name": {
-    "zh": "叫人",
-    "en": "Jiaoren"
+    "zh": "通知助手",
+    "en": "TaskPing"
   },
   "brand.tagline": {
-    "zh": "在微信里遥控你的 AI",
-    "en": "Remote-control your AI from WeChat"
+    "zh": "在微信收任务消息",
+    "en": "Task updates on WeChat"
   },
   "btn.cancel": {
     "zh": "取消",
@@ -28,8 +28,8 @@
     "en": "Copy"
   },
   "btn.get_key": {
-    "zh": "免费获取 Key",
-    "en": "Get a free key"
+    "zh": "扫码绑定微信",
+    "en": "Link WeChat"
   },
   "btn.install": {
     "zh": "看接入方法",
@@ -92,8 +92,8 @@
     "en": "Bark: open the Bark app and copy your https://api.day.app/<key> URL."
   },
   "ch.howto.dingtalk": {
-    "zh": "钉钉：群设置 → 机器人 → 自定义，安全设置选「自定义关键词」填「叫人」，复制地址。",
-    "en": "DingTalk: group settings → Robot → Custom; set keyword security to 叫人, copy the URL."
+    "zh": "钉钉：群设置 → 机器人 → 自定义，安全设置选「自定义关键词」填「通知助手」，复制地址。",
+    "en": "DingTalk: group settings → Robot → Custom; set keyword security to 通知助手, copy the URL."
   },
   "ch.howto.discord": {
     "zh": "Discord：频道设置 → 整合 → Webhook → 新建，复制地址。",
@@ -220,8 +220,8 @@
     "en": "WeChat linked"
   },
   "dash.bind.follow": {
-    "zh": "还没关注公众号，扫码关注后才能收到微信消息：",
-    "en": "You haven't followed the official account yet. Scan to follow, otherwise WeChat messages can't reach you:"
+    "zh": "扫码关注公众号。关注后，在微信会话列表长按公众号，选择「置顶聊天」。",
+    "en": "Scan to follow, then long-press the official account in your chat list and select Pin."
   },
   "dash.bind.scan": {
     "zh": "用微信扫一扫，绑定接收消息的微信：",
@@ -256,8 +256,8 @@
     "en": "Invite friends"
   },
   "dash.invite.desc": {
-    "zh": "把这个链接发给朋友，就能邀请他们使用叫人。",
-    "en": "Share this link to invite friends to Jiaoren."
+    "zh": "把这个链接发给朋友，就能邀请他们使用通知助手。",
+    "en": "Share this link to invite friends to TaskPing."
   },
   "dash.invite.stats": {
     "zh": "已邀请 {count} 人",
@@ -302,6 +302,26 @@
   "dash.test.sent": {
     "zh": "已发送，看看手机",
     "en": "Sent. Check your phone"
+  },
+  "demo.answer": {
+    "zh": "先发预览版。",
+    "en": "Send a preview first."
+  },
+  "demo.prompt": {
+    "zh": "现在发布，还是先发预览版？",
+    "en": "Publish now or send a preview first?"
+  },
+  "demo.question": {
+    "zh": "Codex · 等你确认",
+    "en": "Codex · Decision needed"
+  },
+  "demo.result": {
+    "zh": "Codex · 任务完成",
+    "en": "Codex · Task complete"
+  },
+  "demo.summary": {
+    "zh": "测试跑完了，12 项全部通过。",
+    "en": "Tests finished. All 12 passed."
   },
   "err.AUTH_REQUIRED": {
     "zh": "请先登录",
@@ -412,8 +432,8 @@
     "en": "Messages go only to the key's owner. Reply links are unguessable. We never see your code, only the text your AI decides to send you. Don't let your AI send secrets through it."
   },
   "faq.a2": {
-    "zh": "国内大多数人一天打开微信上百次，公众号的服务通知会像聊天消息一样弹出来，是能最快叫到你的地方。",
-    "en": "Most people in China open WeChat 100+ times a day, and official-account notices pop up like chat messages. It's the fastest way to reach you."
+    "zh": "任务跑着的时候可以离开电脑。收到公众号卡片后，点开就能看结果或回答问题。",
+    "en": "Step away while a task runs. Open its WeChat card to see the result or answer a question."
   },
   "faq.a3": {
     "zh": "可以。消息能同时发到：手机/浏览器推送（扫码开启，海外也能用）、Telegram、Slack、Discord、飞书、钉钉、企业微信、Bark、ntfy、自定义 Webhook，以及邮箱。",
@@ -460,28 +480,28 @@
     "en": "Guides"
   },
   "footer.made": {
-    "zh": "叫人 Jiaoren · 让 AI 找得到你",
-    "en": "Jiaoren · so your AI can reach you"
+    "zh": "通知助手 TaskPing · 让 AI 找得到你",
+    "en": "TaskPing · so your AI can reach you"
   },
   "hero.lead": {
-    "zh": "Claude Code、Cursor、Codex 跑长任务时，干完了、卡住了、要你拍板，直接推到你的微信。你在手机上点一下选项或回一句话，AI 拿到答复接着干。人不用守在电脑前。",
-    "en": "When Claude Code, Cursor or Codex finishes, gets stuck, or needs your call, it pings your WeChat (or email). Tap an option or reply on your phone and the agent carries on. No need to babysit the terminal."
+    "zh": "把通知助手接到 Codex、Claude Code 或 Kilo Code。任务完成，公众号发来结果；需要你决定，点开消息卡片回一句，AI 就能取回答复。",
+    "en": "Connect Codex, Claude Code or Kilo Code. Get the result in WeChat when a task finishes. When a decision is needed, open the message card and reply."
   },
   "hero.title": {
-    "zh": "让 AI 在微信里叫你，等你回话",
-    "en": "Your AI pings you on WeChat and waits for your answer"
+    "zh": "做完微信告诉你，有事微信问你。",
+    "en": "Done? Get a ping. Decision needed? Reply on WeChat."
   },
   "how.1": {
-    "zh": "AI 调用 ask：「要不要把 3 个旧分支删掉？」附上选项",
-    "en": "Your agent calls ask: 'Delete the 3 stale branches?' with options"
+    "zh": "用微信扫控制台二维码绑定账号，按手机提示关注公众号。",
+    "en": "Scan the dashboard QR code in WeChat to link your account and follow the official account."
   },
   "how.2": {
-    "zh": "你的微信收到服务通知，点开就是回复页",
-    "en": "You get a WeChat notice; tap it to open the reply page"
+    "zh": "关注后，在微信会话列表长按公众号，选择「置顶聊天」。",
+    "en": "After following, long-press the account in your WeChat chat list and select Pin."
   },
   "how.3": {
-    "zh": "你点「确认」，AI 在同一轮对话里拿到答复，继续干活",
-    "en": "You tap 'Approve' and the agent gets the answer in the same turn and keeps going"
+    "zh": "在控制台选择你的 AI 工具，复制接入配置。试着告诉它：「做完后用微信通知我。」",
+    "en": "Copy the setup for your AI client from the dashboard. Try asking it to notify you on WeChat when done."
   },
   "how.title": {
     "zh": "怎么用",
@@ -515,17 +535,21 @@
     "zh": "Claude Code 每次停下来都提醒你：写进 ~/.claude/settings.json：",
     "en": "Get pinged every time Claude Code stops: add to ~/.claude/settings.json:"
   },
+  "install.kilo": {
+    "zh": "合并到项目根目录 kilo.jsonc 的配置中：",
+    "en": "Merge into kilo.jsonc in your project root:"
+  },
   "install.other": {
     "zh": "其他支持远程 MCP 的工具（Cherry Studio、Cline、Windsurf、Trae…）填这个地址：",
     "en": "Other remote-MCP clients (Cherry Studio, Cline, Windsurf, Trae…) use this URL:"
   },
   "install.rules": {
-    "zh": "想让 AI 干完一步就来微信问你下一步？把这段写进 CLAUDE.md / AGENTS.md / Cursor Rules：",
-    "en": "Want the agent to check in on WeChat after each step? Put this in CLAUDE.md / AGENTS.md / Cursor rules:"
+    "zh": "把这句话加入项目指令，也可以直接发给 AI。",
+    "en": "Save this in your project instructions or send it to your agent."
   },
   "install.rules_text": {
-    "zh": "每完成一个任务、遇到需要我拍板的事、或准备做删除/发布/付费等不可逆操作前，用 jiaoren 的 ask 工具在微信上问我，给出选项，等我回复后再继续；不要直接结束对话。",
-    "en": "After finishing each task, whenever you need my decision, and before any irreversible action (delete, deploy, pay), use the jiaoren ask tool to ask me with options and wait for my reply before continuing. Don't just end the turn."
+    "zh": "任务完成时，用 jiaoren 的 notify 把结果发到我的微信。需要我决定时，用 ask 发问题；拿到我的回复后再继续。",
+    "en": "When the task finishes, send me the result on WeChat with jiaoren notify. When you need my decision, use ask and continue after reading my reply."
   },
   "install.title": {
     "zh": "三分钟接好",
@@ -612,12 +636,12 @@
     "en": "It will be able to send you notices, ask you questions and read your replies to them. It cannot see anything else."
   },
   "oauth.login_first": {
-    "zh": "先登录，然后授权你的 AI 客户端使用叫人。",
-    "en": "Sign in first, then authorize your AI client to use Jiaoren."
+    "zh": "先登录，然后授权你的 AI 客户端使用通知助手。",
+    "en": "Sign in first, then authorize your AI client to use TaskPing."
   },
   "oauth.title": {
-    "zh": "授权「{client}」使用叫人",
-    "en": "Allow “{client}” to use Jiaoren"
+    "zh": "授权「{client}」使用通知助手",
+    "en": "Allow “{client}” to use TaskPing"
   },
   "oauth.title_generic": {
     "zh": "授权请求",
@@ -740,8 +764,8 @@
     "en": "Reply to your AI…"
   },
   "reply.powered": {
-    "zh": "由 叫人 Jiaoren 送达 · 让你的 AI 也能在微信里叫你 →",
-    "en": "Delivered by Jiaoren · let your AI reach you on WeChat too →"
+    "zh": "由 通知助手 TaskPing 送达 · 接入我的 AI →",
+    "en": "Delivered by TaskPing · let your AI reach you on WeChat too →"
   },
   "reply.title": {
     "zh": "AI 在等你回话",
@@ -772,12 +796,12 @@
     "en": "Enable notifications"
   },
   "sub.eyebrow": {
-    "zh": "叫人 Jiaoren",
-    "en": "Jiaoren"
+    "zh": "通知助手 TaskPing",
+    "en": "TaskPing"
   },
   "sub.ios": {
-    "zh": "iPhone 需要两步：点 Safari 底部的「分享」→「添加到主屏幕」，然后从主屏幕的「叫人」图标打开，再点「开启通知」。（需要 iOS 16.4 以上）",
-    "en": "On iPhone: tap Share → Add to Home Screen in Safari, open Jiaoren from the Home Screen icon, then tap Enable notifications. (iOS 16.4+)"
+    "zh": "iPhone 需要两步：点 Safari 底部的「分享」→「添加到主屏幕」，然后从主屏幕的「通知助手」图标打开，再点「开启通知」。（需要 iOS 16.4 以上）",
+    "en": "On iPhone: tap Share → Add to Home Screen in Safari, open TaskPing from the Home Screen icon, then tap Enable notifications. (iOS 16.4+)"
   },
   "sub.title": {
     "zh": "在这台设备上接收 AI 的消息",

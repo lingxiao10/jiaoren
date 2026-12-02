@@ -26,9 +26,9 @@ export class ChannelSenders {
     if (kind === 'slack') return this.post(url, { text: `*${m.title}*\n${this.text(m).split('\n').slice(1).join('\n')}` });
     if (kind === 'discord') return this.post(url, { content: Text.cut(this.text(m), 1900) });
     if (kind === 'feishu') return this.post(url, { msg_type: 'text', content: { text: this.text(m) } }, (t) => !/"code":\s*[1-9]/.test(t));
-    if (kind === 'dingtalk') return this.post(url, { msgtype: 'text', text: { content: '叫人 ' + this.text(m) } }, (t) => /"errcode":\s*0/.test(t));
+    if (kind === 'dingtalk') return this.post(url, { msgtype: 'text', text: { content: '通知助手 ' + this.text(m) } }, (t) => /"errcode":\s*0/.test(t));
     if (kind === 'wecom') return this.post(url, { msgtype: 'text', text: { content: this.text(m) } }, (t) => /"errcode":\s*0/.test(t));
-    if (kind === 'bark') return this.post(url.replace(/\/+$/, ''), { title: m.title, body: Text.cut(m.body || m.title, 300), url: m.url, group: 'Jiaoren' });
+    if (kind === 'bark') return this.post(url.replace(/\/+$/, ''), { title: m.title, body: Text.cut(m.body || m.title, 300), url: m.url, group: 'TaskPing' });
     if (kind === 'webhook') return this.post(url, { event: 'jiaoren.message', kind: m.kind, title: m.title, body: m.body, options: m.options, url: m.url });
     if (kind === 'ntfy') {
       // ntfy 的 JSON 发布接口：标题可以是中文（请求头里不行）

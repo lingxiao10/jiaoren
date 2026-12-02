@@ -2,7 +2,7 @@ import { h } from './Dom';
 import { t, errText } from '../i18n/trans';
 import { Api, ApiError } from '../api/Api';
 
-// OAuth 同意页：某个 AI 客户端（Claude、ChatGPT…）请求以你的身份用叫人；上下文只来自地址栏 ?oauth=<id>
+// OAuth 同意页：某个 AI 客户端（Claude、ChatGPT…）请求以你的身份用通知助手；上下文只来自地址栏 ?oauth=<id>
 export async function consentCard(id: string): Promise<HTMLElement> {
   const info = await Api.oauthRequest(id).catch((e) => e as ApiError);
   if (info instanceof ApiError) return h('section', { class: 'card login' }, h('h2', {}, t('oauth.title_generic')), h('p', { class: 'status err' }, errText(info.code)));

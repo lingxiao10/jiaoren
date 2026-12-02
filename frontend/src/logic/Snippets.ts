@@ -5,6 +5,7 @@ export function snippets(key: string, rulesText: string) {
   const k = key || 'YOUR_KEY';
   const cursorCfg = { url: MCP_URL, headers: { Authorization: `Bearer ${k}` } };
   return {
+    kilo: JSON.stringify({ mcp: { jiaoren: { type: 'remote', ...cursorCfg, timeout: 300000 } } }, null, 2),
     connector: MCP_URL,
     claude: `claude mcp add --transport http jiaoren ${MCP_URL} --header "Authorization: Bearer ${k}"`,
     cursor: JSON.stringify({ mcpServers: { jiaoren: cursorCfg } }, null, 2),

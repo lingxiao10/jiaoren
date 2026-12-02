@@ -1,9 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.lingxiao10/jiaoren",
-  "title": "Jiaoren — ask your human on WeChat",
-  "description": "Let your agent notify you and ask you questions on WeChat or email, then wait for your reply.",
-  "version": "0.2.0",
+  "title": "通知助手 · TaskPing",
+  "description": "在微信收任务结果、答 AI 的问题。Get task updates and reply to your coding agent on WeChat.",
+  "version": "0.2.1",
   "websiteUrl": "https://jiaoren.xfeixie.com",
   "repository": {
     "url": "https://github.com/lingxiao10/jiaoren",

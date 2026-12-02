@@ -9,8 +9,8 @@ const guides = JSON.parse(readFileSync(path.join(ROOT, 'guides/guides.json'), 'u
 const out = path.join(ROOT, 'frontend/public/guide');
 mkdirSync(out, { recursive: true });
 const L = {
-  zh: { cta: '免费获取 Key', home: '叫人 Jiaoren 首页', more: '其他接入教程', price: '完全免费，发送不限条数。', faq: '消息只发给 Key 的主人本人；服务看不到你的代码，只看到 AI 决定发给你的话。' },
-  en: { cta: 'Get a free key', home: 'Jiaoren home', more: 'More setup guides', price: 'Free, unlimited notices and questions.', faq: 'Messages go only to the key owner; we never see your code, only the text your agent chooses to send.' },
+  zh: { cta: '免费获取 Key', home: '通知助手 TaskPing 首页', more: '其他接入教程', price: '完全免费，发送不限条数。', faq: '消息只发给 Key 的主人本人；服务看不到你的代码，只看到 AI 决定发给你的话。' },
+  en: { cta: 'Get a free key', home: 'TaskPing home', more: 'More setup guides', price: 'Free, unlimited notices and questions.', faq: 'Messages go only to the key owner; we never see your code, only the text your agent chooses to send.' },
 };
 for (const g of guides) {
   const l = L[g.lang];
@@ -28,8 +28,8 @@ for (const g of guides) {
 }
 const list = (lang) => guides.filter((g) => g.lang === lang).map((g) => `<li><a href="/guide/${g.slug}">${esc(g.title)}</a></li>`).join('');
 writeFileSync(path.join(out, 'index.html'), `<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>叫人 Jiaoren 接入教程 · Setup guides</title><link rel="stylesheet" href="/theme-light.css"><link rel="stylesheet" href="/theme-dark.css"><link rel="stylesheet" href="/guide.css"><script src="/theme-boot.js"></script></head>
-<body class="guide"><main><p><a href="/">叫人 Jiaoren</a></p><h1>接入教程</h1><ul>${list('zh')}</ul><h2>Setup guides</h2><ul>${list('en')}</ul></main></body></html>\n`);
+<title>通知助手 TaskPing 接入教程 · Setup guides</title><link rel="stylesheet" href="/theme-light.css"><link rel="stylesheet" href="/theme-dark.css"><link rel="stylesheet" href="/guide.css"><script src="/theme-boot.js"></script></head>
+<body class="guide"><main><p><a href="/">通知助手 TaskPing</a></p><h1>接入教程</h1><ul>${list('zh')}</ul><h2>Setup guides</h2><ul>${list('en')}</ul></main></body></html>\n`);
 const urls = ['/', '/guide/', '/llms.txt', ...guides.map((g) => `/guide/${g.slug}`)];
 writeFileSync(path.join(ROOT, 'frontend/public/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${B}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 console.log(`guides: ${guides.length}`);

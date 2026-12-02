@@ -1,6 +1,6 @@
-# Jiaoren (叫人)
+# TaskPing (通知助手)
 
-> Jiaoren is a remote MCP server that lets an AI agent (Claude Code, Cursor, Codex, VS Code Copilot, Cline, Cherry Studio, Trae…) reach its human on WeChat or email and wait for the answer. Use it for approvals before risky actions, choices between options, and "task finished / stuck" notices while the human is away from the computer.
+> TaskPing is a remote MCP server that lets an AI agent (Claude Code, Cursor, Codex, VS Code Copilot, Cline, Cherry Studio, Trae…) reach its human on WeChat or email and wait for the answer. Use it for approvals before risky actions, choices between options, and "task finished / stuck" notices while the human is away from the computer.
 
 - MCP endpoint (Streamable HTTP, stateless): https://jiaoren.xfeixie.com/mcp
 - Auth: OAuth 2.1 (discovery at /.well-known/oauth-protected-resource, dynamic client registration, PKCE) — Claude.ai / Claude Desktop custom connectors and ChatGPT connectors just need the URL. Or an API key: `Authorization: Bearer <key>` header or `?key=<key>`; free key at https://jiaoren.xfeixie.com/app (WeChat scan or email code).

@@ -11,11 +11,12 @@ export function installBlock(key: string): HTMLElement {
     return h('div', { class: 'code' }, h('pre', {}, text), btn);
   };
   const tabs: Array<[string, HTMLElement]> = [
+    ['Codex', h('div', {}, h('p', {}, t('install.codex')), code(s.codex))],
+    ['Kilo Code', h('div', {}, h('p', {}, t('install.kilo')), code(s.kilo))],
     ['Claude.ai / ChatGPT', h('div', {}, h('p', {}, t('install.connector')), code(s.connector))],
     ['Claude Code', h('div', {}, h('p', {}, t('install.claude')), code(s.claude), h('p', {}, t('install.hooks')), code(s.hooks))],
     ['Cursor', h('div', {}, h('p', {}, t('install.cursor')), h('p', {}, h('a', { class: 'btn primary sm', href: s.cursorLink }, t('install.cursor_btn'))), code(s.cursor))],
     ['VS Code', h('div', {}, h('p', {}, t('install.vscode')), code(s.vscode))],
-    ['Codex', h('div', {}, h('p', {}, t('install.codex')), code(s.codex))],
     ['Cherry Studio / Cline / Trae', h('div', {}, h('p', {}, t('install.other')), code(s.other))],
     ['curl', h('div', {}, h('p', {}, t('install.curl')), code(s.curl))],
   ];
