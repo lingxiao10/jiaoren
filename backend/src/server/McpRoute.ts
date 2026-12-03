@@ -20,8 +20,9 @@ export function mcpRoute(app: express.Express): void {
   app.post('/mcp', async (req, res) => {
     const key = HttpJson.apiKey(req);
     const account = key ? safeAccount(key) : null;
-    // 没带或带错凭据：按 MCP 授权规范回 401 + WWW-Authenticate，支持 OAuth 的客户端（Claude.ai、ChatGPT 等）据此走授权
-    if (!account) {
+    // 两级鉴权：只读的发现请求（initialize / tools/list / ping / 通知）不要凭据，目录站和 Glama 才能收录、评分；
+    // 真正干活（调工具）必须有凭据，否则按 MCP 授权规范回 401 + WWW-Authenticate，客户端 SDK 据此走 OAuth
+    if (!account && !(!key && isDiscoveryOnly(req.body))) {
       res.status(401)
         .set('WWW-Authenticate', `Bearer resource_metadata="${AppConfig.PUBLIC_BASE}/.well-known/oauth-protected-resource"${key ? ', error="invalid_token"' : ''}`)
         .json({ jsonrpc: '2.0', error: { code: -32001, message: `Authentication required. Sign in via OAuth, or get a free API key at ${SIGNUP} and send it as Authorization: Bearer <key> (or ?key=).` }, id: null });
@@ -43,6 +44,15 @@ export function mcpRoute(app: express.Express): void {
   };
   app.get('/mcp', notAllowed);
   app.delete('/mcp', notAllowed);
+}
+
+const DISCOVERY = new Set(['initialize', 'tools/list', 'ping', 'resources/list', 'prompts/list']);
+function isDiscoveryOnly(body: unknown): boolean {
+  const msgs = Array.isArray(body) ? body : [body];
+  return msgs.length > 0 && msgs.every((m) => {
+    const method = String((m as { method?: unknown })?.method ?? '');
+    return DISCOVERY.has(method) || method.startsWith('notifications/');
+  });
 }
 
 function safeAccount(key: string): AccountRow | null {
