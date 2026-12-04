@@ -30,6 +30,6 @@ const list = (lang) => guides.filter((g) => g.lang === lang).map((g) => `<li><a 
 writeFileSync(path.join(out, 'index.html'), `<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>通知助手 TaskPing 接入教程 · Setup guides</title><link rel="stylesheet" href="/theme-light.css"><link rel="stylesheet" href="/theme-dark.css"><link rel="stylesheet" href="/guide.css"><script src="/theme-boot.js"></script></head>
 <body class="guide"><main><p><a href="/">通知助手 TaskPing</a></p><h1>接入教程</h1><ul>${list('zh')}</ul><h2>Setup guides</h2><ul>${list('en')}</ul></main></body></html>\n`);
-const urls = ['/', '/guide/', '/llms.txt', ...guides.map((g) => `/guide/${g.slug}`)];
+const urls = ['/', '/glama/', '/guide/', '/llms.txt', ...guides.map((g) => `/guide/${g.slug}`)];
 writeFileSync(path.join(ROOT, 'frontend/public/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${B}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 console.log(`guides: ${guides.length}`);

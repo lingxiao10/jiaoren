@@ -23,3 +23,19 @@ jobs:
       - name: Frontend install and build
         working-directory: frontend
         run: pnpm install --frozen-lockfile && node ../scripts/gen-guides.mjs && pnpm run build
+  docker-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build stdio image
+        run: docker build -t taskping .
+      - name: stdio smoke test
+        run: |
+          printf '%s\n' \
+            '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"ci","version":"1"}}}' \
+            '{"jsonrpc":"2.0","method":"notifications/initialized"}' \
+            '{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}' \
+            | docker run -i --rm taskping | tee /tmp/out.jsonl
+          grep -q '"name":"notify"' /tmp/out.jsonl
+          grep -q '"name":"ask"' /tmp/out.jsonl
+          grep -q '"name":"get_reply"' /tmp/out.jsonl

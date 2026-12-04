@@ -27,3 +27,4 @@
 
 - Website: https://jiaoren.xfeixie.com/
 - Source: https://github.com/lingxiao10/jiaoren
+- Glama (tools and score): https://glama.ai/mcp/connectors/io.github.lingxiao10/jiaoren

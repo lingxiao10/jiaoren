@@ -95,7 +95,7 @@ async function waitWithProgress(accountId: string, id: string, seconds: number, 
   }
 }
 
-function buildServer(account: AccountRow | null, keyGiven: boolean, ua: string): McpServer {
+export function buildServer(account: AccountRow | null, keyGiven: boolean, ua: string): McpServer {
   const server = new McpServer(
     { name: 'jiaoren', title: '通知助手 · TaskPing', version: '0.2.1', websiteUrl: AppConfig.PUBLIC_BASE } as never,
     { instructions: 'TaskPing lets you reach the human who owns this API key on their phone (WeChat or email). Use notify for status updates the human should see while away from the computer; use ask when you need a decision, an approval before a risky or irreversible step, or information only the human has. Keep titles short (they show on the lock screen) and put details in body.' },

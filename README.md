@@ -14,7 +14,18 @@ TaskPing sends task results and questions to WeChat. Open a question card to rep
 
 ## Try it on Glama / 在 Glama 上试用
 
-Jiaoren is listed on [Glama](https://glama.ai/mcp/servers/lingxiao10/jiaoren): browse its tools and quality score, or test the hosted endpoint online with the [MCP Inspector](https://glama.ai/mcp/inspector) before installing anything.
+Jiaoren is listed on [Glama](https://glama.ai/mcp/servers/lingxiao10/jiaoren), and the hosted endpoint is scored on the [TaskPing connector page](https://glama.ai/mcp/connectors/io.github.lingxiao10/jiaoren): browse its tools and quality score, or test the endpoint online with the [MCP Inspector](https://glama.ai/mcp/inspector) before installing anything.
+
+## Self-host with Docker (stdio) / Docker 自部署
+
+Build once, then run it as a local stdio MCP server with a key from your own deployment:
+
+```sh
+docker build -t taskping .
+docker run -i --rm -v taskping-data:/app/data -e JIAOREN_API_KEY=jr_your_key taskping
+```
+
+The hosted service uses Streamable HTTP; the image exposes the same three tools over stdio. Without a key it still answers `tools/list`, which is what source checkers such as Glama inspect.
 
 ## Tools / 三个工具
 

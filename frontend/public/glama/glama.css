@@ -1,0 +1,46 @@
+.glama-page * { box-sizing: border-box; }
+.glama-page {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--bg-1);
+  color: var(--text-1);
+  font: 16px/1.75 -apple-system, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+}
+.glama-page main {
+  width: min(720px, 100%);
+  margin: 0 auto;
+  padding: 32px 16px 60px;
+}
+.glama-page h1 { margin: 0 0 8px; font-size: 1.7rem; line-height: 1.3; }
+.glama-page h2 { margin: 32px 0 8px; font-size: 1.15rem; }
+.glama-page p, .glama-page li { overflow-wrap: anywhere; }
+.glama-page .eyebrow {
+  margin: 0;
+  color: var(--text-3);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.glama-page .lead { color: var(--text-2); }
+.glama-page .muted { color: var(--text-3); font-size: 0.92rem; }
+.glama-page .links { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0 8px; }
+.glama-page a { color: var(--text-4); }
+.glama-page .cta,
+.glama-page .ghost {
+  display: inline-block;
+  padding: 10px 16px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+.glama-page .cta { background: var(--bg-4); color: var(--text-6); }
+.glama-page .ghost { background: var(--bg-2); color: var(--text-2); border: 1px solid var(--bg-3); }
+.glama-page code {
+  background: var(--bg-3);
+  color: var(--text-1);
+  padding: 1px 5px;
+  border-radius: 6px;
+  font-size: 0.9em;
+  word-break: break-all;
+}
+.glama-page .back { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--bg-3); }

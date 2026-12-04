@@ -1,0 +1,12 @@
+.git
+**/node_modules
+**/dist
+**/dist.tmp
+**/dist.old
+data
+*.log
+.runtime-port
+mem.md
+CLAUDE.md
+AGENTS.md
+frontend

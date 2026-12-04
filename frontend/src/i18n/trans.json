@@ -475,6 +475,10 @@
     "zh": "GitHub",
     "en": "GitHub"
   },
+  "footer.glama": {
+    "zh": "Glama 评分",
+    "en": "Glama score"
+  },
   "footer.guides": {
     "zh": "接入教程",
     "en": "Guides"
