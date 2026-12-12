@@ -16,6 +16,16 @@ import type { Answer, Lang, MessageKind, MessageView, QuestionItem, ReplyPageVie
 type ReplyRow = { text: string; answers_json: string; created_at: number };
 
 export class Message extends MessageStruct {
+  static usageStats(d: import('../helper/Sqlite').DB, since: number, until: number, excluded: string[]) {
+    return d.prepare(`WITH activity AS (SELECT account_id uid, created_at, source FROM message
+        WHERE created_at >= ? AND created_at < ? AND status IN ('sent','answered') AND account_id NOT IN (SELECT value FROM json_each(?)))
+      SELECT count(*) actions, count(DISTINCT uid) active,
+        (SELECT count(*) FROM (SELECT uid FROM activity WHERE uid IS NOT NULL GROUP BY uid
+          HAVING count(DISTINCT date(created_at/1000,'unixepoch','+8 hours')) > 1)) returningUsers,
+        count(CASE WHEN source='mcp' OR source LIKE 'mcp %' THEN 1 END) calls
+      FROM activity`).get(since, until, JSON.stringify(excluded));
+  }
+
   // 两种写法都收：options（单选题的简写）或完整 questions 数组；全部清洗成 QuestionItem[]
   protected static _normalizeQuestions(questions: unknown, options: unknown): QuestionItem[] {
     const list: unknown[] = Array.isArray(questions) ? questions : [];

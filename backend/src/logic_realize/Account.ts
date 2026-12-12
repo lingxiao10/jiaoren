@@ -3,6 +3,15 @@ import { Ids } from '../helper/Ids';
 import { AccountStruct, AccountRow } from '../logic_struct/AccountStruct';
 
 export class Account extends AccountStruct {
+  static usageStats(d: import('../helper/Sqlite').DB, since: number, until: number, excluded: string[]) {
+    return d.prepare(`SELECT count(*) registrations FROM account WHERE created_at >= ? AND created_at < ? AND id NOT IN (SELECT value FROM json_each(?))`).get(since, until, JSON.stringify(excluded));
+  }
+
+  static excludedIds(d: import('../helper/Sqlite').DB, timestamps: number[]): string[] {
+    return d.prepare('SELECT id FROM account WHERE created_at IN (SELECT value FROM json_each(?))')
+      .pluck().all(JSON.stringify(timestamps)) as string[];
+  }
+
   protected static _load(id: string): AccountRow | undefined {
     return db().prepare('SELECT * FROM account WHERE id = ?').get(id) as AccountRow | undefined;
   }
