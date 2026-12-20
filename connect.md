@@ -44,3 +44,6 @@
 | POST `/api/payment/wechat-notify` | 410 BILLING_DISABLED |
 | GET `/api/wallet/paypal-return?rid=&cancelled=` | 410 BILLING_DISABLED |
 | `/app`、`/r/:token`、`/` | 控制台、回复页、官网 |
+
+### Codex onboarding
+MCP initialize instructions and protected tool descriptions include credential setup. Authentication failures retain the OAuth HTTP 401 challenge. Use JIAOREN_KEY for local Bearer configuration.

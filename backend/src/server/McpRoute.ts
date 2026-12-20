@@ -1,3 +1,4 @@
+import { t } from '../i18n/trans';
 import express from 'express';
 import { z } from 'zod';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
@@ -12,6 +13,7 @@ import type { AccountRow } from '../logic_struct/AccountStruct';
 import type { MessageView } from '../../../shared/types';
 
 const SIGNUP = `${AppConfig.PUBLIC_BASE}/app`;
+const setup = t('en', 'access.mcp', { url: SIGNUP });
 type Extra = { signal: AbortSignal; _meta?: { progressToken?: string | number }; sendNotification: (n: never) => Promise<void> };
 
 // 远程 MCP（Streamable HTTP，无状态）：initialize / tools/list 不需要 key（目录站和检查器可以直接看到工具），
@@ -25,10 +27,10 @@ export function mcpRoute(app: express.Express): void {
     if (!account && !(!key && isDiscoveryOnly(req.body))) {
       res.status(401)
         .set('WWW-Authenticate', `Bearer resource_metadata="${AppConfig.PUBLIC_BASE}/.well-known/oauth-protected-resource"${key ? ', error="invalid_token"' : ''}`)
-        .json({ jsonrpc: '2.0', error: { code: -32001, message: `Authentication required. Sign in via OAuth, or get a free API key at ${SIGNUP} and send it as Authorization: Bearer <key> (or ?key=).` }, id: null });
+        .json({ jsonrpc: '2.0', error: { code: -32001, message: `Authentication required. ${setup}` }, id: null });
       return;
     }
-    const server = buildServer(account, true, String(req.headers['user-agent'] ?? '').slice(0, 60));
+    const server = buildServer(account, !!key, String(req.headers['user-agent'] ?? '').slice(0, 60));
     const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined });
     res.on('close', () => { void transport.close(); void server.close(); });
     try {
@@ -97,18 +99,18 @@ async function waitWithProgress(accountId: string, id: string, seconds: number, 
 
 export function buildServer(account: AccountRow | null, keyGiven: boolean, ua: string): McpServer {
   const server = new McpServer(
-    { name: 'jiaoren', title: '通知助手 · TaskPing', version: '0.2.1', websiteUrl: AppConfig.PUBLIC_BASE } as never,
-    { instructions: 'TaskPing lets you reach the human who owns this API key on their phone (WeChat or email). Use notify for status updates the human should see while away from the computer; use ask when you need a decision, an approval before a risky or irreversible step, or information only the human has. Keep titles short (they show on the lock screen) and put details in body.' },
+    { name: 'jiaoren', title: '通知助手 · TaskPing', version: '0.2.2', websiteUrl: AppConfig.PUBLIC_BASE } as never,
+    { instructions: setup + ' TaskPing lets you reach the human who owns this API key on their phone (WeChat or email). Use notify for status updates the human should see while away from the computer; use ask when you need a decision, an approval before a risky or irreversible step, or information only the human has. Keep titles short (they show on the lock screen) and put details in body.' },
   );
   const need = () => text(keyGiven
     ? `Invalid TaskPing API key. Check the key at ${SIGNUP}`
-    : `No TaskPing API key. The human must sign up at ${SIGNUP} (free), copy the key, and add it to this MCP server config (Authorization: Bearer <key>, or ?key=<key> in the URL).`, true);
+    : setup, true);
   const source = `mcp ${ua}`.trim();
   const clampWait = (w: number | undefined) => Math.min(Math.max(w ?? LimitConfig.WAIT_DEFAULT_S, 0), LimitConfig.WAIT_MAX_S);
 
   server.registerTool('notify', {
     title: 'Notify your human',
-    description: 'Send a push notification to your human (the owner of this API key) on WeChat or email, e.g. when a long task finishes, fails, or needs attention while they are away from the computer. Returns immediately; does not wait for a reply. 任务完成时，将结果发送给绑定的用户。',
+    description: setup + ' Send a push notification to your human (the owner of this API key) on WeChat or email, e.g. when a long task finishes, fails, or needs attention while they are away from the computer. Returns immediately; does not wait for a reply. 任务完成时，将结果发送给绑定的用户。',
     inputSchema: {
       title: z.string().min(1).max(LimitConfig.TITLE_MAX).describe('Short headline shown in the push notification (keep under ~20 Chinese chars / 40 latin chars)'),
       body: z.string().max(LimitConfig.BODY_MAX).optional().describe('Details, plain text or Markdown'),
@@ -122,7 +124,7 @@ export function buildServer(account: AccountRow | null, keyGiven: boolean, ua: s
 
   server.registerTool('ask', {
     title: 'Ask your human and wait for the answer',
-    description: 'Ask your human a question on their phone (WeChat or email) and wait for the answer. Use it for approvals before risky or irreversible actions, choosing between options, or information only the human has. Never ask for passwords or secrets. Waits up to wait_seconds (default 120, max 290); if there is no answer yet it returns status "sent" with an id — keep working on something else and call get_reply later. 向用户提问并等待回复（可给选项）。',
+    description: setup + ' Ask your human a question on their phone (WeChat or email) and wait for the answer. Use it for approvals before risky or irreversible actions, choosing between options, or information only the human has. Never ask for passwords or secrets. Waits up to wait_seconds (default 120, max 290); if there is no answer yet it returns status "sent" with an id — keep working on something else and call get_reply later. 向用户提问并等待回复（可给选项）。',
     inputSchema: {
       question: z.string().min(1).max(LimitConfig.TITLE_MAX).describe('The question, short (shown in the push notification)'),
       details: z.string().max(LimitConfig.BODY_MAX).optional().describe('Context the human needs to answer: what you did, what you propose, risks'),
@@ -145,7 +147,7 @@ export function buildServer(account: AccountRow | null, keyGiven: boolean, ua: s
 
   server.registerTool('get_reply', {
     title: 'Check for the human’s reply',
-    description: 'Get the status and replies of a message sent earlier with ask or notify, optionally waiting for a reply (wait_seconds, default 120, max 290). 查看或等待用户对之前消息的回复。',
+    description: setup + ' Get the status and replies of a message sent earlier with ask or notify, optionally waiting for a reply (wait_seconds, default 120, max 290). 查看或等待用户对之前消息的回复。',
     inputSchema: {
       id: z.string().min(1).max(60).describe('The id returned by ask or notify'),
       wait_seconds: z.number().int().min(0).max(LimitConfig.WAIT_MAX_S).optional(),
